@@ -117,13 +117,15 @@ header{padding:2.5rem 0 1.25rem}
 .rail{position:relative;height:1.55rem;background:var(--raised);
   border-radius:.28rem;overflow:hidden}
 .bar{position:absolute;top:0;bottom:0;background:var(--gold);
-  border-radius:.28rem;display:flex;align-items:center;justify-content:center}
+  border-radius:.28rem;display:flex;align-items:center;justify-content:center;
+  overflow:hidden}
 .bar.islate{background:var(--late)}
 .bar.spills{border-top-right-radius:0;border-bottom-right-radius:0}
 .daytag{font-family:ui-monospace,Menlo,monospace;font-size:.66rem;
   font-weight:700;color:var(--muted);letter-spacing:.06em}
 .wlabel{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:600;
-  color:var(--card);white-space:nowrap;padding:0 .3rem}
+  color:var(--card);white-space:nowrap;padding:0 .3rem;
+  min-width:0;overflow:hidden;text-overflow:ellipsis}
 .axisnote{font-size:.68rem;color:var(--faint);margin:.35rem 0 0;
   font-family:ui-monospace,Menlo,monospace}
 @media (max-width:34rem){.wlabel{display:none}}
@@ -415,7 +417,7 @@ TERRITORY NOTE carried forward: 2400 E Cesar Chavez sits on the East Cesar Chave
     <p>Ten years old and, in its own words, 'known as a late-night, date-night spot', with a 'cozy atmosphere' the bar calls 'welcoming, romantic and also a great place to dine solo'. It describes itself as hard to classify as bar or restaurant - 'a nightly dinner party at your friend's house' - and the food menu backs that up: a $98 wagyu and a $36 market fish sit alongside the cocktail list, so this is not a bar-snacks operation. Private and semi-private areas plus a large outdoor patio. Bar seat count is not published. Open Tue-Wed to 10pm and Thu-Sat to midnight; closed Sunday and Monday.</p>
     <ul class="facts"><li>Valhalla vodka martinis, dirty or dry, served up ($5)</li><li>signature cocktails - Before The Pickle Gets Tickled, Whiskey Business, Squirt Alert, Rye You No Call - reduced from $14-16 ($10)</li><li>zero-proof mocktails, reduced from $15 ($10)</li><li>house bubbles, house white, house red by the glass ($30 bottle) ($7)</li><li>Miller Lite, Modelo Especial, reduced from $6 ($5)</li><li>cheese &amp; charcuterie cut from $28 to $18; crispy Brussels sprouts, the dip plate, arroz con pollo and crispy polenta each cut from $16-20 to $10 ($10)</li></ul>
     <p class="vnote"><strong>How this was checked:</strong> Upgraded from 'likely'. The previous record was A6's relay through a domain-restricted search; two of Nightcap's own menu pages have now been opened and read. The food menu's happy hour tab is headed 'Tuesday – Friday 5:00 PM – 7:00 PM' and the drink menu's happy hour section is headed 'TUESDAY - FRIDAY 5:00PM - 7:00PM', so the Friday window genuinely runs to 19:00 and the '5-7 not 5-6' question the brief raised is settled. Friday remains the only qualifying day, and I checked the alternative rather than assuming it: the site's own hours are Tue-Wed 5pm-10pm, Thu-Sat 5pm-midnight, closed Sunday and Monday - so the bar IS open on Saturday, it simply has no Saturday happy hour on either menu. The old record's Sunday 'Burgers and Burgundy' footnote can be dropped; nothing on the current site mentions it, and the bar is closed Sundays. Discount detail is new and read off the live drink and food menus rather than carried over. The old 6street.com scene source was removed - that host is off the allowlist and returned nothing - and replaced with Nightcap's own /about page.</p>
-    <div class="links"><a href="https://www.nightcapaustin.com/">nightcapaustin.com (website)</a><a href="https://nightcapaustin.com/food-menu">nightcapaustin.com/food-menu (hours)</a><a href="https://nightcapaustin.com/drink-menu">nightcapaustin.com/drink-menu (hours)</a><a href="https://nightcapaustin.com/">nightcapaustin.com (hours)</a><a href="https://nightcapaustin.com/about">nightcapaustin.com/about (scene)</a><span>checked 2026-08-15</span></div>
+    <div class="links"><a href="https://www.nightcapaustin.com/">nightcapaustin.com (hours)</a><a href="https://nightcapaustin.com/food-menu">nightcapaustin.com/food-menu (hours)</a><a href="https://nightcapaustin.com/drink-menu">nightcapaustin.com/drink-menu (hours)</a><a href="https://nightcapaustin.com/about">nightcapaustin.com/about (scene)</a><span>checked 2026-08-15</span></div>
   </details>
 </article></div></section><section class="group" id="call-ahead"><div class="ghead"><h2 class="gtitle">Call ahead first</h2><p class="gsub">These look right, but something could not be pinned down. Ring the bar before you make the trip.</p></div><p class="gempty" hidden>Nothing in this group matches those filters.</p><div class="cards">
 <article class="card" id="j-prime-steakhouse-austin" aria-labelledby="v-j-prime-steakhouse-austin" data-days="fri sat sun"
@@ -533,7 +535,7 @@ function apply(){
   }
   for(const group of groups){
     const any=[...group.querySelectorAll('.card')].some(c=>!c.hidden);
-    group.hidden=!any&&shown>0;
+    group.hidden=!any&&shown===0;
     const note=group.querySelector('.gempty');
     if(note)note.hidden=any;
   }

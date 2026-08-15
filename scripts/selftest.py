@@ -11,6 +11,7 @@ tooling problem -- which is the whole point of running it first.
 import copy
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -20,6 +21,7 @@ import rules      # noqa: E402
 import validate   # noqa: E402
 import generate_guide  # noqa: E402
 import merge_research  # noqa: E402
+import build_page  # noqa: E402
 
 TODAY = "2026-08-15"
 
@@ -345,6 +347,53 @@ def main():
     })
     expect("retraction never publishes, and loses to a venue in its own generation",
            len(venues) == 1 and not rejected)
+
+    print("\n-- the page's claim about its own evidence --")
+    # The web page shipped "None of this is confirmed yet" over eight confirmed
+    # venues. These pin the banner to the data so it cannot happen again.
+    def page(venues, rejected=None):
+        payload = {"schema_version": rules.SCHEMA_VERSION, "anchor_venue": "Example Bar",
+                   "venues": venues}
+        return build_page.build_html(payload, rejected if rejected is not None else [])
+
+    tier_a = copy.deepcopy(VALID_VENUE)
+    tier_s = mutate(
+        id="second-bar", name="Second Bar",
+        sources=[dict(VALID_VENUE["sources"][0], tier="S",
+                      url="https://secondbar.com/happy-hour")],
+        website="https://secondbar.com",
+        confidence="likely", verification_notes="Search-index snippet only.")
+    likely_a = mutate(
+        id="third-bar", name="Third Bar", website="https://thirdbar.com",
+        sources=[dict(VALID_VENUE["sources"][0], tier="A",
+                      url="https://thirdbar.com/happy-hour")],
+        confidence="likely", verification_notes="Opened, but the start time conflicts.")
+
+    expect("all-verified data says so",
+           'class="state all"' in page([tier_a]))
+    expect("mixed data reports the split, not a blanket claim",
+           'class="state mixed"' in page([tier_a, tier_s]))
+    expect("nothing-verified data falls back to the caveat",
+           'class="state none"' in page([tier_s]))
+    expect("a tier-S-only run may say no page could be opened",
+           "No restaurant website could be opened" in page([tier_s]))
+    expect("but a run holding tier A evidence may NOT say that",
+           "No restaurant website could be opened" not in page([likely_a]))
+    def text(html):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html))
+
+    expect("counts agree with the verb when exactly one venue is confirmed",
+           "1 of these 2 is confirmed" in text(page([tier_a, tier_s])))
+    second_verified = mutate(
+        id="fourth-bar", name="Fourth Bar", website="https://fourthbar.com",
+        sources=[dict(VALID_VENUE["sources"][0], url="https://fourthbar.com/happy-hour")])
+    expect("and when more than one is",
+           "2 of these 3 are confirmed" in text(page([tier_a, second_verified, tier_s])))
+    expect("an empty rejected list does not crash the build",
+           "What got dropped" not in page([tier_a], rejected=[]))
+    expect("every published venue is badged with its confidence",
+           page([tier_a, tier_s]).count("badge conf") == 1
+           and page([tier_a, tier_s]).count("badge call") == 1)
 
     print("\n-- duplicate detection --")
     CHECKS_BEFORE = CHECKS

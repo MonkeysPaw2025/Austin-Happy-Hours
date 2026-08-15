@@ -146,7 +146,10 @@ def build_venue(venue):
         url = source.get("url")
         if not url:
             continue
-        key = url.rstrip("/")
+        # Normalise the key the same way the label is built, or a venue listing
+        # both www and bare forms of its home page renders two links with
+        # identical visible text.
+        key = url.rstrip("/").replace("://www.", "://")
         claim = source.get("claim", "source")
         if key not in best:
             best[key] = (url, claim)
@@ -194,6 +197,7 @@ def build_venue(venue):
         # No default: confidence is required and enum-checked by validate.py, so
         # a default could only turn a schema violation into a silent mislabel.
         "confidence": venue["confidence"],
+        "tierA": "A" in hours_tiers,
         "doubtLede": DOUBT_LEDE["A" if "A" in hours_tiers else "S"],
     }
 
@@ -313,13 +317,15 @@ header{padding:2.5rem 0 1.25rem}
 .rail{position:relative;height:1.55rem;background:var(--raised);
   border-radius:.28rem;overflow:hidden}
 .bar{position:absolute;top:0;bottom:0;background:var(--gold);
-  border-radius:.28rem;display:flex;align-items:center;justify-content:center}
+  border-radius:.28rem;display:flex;align-items:center;justify-content:center;
+  overflow:hidden}
 .bar.islate{background:var(--late)}
 .bar.spills{border-top-right-radius:0;border-bottom-right-radius:0}
 .daytag{font-family:ui-monospace,Menlo,monospace;font-size:.66rem;
   font-weight:700;color:var(--muted);letter-spacing:.06em}
 .wlabel{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:600;
-  color:var(--card);white-space:nowrap;padding:0 .3rem}
+  color:var(--card);white-space:nowrap;padding:0 .3rem;
+  min-width:0;overflow:hidden;text-overflow:ellipsis}
 .axisnote{font-size:.68rem;color:var(--faint);margin:.35rem 0 0;
   font-family:ui-monospace,Menlo,monospace}
 @media (max-width:34rem){.wlabel{display:none}}
@@ -383,7 +389,7 @@ function apply(){
   }
   for(const group of groups){
     const any=[...group.querySelectorAll('.card')].some(c=>!c.hidden);
-    group.hidden=!any&&shown>0;
+    group.hidden=!any&&shown===0;
     const note=group.querySelector('.gempty');
     if(note)note.hidden=any;
   }
@@ -514,40 +520,61 @@ def render_card(venue):
     }
 
 
+def agree(count, singular, plural):
+    return singular if count == 1 else plural
+
+
 def render_state(venues, verified, likely):
     """The one claim on the page about the dataset as a whole. Three branches,
     so the page reverts to the honest caveat if a future run confirms nothing."""
     if verified and likely:
         return ("""<div class="state mixed">
-    <strong><span class="count">%d</span> of these <span class="count">%d</span> are confirmed.</strong>
-    <p>Their hours were read off a page we opened ourselves and stored with the wording
-    they came from. The other <span class="count">%d</span> are marked
-    <em>call ahead</em>: they look right, but something could not be pinned down, and each
+    <strong><span class="count">%d</span> of these <span class="count">%d</span> %s confirmed.</strong>
+    <p>%s hours were read off a page we opened ourselves and stored with the wording
+    %s came from. The other <span class="count">%d</span> %s marked
+    <em>call ahead</em>: %s look right, but something could not be pinned down, and each
     one says on its card exactly what.</p>
-  </div>""" % (len(verified), len(venues), len(likely)))
+  </div>""" % (len(verified), len(venues), agree(len(verified), "is", "are"),
+                agree(len(verified), "Its", "Their"),
+                agree(len(verified), "it", "they"),
+                len(likely), agree(len(likely), "is", "are"),
+                agree(len(likely), "it does", "they")))
     if verified:
+        if len(venues) == 1:
+            headline = "The one venue here is confirmed."
+        else:
+            headline = ('All <span class="count">%d</span> are confirmed.' % len(venues))
         return ("""<div class="state all">
-    <strong>All <span class="count">%d</span> are confirmed.</strong>
+    <strong>%s</strong>
     <p>Every set of hours here was read off a page we opened ourselves and stored with the
     wording it came from. Times still change without notice, so the source link on each
     card is the thing to check.</p>
-  </div>""" % len(venues))
-    return """<div class="state none">
-    <strong>None of this is confirmed yet.</strong>
-    <p>No restaurant website could be opened directly during this research, so every
+  </div>""" % headline)
+
+    # Nothing is confirmed. What may be said about *why* is not the same
+    # question: a venue can be "likely" because nobody could open its page, or
+    # because a page was opened and did not settle the times. Derive it, rather
+    # than repeating the first run's environment as though it were permanent.
+    if venues and all(not v["tierA"] for v in venues):
+        detail = ("""No restaurant website could be opened directly during this research, so every
     entry is each venue&rsquo;s own published wording as returned by a search index &mdash;
     real, but of unknown age. Phone the bar before you make the trip. Each card says
-    exactly what is unresolved about it.</p>
-  </div>"""
+    exactly what is unresolved about it.""")
+    else:
+        detail = ("""Every entry here is marked <em>call ahead</em>: either the venue&rsquo;s own page
+    could not be opened, or one was opened and does not settle the times. Phone the bar
+    before you make the trip. Each card says which it is.""")
+    return """<div class="state none">
+    <strong>None of this is confirmed yet.</strong>
+    <p>%s</p>
+  </div>""" % detail
 
 
-def render_group(group, venues, show_head):
+def render_group(group, venues):
     cards = "".join(render_card(v) for v in venues)
-    head = ""
-    if show_head:
-        head = ('<div class="ghead"><h2 class="gtitle">%s</h2>'
-                '<p class="gsub">%s</p></div>'
-                % (esc(group["title"]), esc(group["sub"])))
+    head = ('<div class="ghead"><h2 class="gtitle">%s</h2>'
+            '<p class="gsub">%s</p></div>'
+            % (esc(group["title"]), esc(group["sub"])))
     return ('<section class="group" id="%s">%s<p class="gempty" hidden>'
             'Nothing in this group matches those filters.</p>'
             '<div class="cards">%s</div></section>'
@@ -587,7 +614,9 @@ def build_html(payload, rejected):
     closed = sum(1 for e in rejected
                  if e["rejection_reason"] == "permanently_closed")
     reason_counts = collections.Counter(e["rejection_reason"] for e in rejected)
-    top_reason, top_n = reason_counts.most_common(1)[0]
+    # An empty rejected list is legal and must not take the build down with it.
+    top_reason, top_n = (reason_counts.most_common(1)[0]
+                         if reason_counts else (None, 0))
 
     # rejected.json is grouped by reason, so a plain [:cap] slice returned only
     # the first bucket and the "closed" label never once rendered.
@@ -606,13 +635,29 @@ def build_html(payload, rejected):
         dropped += ("<li>&hellip;and %d more in <code>data/rejected.json</code></li>"
                     % remainder)
 
+    footer = ""
+    if rejected:
+        footer = ("""
+  <h2>What got dropped, and why</h2>
+  <p>The filter removed <span class="count">%d</span> venues, and a further
+  <span class="count">%d</span> could not be checked at all. The most common
+  reason is a window that ends at or before %s &mdash; the Austin house style, and
+  useless for a weekend evening &mdash; at <span class="count">%d</span> of
+  <span class="count">%d</span>. <span class="count">%d</span> are simply
+  gone, including everything inside the South Congress Hotel, which shut for a year of
+  renovation.</p>
+  <ul class="dropped">%s</ul>"""
+                  % (substantive, untested,
+                     rules.format_time("%02d:00" % (rules.EVENING_CUTOFF_MIN // 60)),
+                     top_n, len(rejected), closed, dropped))
+
     cutoff = rules.format_time("%02d:00" % (rules.EVENING_CUTOFF_MIN // 60))
     late_from = rules.format_time("%02d:00" % (rules.LATE_NIGHT_START_MIN // 60))
     initial_tally = "Showing all %d venues" % len(venues)
 
-    groups_html = "".join(
-        render_group(g, buckets[g["key"]], show_head=len(populated) > 1)
-        for g in populated)
+    # The head is always rendered. Omitting it in the single-group case saved a
+    # redundant label at the cost of skipping a heading level, h1 straight to h3.
+    groups_html = "".join(render_group(g, buckets[g["key"]]) for g in populated)
 
     return """<title>After Six Austin</title>
 <meta charset="utf-8">
@@ -646,16 +691,7 @@ def build_html(payload, rejected):
 <p class="empty" id="empty" hidden>Nothing matches those filters. Try clearing a night or an area.</p>
 </main>
 
-<footer>
-  <h2>What got dropped, and why</h2>
-  <p>The filter removed <span class="count">%(substantive)d</span> venues, and a further
-  <span class="count">%(untested)d</span> could not be checked at all. The most common
-  reason is a window that ends at or before %(cutoff)s &mdash; the Austin house style, and
-  useless for a weekend evening &mdash; at <span class="count">%(topn)d</span> of
-  <span class="count">%(rejected)d</span>. <span class="count">%(closed)d</span> are simply
-  gone, including everything inside the South Congress Hotel, which shut for a year of
-  renovation.</p>
-  <ul class="dropped">%(dropped)s</ul>
+<footer>%(footer)s
   <p>Full reasoning for every inclusion and exclusion, with sources, is in the
   repository alongside the data this page is built from.</p>
 </footer>
@@ -663,9 +699,8 @@ def build_html(payload, rejected):
 <script>%(js)s</script>
 """ % {
         "css": CSS, "js": JS,
-        "n": len(venues), "pool": pool, "rejected": len(rejected),
-        "substantive": substantive, "untested": untested, "closed": closed,
-        "topn": top_n, "cutoff": cutoff, "latefrom": late_from,
+        "n": len(venues), "pool": pool, "footer": footer,
+        "cutoff": cutoff, "latefrom": late_from,
         "weekendwords": " &middot; ".join(
             rules.DAY_NAMES[d] for d in rules.weekend_days_in_order()),
         "description": esc(
