@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MonkeysPaw2025/Austin-Happy-Hours/schema/venue.schema.json",
+  "title": "Austin weekend-evening happy hour dataset",
+  "description": "Ships as documentation and editor autocomplete. The runtime checks live in scripts/validate.py, which is standard library only so there is no install step; several rules here (the weekend-evening rule, the quote and host checks) cannot be expressed in JSON Schema at all.",
+  "type": "object",
+  "required": ["schema_version", "venues"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "anchor_venue": {
+      "type": "string",
+      "description": "The venue that anchor_similarity is measured against."
+    },
+    "venues": { "type": "array", "items": { "$ref": "#/$defs/venue" } }
+  },
+  "$defs": {
+    "day": { "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] },
+    "time": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "description": "24-hour HH:MM."
+    },
+    "window": {
+      "type": "object",
+      "required": ["day", "start", "end", "scope"],
+      "properties": {
+        "day": { "$ref": "#/$defs/day" },
+        "start": { "$ref": "#/$defs/time" },
+        "end": {
+          "allOf": [{ "$ref": "#/$defs/time" }],
+          "description": "An end earlier than start means the window crosses midnight, e.g. 22:00-01:00."
+        },
+        "scope": {
+          "enum": ["bar", "bar_and_lounge", "patio", "full_room"],
+          "description": "Per window, not per venue: a room can run bar-only on Friday and full-room on Sunday."
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["url", "tier", "claim", "quote", "accessed"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "tier": {
+          "enum": ["A", "B", "C", "D"],
+          "description": "A = the venue speaking for itself and the only tier that may establish hours. B = listings, corroboration only. C = editorial, scene only. D = community, colour only."
+        },
+        "type": {
+          "enum": ["official_site", "menu_pdf", "instagram", "ordering", "listing", "editorial", "community"]
+        },
+        "claim": { "enum": ["hours", "scene", "menu", "general"] },
+        "quote": {
+          "type": "string",
+          "description": "Verbatim text read from the page. Required for hours: you cannot fabricate a snippet you must paste."
+        },
+        "accessed": { "type": "string", "format": "date" }
+      }
+    },
+    "venue": {
+      "type": "object",
+      "required": [
+        "id", "name", "neighborhood", "category", "address", "cuisine", "price_tier",
+        "hh_schedule", "hh_deal_summary", "discounts", "hh_area", "bar_seating",
+        "dress_code", "scene", "solo_friendly", "reservations", "website", "sources",
+        "last_verified", "confidence", "verification_notes", "anchor_similarity"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "neighborhood": {
+          "enum": ["downtown", "rainey", "south-lamar", "south-congress", "east-austin", "clarksville-west"]
+        },
+        "category": { "enum": ["chef-driven", "hotel", "wine-bar", "cocktail-lounge", "steakhouse"] },
+        "address": {
+          "type": "object",
+          "required": ["street", "city", "state"],
+          "properties": {
+            "street": { "type": "string" },
+            "city": { "const": "Austin" },
+            "state": { "const": "TX" },
+            "zip": { "type": "string" }
+          }
+        },
+        "cuisine": { "type": "array", "items": { "type": "string" } },
+        "price_tier": {
+          "enum": ["$$", "$$$", "$$$$"],
+          "description": "No '$' tier on purpose: a cheap venue fails the high-caliber bar and is rejected before reaching this file."
+        },
+        "hh_schedule": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/window" },
+          "description": "A weekday-only happy hour is expressed as the absence of fri/sat/sun windows, which fails validation and never ships."
+        },
+        "hh_deal_summary": { "type": "string", "minLength": 1 },
+        "discounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["category", "detail"],
+            "properties": {
+              "category": {
+                "enum": ["cocktails", "wine", "beer", "spirits", "sake", "food", "oysters", "sushi"]
+              },
+              "detail": { "type": "string" },
+              "example_price": { "type": "string" }
+            }
+          }
+        },
+        "hh_area": { "enum": ["bar_only", "bar_and_lounge", "patio_only", "full_dining_room"] },
+        "bar_seating": {
+          "type": "object",
+          "properties": {
+            "seats_estimate": { "type": ["integer", "null"], "minimum": 1, "maximum": 60 },
+            "walk_in_friendly": { "type": "boolean" },
+            "counter_dining": { "type": "boolean" }
+          }
+        },
+        "dress_code": { "enum": ["casual", "smart_casual", "dressy", "jacket_suggested"] },
+        "scene": {
+          "type": "object",
+          "required": ["crowd_profile", "noise_level"],
+          "properties": {
+            "vibe_tags": { "type": "array", "items": { "type": "string" } },
+            "crowd_profile": {
+              "type": "string",
+              "minLength": 1,
+              "description": "About the room, not the patrons. Any characterization of a crowd is attributed to the publication that made it."
+            },
+            "noise_level": { "enum": ["quiet", "conversational", "lively", "loud"] },
+            "peak_times": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "solo_friendly": {
+          "type": "object",
+          "required": ["rating"],
+          "properties": {
+            "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "notes": { "type": "string" }
+          }
+        },
+        "reservations": {
+          "type": "object",
+          "properties": {
+            "needed": { "enum": ["not_needed", "recommended", "required"] },
+            "hh_bar_walkin_ok": { "type": "boolean" },
+            "platform": { "type": ["string", "null"] },
+            "url": { "type": ["string", "null"] }
+          }
+        },
+        "website": { "type": "string", "format": "uri" },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+        "last_verified": { "type": "string", "format": "date" },
+        "confidence": {
+          "enum": ["verified", "likely"],
+          "description": "'unverified' never reaches this file; it goes to data/rejected.json."
+        },
+        "verification_notes": {
+          "type": "string",
+          "description": "Required and non-empty when confidence is 'likely': say exactly what is unresolved."
+        },
+        "anchor_similarity": { "type": "integer", "minimum": 0, "maximum": 5 }
+      }
+    }
+  }
+}
