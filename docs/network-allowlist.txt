@@ -273,6 +273,15 @@ web.archive.org
 # --- Second run: editorial subdomain ---
 austin.culturemap.com
 
+# --- Third run: directory sources requested but unreachable ---
+# Blocked to curl (000) and to WebFetch (EGRESS_BLOCKED) during the re-run,
+# so it was never read. A city happy-hour directory is a discovery source
+# only - tier C, never hours - but the atxfyi sweep showed a directory is a
+# genuinely different retrieval path from the district searches.
+austin.goldenbuzz.social
+goldenbuzz.social
+www.goldenbuzz.social
+
 # ==========================================================================
 # APPENDIX A - every host, no comments, newline separated
 # ==========================================================================
@@ -286,6 +295,7 @@ arribaabajoatx.com
 atxfyi.com
 austin.culturemap.com
 austin.eater.com
+austin.goldenbuzz.social
 austinmonthly.com
 barchisushi.com
 barfinoatx.com
@@ -318,6 +328,7 @@ fairmont.com
 firehouseloungeaustin.com
 fixesouthernhouse.com
 geraldinesaustin.com
+goldenbuzz.social
 hotelvanzandt.com
 hyatt.com
 ilbruttoaustin.com
@@ -430,6 +441,7 @@ www.fairmont.com
 www.firehouseloungeaustin.com
 www.fixesouthernhouse.com
 www.geraldinesaustin.com
+www.goldenbuzz.social
 www.hotelvanzandt.com
 www.hyatt.com
 www.ilbruttoaustin.com
@@ -505,7 +517,7 @@ yelp.com
 # APPENDIX B - every host, comma separated, single line
 # ==========================================================================
 
-abarestaurant.com,amayaatx.com,app.tablz.com,archive.org,arisrestaurant.us,arribaabajoatx.com,atxfyi.com,austin.culturemap.com,austin.eater.com,austinmonthly.com,barchisushi.com,barfinoatx.com,betterhalfbar.com,bufalinapizza.com,bunkhousehotels.com,cafenoseaustin.com,canjeatx.com,carpenterhotel.com,coltonhousehotel.com,communityimpact.com,cornerrestaurantaustin.com,culturemap.com,daidue.com,deadrabbitaustin.com,deanssteakhouseaustin.com,devilmaycareaustin.com,do512.com,driskillhotel.com,dumontsdownlow.com,eatdrinkanthem.com,eater.com,elizabethstreetcafe.com,emmerandrye.com,equipmentroom.com,exploretock.com,facebook.com,fairmont-austin.com,fairmont.com,firehouseloungeaustin.com,fixesouthernhouse.com,geraldinesaustin.com,hotelvanzandt.com,hyatt.com,ilbruttoaustin.com,instagram.com,interorestaurant.com,jcarveratx.com,jeffreysofaustin.com,jprimesteakhouse.com,junesallday.com,juniperaustin.com,jupitersupperclub.com,kalimotxoatx.com,kemuri-tatsuya.com,kitsunori.com,lambertsaustin.com,launderetteaustin.com,lenoirrestaurant.com,loroeats.com,lousaustin.com,lucilleaustin.com,luckyrobotatx.com,maieday.com,maikoaustin.com,marriott.com,mattiesaustin.com,menus.singleplatform.com,nightcapaustin.com,nixtataqueria.com,numero28.com,oliveandjune-austin.com,opentable.com,order.toasttab.com,otopiarooftop.com,peachedsocialhouse.com,pecheaustin.com,perlasaustin.com,properhotel.com,redashgrill.com,resy.com,revengebar.com,rosiesaustin.com,rules-and-regs.bar,saltysow.com,sanjosehotel.com,sevenrooms.com,singleplatform.com,smallvictory.bar,sotosouthlamar.com,speakeasyaustin.com,squareup.com,stillaustin.com,suerteatx.com,suerteaustin.com,summerhouseonmusiclane.com,swayaustin.com,tablz.com,techoatx.com,tentenaustin.com,texasmonthly.com,thebackspaceaustin.com,theinfatuation.com,thelorenhotels.com,thevictorianbar.com,thrillist.com,timeout.com,toasttab.com,traceaustin.com,uchi.uchirestaurants.com,uchiba.uchirestaurants.com,uchiko.uchirestaurants.com,uchirestaurants.com,web.archive.org,whislersatx.com,winkrestaurant.com,www.abarestaurant.com,www.amayaatx.com,www.archive.org,www.arisrestaurant.us,www.arribaabajoatx.com,www.atxfyi.com,www.austinmonthly.com,www.barchisushi.com,www.barfinoatx.com,www.betterhalfbar.com,www.bufalinapizza.com,www.bunkhousehotels.com,www.cafenoseaustin.com,www.canjeatx.com,www.carpenterhotel.com,www.coltonhousehotel.com,www.communityimpact.com,www.cornerrestaurantaustin.com,www.culturemap.com,www.daidue.com,www.deadrabbitaustin.com,www.deanssteakhouseaustin.com,www.devilmaycareaustin.com,www.do512.com,www.driskillhotel.com,www.dumontsdownlow.com,www.eatdrinkanthem.com,www.eater.com,www.elizabethstreetcafe.com,www.emmerandrye.com,www.equipmentroom.com,www.exploretock.com,www.facebook.com,www.fairmont-austin.com,www.fairmont.com,www.firehouseloungeaustin.com,www.fixesouthernhouse.com,www.geraldinesaustin.com,www.hotelvanzandt.com,www.hyatt.com,www.ilbruttoaustin.com,www.instagram.com,www.interorestaurant.com,www.jcarveratx.com,www.jeffreysofaustin.com,www.jprimesteakhouse.com,www.junesallday.com,www.juniperaustin.com,www.jupitersupperclub.com,www.kalimotxoatx.com,www.kemuri-tatsuya.com,www.kitsunori.com,www.lambertsaustin.com,www.launderetteaustin.com,www.lenoirrestaurant.com,www.loroeats.com,www.lousaustin.com,www.lucilleaustin.com,www.luckyrobotatx.com,www.maieday.com,www.maikoaustin.com,www.marriott.com,www.mattiesaustin.com,www.nightcapaustin.com,www.nixtataqueria.com,www.numero28.com,www.oliveandjune-austin.com,www.opentable.com,www.otopiarooftop.com,www.peachedsocialhouse.com,www.pecheaustin.com,www.perlasaustin.com,www.properhotel.com,www.redashgrill.com,www.resy.com,www.revengebar.com,www.rosiesaustin.com,www.rules-and-regs.bar,www.saltysow.com,www.sanjosehotel.com,www.sevenrooms.com,www.singleplatform.com,www.smallvictory.bar,www.sotosouthlamar.com,www.speakeasyaustin.com,www.squareup.com,www.stillaustin.com,www.suerteatx.com,www.suerteaustin.com,www.summerhouseonmusiclane.com,www.swayaustin.com,www.tablz.com,www.techoatx.com,www.tentenaustin.com,www.texasmonthly.com,www.thebackspaceaustin.com,www.theinfatuation.com,www.thelorenhotels.com,www.thevictorianbar.com,www.thrillist.com,www.timeout.com,www.toasttab.com,www.traceaustin.com,www.uchirestaurants.com,www.whislersatx.com,www.winkrestaurant.com,www.yelp.com,yelp.com
+abarestaurant.com,amayaatx.com,app.tablz.com,archive.org,arisrestaurant.us,arribaabajoatx.com,atxfyi.com,austin.culturemap.com,austin.eater.com,austin.goldenbuzz.social,austinmonthly.com,barchisushi.com,barfinoatx.com,betterhalfbar.com,bufalinapizza.com,bunkhousehotels.com,cafenoseaustin.com,canjeatx.com,carpenterhotel.com,coltonhousehotel.com,communityimpact.com,cornerrestaurantaustin.com,culturemap.com,daidue.com,deadrabbitaustin.com,deanssteakhouseaustin.com,devilmaycareaustin.com,do512.com,driskillhotel.com,dumontsdownlow.com,eatdrinkanthem.com,eater.com,elizabethstreetcafe.com,emmerandrye.com,equipmentroom.com,exploretock.com,facebook.com,fairmont-austin.com,fairmont.com,firehouseloungeaustin.com,fixesouthernhouse.com,geraldinesaustin.com,goldenbuzz.social,hotelvanzandt.com,hyatt.com,ilbruttoaustin.com,instagram.com,interorestaurant.com,jcarveratx.com,jeffreysofaustin.com,jprimesteakhouse.com,junesallday.com,juniperaustin.com,jupitersupperclub.com,kalimotxoatx.com,kemuri-tatsuya.com,kitsunori.com,lambertsaustin.com,launderetteaustin.com,lenoirrestaurant.com,loroeats.com,lousaustin.com,lucilleaustin.com,luckyrobotatx.com,maieday.com,maikoaustin.com,marriott.com,mattiesaustin.com,menus.singleplatform.com,nightcapaustin.com,nixtataqueria.com,numero28.com,oliveandjune-austin.com,opentable.com,order.toasttab.com,otopiarooftop.com,peachedsocialhouse.com,pecheaustin.com,perlasaustin.com,properhotel.com,redashgrill.com,resy.com,revengebar.com,rosiesaustin.com,rules-and-regs.bar,saltysow.com,sanjosehotel.com,sevenrooms.com,singleplatform.com,smallvictory.bar,sotosouthlamar.com,speakeasyaustin.com,squareup.com,stillaustin.com,suerteatx.com,suerteaustin.com,summerhouseonmusiclane.com,swayaustin.com,tablz.com,techoatx.com,tentenaustin.com,texasmonthly.com,thebackspaceaustin.com,theinfatuation.com,thelorenhotels.com,thevictorianbar.com,thrillist.com,timeout.com,toasttab.com,traceaustin.com,uchi.uchirestaurants.com,uchiba.uchirestaurants.com,uchiko.uchirestaurants.com,uchirestaurants.com,web.archive.org,whislersatx.com,winkrestaurant.com,www.abarestaurant.com,www.amayaatx.com,www.archive.org,www.arisrestaurant.us,www.arribaabajoatx.com,www.atxfyi.com,www.austinmonthly.com,www.barchisushi.com,www.barfinoatx.com,www.betterhalfbar.com,www.bufalinapizza.com,www.bunkhousehotels.com,www.cafenoseaustin.com,www.canjeatx.com,www.carpenterhotel.com,www.coltonhousehotel.com,www.communityimpact.com,www.cornerrestaurantaustin.com,www.culturemap.com,www.daidue.com,www.deadrabbitaustin.com,www.deanssteakhouseaustin.com,www.devilmaycareaustin.com,www.do512.com,www.driskillhotel.com,www.dumontsdownlow.com,www.eatdrinkanthem.com,www.eater.com,www.elizabethstreetcafe.com,www.emmerandrye.com,www.equipmentroom.com,www.exploretock.com,www.facebook.com,www.fairmont-austin.com,www.fairmont.com,www.firehouseloungeaustin.com,www.fixesouthernhouse.com,www.geraldinesaustin.com,www.goldenbuzz.social,www.hotelvanzandt.com,www.hyatt.com,www.ilbruttoaustin.com,www.instagram.com,www.interorestaurant.com,www.jcarveratx.com,www.jeffreysofaustin.com,www.jprimesteakhouse.com,www.junesallday.com,www.juniperaustin.com,www.jupitersupperclub.com,www.kalimotxoatx.com,www.kemuri-tatsuya.com,www.kitsunori.com,www.lambertsaustin.com,www.launderetteaustin.com,www.lenoirrestaurant.com,www.loroeats.com,www.lousaustin.com,www.lucilleaustin.com,www.luckyrobotatx.com,www.maieday.com,www.maikoaustin.com,www.marriott.com,www.mattiesaustin.com,www.nightcapaustin.com,www.nixtataqueria.com,www.numero28.com,www.oliveandjune-austin.com,www.opentable.com,www.otopiarooftop.com,www.peachedsocialhouse.com,www.pecheaustin.com,www.perlasaustin.com,www.properhotel.com,www.redashgrill.com,www.resy.com,www.revengebar.com,www.rosiesaustin.com,www.rules-and-regs.bar,www.saltysow.com,www.sanjosehotel.com,www.sevenrooms.com,www.singleplatform.com,www.smallvictory.bar,www.sotosouthlamar.com,www.speakeasyaustin.com,www.squareup.com,www.stillaustin.com,www.suerteatx.com,www.suerteaustin.com,www.summerhouseonmusiclane.com,www.swayaustin.com,www.tablz.com,www.techoatx.com,www.tentenaustin.com,www.texasmonthly.com,www.thebackspaceaustin.com,www.theinfatuation.com,www.thelorenhotels.com,www.thevictorianbar.com,www.thrillist.com,www.timeout.com,www.toasttab.com,www.traceaustin.com,www.uchirestaurants.com,www.whislersatx.com,www.winkrestaurant.com,www.yelp.com,yelp.com
 
 # ==========================================================================
 # APPENDIX C - wildcard form, for allowlists that support it
@@ -549,6 +561,7 @@ abarestaurant.com,amayaatx.com,app.tablz.com,archive.org,arisrestaurant.us,arrib
 *.firehouseloungeaustin.com
 *.fixesouthernhouse.com
 *.geraldinesaustin.com
+*.goldenbuzz.social
 *.hotelvanzandt.com
 *.hyatt.com
 *.ilbruttoaustin.com
