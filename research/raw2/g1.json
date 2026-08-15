@@ -1,0 +1,509 @@
+{
+  "agent": "g1",
+  "scope": "Downtown Austin - the 16 candidates the previous run left unscreened under rejection_reason=unverifiable_source (Peche, Rules & Regs, J-Prime, Dean's, Small Victory, BarChi, Red Ash Italia, The Quill Room, Fixe, Fulton, Garrison, The Peacock, Trace, Corner, Lambert's). Arriba Abajo, Otopia Rooftop, The Driskill Bar and The Victorian were explicitly excluded as another agent's territory and were not touched.",
+  "notes": "Three venues qualify: Peche, Dean's Italian Steakhouse and J-Prime Steakhouse Austin. Twelve are rejected, eleven of them on first-party evidence read live rather than on 'could not reach'; only BarChi Sushi remains genuinely unreachable.\n\nKey findings and judgment calls:\n\n1. The Rules & Regs mystery is SOLVED and the answer kills it. The 'Thursday through Sunday' claim the last run could not source traces to Fairmont Austin's own blog post 'Best Rooftop Happy Hours in Austin, Texas' (article:published_time 2024-01-08), which reads 'Thursday - Sunday 6:00 - 8:00pm'. That post is two and a half years stale. Both live first-party pages - fairmont-austin.com/dine/rules-regs/ and the corporate fairmont.com page - now carry the same contact block: 'Wednesday - Saturday 5:00pm - 11:00pm / Happy Hour 5:00pm - 6:00pm'. The bar is no longer even open on Sunday. 17:00-18:00 ends exactly at the cutoff, so it fails. This was the territory's strongest reported lead and it is a clean kill.\n\n2. Peche is the best result. pecheaustin.com/news-item/happy-hour/ and pecheaustin.com/location/peche/ both carry the happy hour text verbatim in the served HTML - no JS needed - and they agree. Sunday all-night and Friday 4-7pm both qualify. Note Saturday has NO happy hour, which every aggregator that carried this venue got wrong by folding it into a 'weekend' claim.\n\n3. Dean's Italian Steakhouse: confirmed exactly as hypothesised. The times live on /the-veranda, not on /menus/happy-hour (that page is a JS menu shell and renders empty). 'Daily: 5 - 6:30 pm' - 17:00-18:30 clears 18:00 by thirty minutes on Fri, Sat and Sun. The aggregators' late-night 11pm-2am claim is refuted by the venue's own footer (Fri-Sat close 11pm).\n\n4. J-Prime Steakhouse Austin: jprimesteakhouse.com is denied by the egress gateway (403 to CONNECT, confirmed in the proxy's recentRelayFailures). Its OpenTable page - a first-party host under rules.FIRST_PARTY_HOSTS - carries a 'Social Hour (Bar Only)' menu heading reading 'Tuesday-Saturday 4:30-7:00pm, Sunday-Monday 4:30-close'. Friday, Saturday and Sunday all qualify. Marked 'likely' rather than 'verified' because that page would not render through curl and had to be read via WebFetch's markdown conversion, and because a reviewer-derived FAQ blurb on the same page says '4-7 PM' rather than 4:30-7. Both readings qualify; only the exact start time is open.\n\n5. Small Victory: I judge 108 E 7th St to be IN scope for downtown - it is between Brazos and Congress, one block off Congress Ave, inside the core CBD grid. It is dropped on evidence, not on geography: the venue's own site publishes full food and drink menus and an hours block (Tue-Sat 5pm-1am) and never uses the words 'happy hour' anywhere. The listings' '5-8pm HH' claim is not the venue's.\n\n6. Red Ash Italia: the site now says 'SERVING DINNER 5PM-10PM EVERY DAY' and carries only three menus (Dinner/Wine & Cocktails, Spirits & Cellar, After Dinner). A 4:30pm start is impossible against a 5pm open, and there is no happy hour anywhere on the domain. The secondary 4:30-6:30pm claim is stale.\n\n7. BarChi Sushi is the one I could not close. barchisushi.com sits behind a Cloudflare interstitial that returns 403 to curl (browser headers included) and to WebFetch; the wp-json endpoint returns the 'Just a moment...' challenge page. Its Instagram renders 9 characters and Facebook redirects to a login wall. The Mon-Sat 4-7pm vs Mon-Sat-plus-Sunday conflict is therefore still unresolved. Left as unverifiable_source with the exact attempts recorded. Worth noting that even the friendlier reading (Mon-Sat 4-7pm) would qualify Fri and Sat, so this is a real open lead rather than a probable dud - but it also plausibly fails the upscale bar.\n\n8. Hosts denied by the egress proxy, so tested only as far as first-party surrogates allowed: jprimesteakhouse.com, fixesouthernhouse.com, lambertsaustin.com, cornerrestaurantaustin.com, properhotel.com, marriott.com, traceaustin.com. Where an OpenTable page existed I used it; exploretock.com/lamberts returned 403.\n\n9. Trace (W Austin) is the weakest rejection in the set - I could not reach any first-party host for it. Recorded as permanently_closed on converging tier-B/C signals, with the caveat spelled out in the note.",
+  "venues": [
+    {
+      "id": "peche",
+      "name": "Péché",
+      "neighborhood": "downtown",
+      "category": "cocktail-lounge",
+      "address": {
+        "street": "208 W 4th St",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78701"
+      },
+      "cuisine": [
+        "french",
+        "absinthe",
+        "pre-prohibition cocktails"
+      ],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {
+          "day": "sun",
+          "start": "17:00",
+          "end": "22:30",
+          "scope": "bar_and_lounge",
+          "notes": "The venue states 'all night' on Sunday. Start and end are the posted Sunday service hours (5pm-10:30pm) from the same page. Qualifies."
+        },
+        {
+          "day": "mon",
+          "start": "16:00",
+          "end": "22:30",
+          "scope": "bar_and_lounge",
+          "notes": "'All night' Monday, bounded by the posted Monday-Thursday hours of 4pm-10:30pm. Weekday - does not qualify."
+        },
+        {
+          "day": "tue",
+          "start": "16:00",
+          "end": "19:00",
+          "scope": "bar_and_lounge",
+          "notes": "Does not qualify - weekday."
+        },
+        {
+          "day": "wed",
+          "start": "16:00",
+          "end": "19:00",
+          "scope": "bar_and_lounge",
+          "notes": "Does not qualify - weekday."
+        },
+        {
+          "day": "thu",
+          "start": "16:00",
+          "end": "19:00",
+          "scope": "bar_and_lounge",
+          "notes": "Does not qualify - weekday."
+        },
+        {
+          "day": "fri",
+          "start": "16:00",
+          "end": "19:00",
+          "scope": "bar_and_lounge",
+          "notes": "Qualifies - runs an hour past the 18:00 cutoff."
+        }
+      ],
+      "hh_deal_summary": "Half off select food and $6 cocktails from an absinthe and pre-Prohibition bar - 4-7pm on Friday, and all night on Sunday.",
+      "discounts": [
+        {
+          "category": "food",
+          "detail": "1/2 off select food",
+          "example_price": ""
+        },
+        {
+          "category": "cocktails",
+          "detail": "cocktails",
+          "example_price": "$6"
+        }
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {
+        "seats_estimate": null,
+        "walk_in_friendly": true,
+        "counter_dining": true
+      },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": [
+          "absinthe",
+          "pre-prohibition",
+          "bartender-led",
+          "warehouse-district",
+          "late"
+        ],
+        "crowd_profile": "A Warehouse District bar room where the cocktail programme, not the dining room, is the point - the venue describes itself as 'Austin's first absinthe bar', built around pre-Prohibition recipes and a curated wine list, with a French kitchen under executive chef John Lichtenberger running alongside it. In its own words, 'Our bartenders welcome and encourage questions, as we aim to not only provide patrons with quality libations, but to educate them as well', which is the clearest signal available that sitting at the bar and asking what you are drinking is the expected behaviour rather than an imposition. Physical room detail - seat counts, layout, sightlines - could not be established from any first-party page and is deliberately not asserted here.",
+        "noise_level": "lively",
+        "peak_times": [
+          "fri 17:00-19:00",
+          "sun 20:00-22:00"
+        ]
+      },
+      "solo_friendly": {
+        "rating": 4,
+        "notes": "A bar-led room with an explicitly educational bar service style; the Sunday all-night window in particular is the kind of thing you can walk into alone late. Bar seat count is unknown, so this rating rests on the service posture rather than on a counted counter."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "resy",
+        "url": "https://www.pecheaustin.com/"
+      },
+      "website": "https://www.pecheaustin.com/",
+      "sources": [
+        {
+          "url": "https://www.pecheaustin.com/news-item/happy-hour/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour Happy hour all night on Sunday and Monday, and 4-7 p.m. Tuesday through Friday! Features 1/2 off select food and $6 cocktails",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.pecheaustin.com/location/peche/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Monday-Thursday: 4pm - 10:30pm Food Friday: 4pm - 11:30pm Food Saturday 5pm - 11:30pm Food Sunday 5pm - 10:30pm Happy Hour Sunday & Monday: all night Tuesday-Friday: 4pm - 7pm",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.pecheaustin.com/about/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Meaning sin in French, Péché is distinctly Austin's first absinthe bar, a cocktail program headed by bar manager Derek Weiss, showcasing a selection of pre-Prohibition style cocktails and a curated wine list. Executive chef John Lichtenberger brings that same tailored focus to the food menu, providing rich French fare made with the freshest ingredients.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "verified",
+      "verification_notes": "Two separate pages on the venue's own domain were fetched directly and read in full, and they agree: the happy hour announcement page and the hours-and-location page both give 'all night' Sunday and Monday plus 4-7pm Tuesday through Friday. Friday's 16:00-19:00 window is stated exactly and clears the 18:00 cutoff on its own, so the venue's place in the guide does not depend on any inference. The one derived figure is Sunday's window: the venue says 'all night' without naming times, so 17:00-22:30 is taken from the Sunday service hours printed in the adjacent block on the same page. If Sunday food service runs later than the posted 10:30pm, the window is longer, not shorter. Two things to flag for readers. First, there is NO Saturday happy hour - the schedule runs Tuesday through Friday plus Sunday and Monday, and any listing that describes this as a weekend happy hour is wrong. Second, the page does not say whether the deal is bar-only or house-wide; bar_and_lounge is the conservative reading and is not stated by the venue.",
+      "anchor_similarity": 3,
+      "found_by": "g1"
+    },
+    {
+      "id": "deans-italian-steakhouse",
+      "name": "Dean's Italian Steakhouse",
+      "neighborhood": "downtown",
+      "category": "steakhouse",
+      "address": {
+        "street": "110 E 2nd St",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78701"
+      },
+      "cuisine": [
+        "italian",
+        "steakhouse",
+        "handmade pasta"
+      ],
+      "price_tier": "$$$$",
+      "hh_schedule": [
+        {
+          "day": "mon",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "The Veranda. Weekday - does not qualify."
+        },
+        {
+          "day": "tue",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "The Veranda. Weekday - does not qualify."
+        },
+        {
+          "day": "wed",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "The Veranda. Weekday - does not qualify."
+        },
+        {
+          "day": "thu",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "The Veranda. Weekday - does not qualify."
+        },
+        {
+          "day": "fri",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "The Veranda. Qualifies - runs thirty minutes past the 18:00 cutoff."
+        },
+        {
+          "day": "sat",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "The Veranda. Qualifies."
+        },
+        {
+          "day": "sun",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "The Veranda. Qualifies."
+        }
+      ],
+      "hh_deal_summary": "$8 wines, $9 cocktails and $10 plates on The Veranda, every day 5-6:30pm - one of the very few downtown steakhouse happy hours that runs on Saturday and Sunday and does not stop at 6.",
+      "discounts": [
+        {
+          "category": "wine",
+          "detail": "wines by the glass",
+          "example_price": "$8"
+        },
+        {
+          "category": "cocktails",
+          "detail": "cocktails",
+          "example_price": "$9"
+        },
+        {
+          "category": "food",
+          "detail": "plates",
+          "example_price": "$10"
+        }
+      ],
+      "hh_area": "patio_only",
+      "bar_seating": {
+        "seats_estimate": null,
+        "walk_in_friendly": true,
+        "counter_dining": true
+      },
+      "dress_code": "dressy",
+      "scene": {
+        "vibe_tags": [
+          "steakhouse",
+          "patio",
+          "ivy-laced bar",
+          "2nd-street-district",
+          "date-night"
+        ],
+        "crowd_profile": "The happy hour is not in the main dining room - it lives on The Veranda, which the restaurant describes as 'an intimate corner spot with an ivy-laced bar serving drinks and generous happy hour specials', an adjoining space on the Brazos side with patio seating and views of the Tau Ceti mural. It takes reservations from 5pm but states that 'Walk-in guests are always welcome', and Dean's full dinner menu is served there on request, so it functions as a small standalone bar rather than an overflow area. The main room behind it is a formal Italian steakhouse; the Veranda is the informal front of it.",
+        "noise_level": "conversational",
+        "peak_times": [
+          "fri 17:30-18:30",
+          "sat 17:30-18:30"
+        ]
+      },
+      "solo_friendly": {
+        "rating": 4,
+        "notes": "An explicitly walk-in-friendly bar within a room that otherwise runs on reservations, with the full menu available on request - which makes turning up alone at 5pm a normal use of the space. The bar seat count is not published."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "",
+        "url": "https://www.deanssteakhouseaustin.com/the-veranda"
+      },
+      "website": "https://www.deanssteakhouseaustin.com/",
+      "sources": [
+        {
+          "url": "https://www.deanssteakhouseaustin.com/the-veranda",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "DAILY HAPPY HOUR AT THE VERANDA We're expanding The Veranda Happy Hour you know and love to every day of the week. Join us daily for $8 wines, $9 cocktails, and $10 plates. Daily: 5 - 6:30 pm",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.deanssteakhouseaustin.com/menus/happy-hour",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Hours of Operation: Monday - Thursday | 5 - 10pm Friday - Saturday | 5 - 11pm Sunday | 5 - 10pm",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.deanssteakhouseaustin.com/the-veranda",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Nestled on the Brazos side of Dean's Italian Steakhouse is an adjoining space with patio seating and views of Austin's Tau Ceti mural. The Veranda at Dean's is an intimate corner spot with an ivy-laced bar serving drinks and generous happy hour specials, working as the perfect companion to Dean's main dining room. The Veranda accepts reservations beginning at 5 pm and offers daily Happy Hour specials. Dean's full, dedicated menu is served upon request nightly. Walk-in guests are always welcome.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "verified",
+      "verification_notes": "Fetched directly from the venue's own domain. The /menus/happy-hour page the last run identified is a JavaScript menu shell and renders no times at all - the actual schedule is published on /the-veranda, which states 'Daily: 5 - 6:30 pm' and explicitly notes the happy hour was expanded to every day of the week. 17:00-18:30 clears the 18:00 cutoff by thirty minutes, so Friday, Saturday and Sunday all qualify. The aggregator claim of a late-night 11pm-2am window is refuted by the venue's own footer, which closes at 11pm Friday and Saturday and 10pm otherwise. The one thing not stated anywhere first-party is whether the $8/$9/$10 pricing covers the whole Veranda list or a selected happy hour list; the menu PDF behind 'View Happy Hour Menu' did not render.",
+      "anchor_similarity": 2,
+      "found_by": "g1"
+    },
+    {
+      "id": "j-prime-steakhouse-austin",
+      "name": "J-Prime Steakhouse Austin",
+      "neighborhood": "downtown",
+      "category": "steakhouse",
+      "address": {
+        "street": "301 Brazos St, Suite 150",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78701"
+      },
+      "cuisine": [
+        "steakhouse",
+        "american",
+        "south american"
+      ],
+      "price_tier": "$$$$",
+      "hh_schedule": [
+        {
+          "day": "tue",
+          "start": "16:30",
+          "end": "19:00",
+          "scope": "bar",
+          "notes": "Social Hour, bar only. Weekday - does not qualify."
+        },
+        {
+          "day": "wed",
+          "start": "16:30",
+          "end": "19:00",
+          "scope": "bar",
+          "notes": "Social Hour, bar only. Weekday - does not qualify."
+        },
+        {
+          "day": "thu",
+          "start": "16:30",
+          "end": "19:00",
+          "scope": "bar",
+          "notes": "Social Hour, bar only. Weekday - does not qualify."
+        },
+        {
+          "day": "fri",
+          "start": "16:30",
+          "end": "19:00",
+          "scope": "bar",
+          "notes": "Social Hour, bar only. Qualifies."
+        },
+        {
+          "day": "sat",
+          "start": "16:30",
+          "end": "19:00",
+          "scope": "bar",
+          "notes": "Social Hour, bar only. Qualifies."
+        },
+        {
+          "day": "sun",
+          "start": "16:30",
+          "end": "21:00",
+          "scope": "bar",
+          "notes": "Social Hour runs 'til close on Sunday; 21:00 is the posted Sunday closing time. Qualifies, and is the longest window of the week."
+        },
+        {
+          "day": "mon",
+          "start": "16:30",
+          "end": "22:00",
+          "scope": "bar",
+          "notes": "Social Hour 'til close on Monday, bounded by the posted Mon-Sat close of 10pm. Weekday - does not qualify."
+        }
+      ],
+      "hh_deal_summary": "A bar-only Social Hour at a downtown steakhouse that runs to 7pm Friday and Saturday and all the way to close on Sunday - roughly $12 drinks and $15 plates.",
+      "discounts": [
+        {
+          "category": "cocktails",
+          "detail": "select drinks",
+          "example_price": "$12"
+        },
+        {
+          "category": "food",
+          "detail": "discounted appetizers",
+          "example_price": "$15"
+        }
+      ],
+      "hh_area": "bar_only",
+      "bar_seating": {
+        "seats_estimate": null,
+        "walk_in_friendly": true,
+        "counter_dining": true
+      },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": [
+          "steakhouse",
+          "bar-only-deal",
+          "wagyu",
+          "dry-aged",
+          "brazos-street"
+        ],
+        "crowd_profile": "The deal is fenced to the bar - the menu heading itself reads 'Social Hour (Bar Only)' - so this is a bar-seat proposition inside a full-dress downtown steakhouse rather than something you can take to a table. The restaurant positions itself as a traditional American steakhouse crossed with South American cooking, trading on wagyu and dry-aged cuts. Room specifics (bar length, seat count, noise) could not be established from any page reachable from this environment and are not asserted.",
+        "noise_level": "lively",
+        "peak_times": [
+          "fri 17:00-19:00",
+          "sat 17:00-19:00"
+        ]
+      },
+      "solo_friendly": {
+        "rating": 4,
+        "notes": "A bar-only happy hour is by construction a solo-friendly one - the seat you need is the seat the deal is attached to. Rated 4 rather than 5 only because nothing first-party describes the bar itself."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "opentable",
+        "url": "https://www.opentable.com/r/j-prime-steakhouse-austin-core-austin"
+      },
+      "website": "https://www.opentable.com/r/j-prime-steakhouse-austin-core-austin",
+      "sources": [
+        {
+          "url": "https://www.opentable.com/r/j-prime-steakhouse-austin-core-austin",
+          "tier": "A",
+          "type": "booking_platform",
+          "claim": "hours",
+          "quote": "Social Hour (Bar Only) Tuesday-Saturday 4:30-7:00pm, Sunday-Monday 4:30-close",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.opentable.com/r/j-prime-steakhouse-austin-core-austin",
+          "tier": "A",
+          "type": "booking_platform",
+          "claim": "hours",
+          "quote": "Mon-Sat 4:00 pm-10:00 pm Sun 4:00 pm-9:00 pm",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Two things are unresolved and neither of them changes whether the venue qualifies, only the precise numbers. First, the venue's own domain jprimesteakhouse.com is denied by this environment's egress gateway (403 to CONNECT, logged in the proxy's failure list), so the hours come from its OpenTable page instead - a first-party host, and the 'Social Hour (Bar Only)' block there is restaurant-supplied menu content, not listing metadata. That page would not render through curl and had to be read through WebFetch's markdown conversion; I did not see the raw HTML. Second, the start time is contested: the menu heading says 4:30pm, while a reviewer-derived FAQ blurb on the same page says '4-7 PM', and search snippets from Yelp and Tripadvisor also say 4-7. Friday and Saturday qualify under either reading (both end at 7pm) and Sunday qualifies under either (it runs to close, posted at 9pm). What to ring and ask: whether Social Hour starts at 4:00 or 4:30, and whether the Sunday 'til close' window really does run the full five hours. Note also a minor conflict on the Saturday closing time - the OpenTable hours block says 10pm, search snippets say 10:30pm.",
+      "anchor_similarity": 2,
+      "found_by": "g1"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Rules & Regs (Fairmont Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "Tested and fails, and the last run's open question is now answered. Two live first-party pages were fetched and read: fairmont-austin.com/dine/rules-regs/ and the corporate page fairmont.com/en/hotels/austin/fairmont-austin/dining/rules-and-regs.bar.html. Both carry the identical contact block - 'HOURS / Wednesday - Saturday: 5:00pm - 11:00pm / Happy Hour: 5:00pm - 6:00pm'. A 17:00-18:00 window ends exactly at the cutoff and fails the evening test, and it fails it on Friday and Saturday alike. The 'Thursday through Sunday' days the previous run could not source come from Fairmont Austin's own blog post 'Best Rooftop Happy Hours in Austin, Texas' (og article:published_time 2024-01-08, modified the same day), which reads 'Rules & Regs / Thursday - Sunday 6:00 - 8:00pm'. That 6-8pm window would have qualified, but it is a two-and-a-half-year-old marketing post and it is contradicted by the venue's current operating days: Rules & Regs is not open on Sunday any more. The live contact block on two independent first-party hosts wins."
+    },
+    {
+      "name": "Fixe Southern House",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "Tested and fails. fixesouthernhouse.com is blocked by this environment's egress proxy (EGRESS_BLOCKED on both curl and WebFetch), so the check went through its OpenTable page at opentable.com/fixe, a first-party host, which reads 'Happy Hour Daily 4:00 pm-6:00 pm' alongside 'Dinner Mon-Thu, Sun 5:00 pm-9:00 pm / Fri, Sat 5:00 pm-10:00 pm'. A window ending at exactly 18:00 fails, exactly as the previous run suspected. The end time is now confirmed from a first-party listing rather than editorial, and it is 6:00pm, not 6:30 or 7. The days are fine - it is only the clock that kills it."
+    },
+    {
+      "name": "Red Ash Italia",
+      "neighborhood": "downtown",
+      "rejection_reason": "hh_discontinued",
+      "note": "Tested and fails. redashgrill.com was fetched directly - home, /menu and /contact all returned real text - and the word 'happy' does not appear anywhere on the domain. The contact page states 'SERVING DINNER / 5PM-10PM EVERY DAY', which makes the secondary sources' 4:30pm start physically impossible, and the menu page offers exactly three menus (Dinner Wine & Cocktails, Spirits & Cellar, After Dinner) with no happy hour list among them. The Time Out 'daily' claim and the 4:30-6:30pm Mon-Fri claim are both stale; even if the latter were current it would only have caught Friday and would have ended at 18:30, so this was never a strong candidate. A live page that 200s with no happy hour block at all is the evidence that matters here."
+    },
+    {
+      "name": "Small Victory",
+      "neighborhood": "downtown",
+      "rejection_reason": "no_weekend_hh",
+      "note": "Tested and fails, and the geography question is settled in favour of in-scope. On scope: 108 E 7th St is between Brazos and Congress, one block off Congress Ave inside the core downtown grid - it belongs to downtown, so it was screened rather than dismissed. On the merits: smallvictory.bar was fetched directly (home, /about, /food-menu, /drink-menu, /events) and the string 'happy' appears nowhere on the site. The /about page publishes an hours block reading 'Hours / Tuesday-Saturday / 5pm-1am' with no happy hour beside it, and the full food menu renders in the served HTML with fixed prices ($7 olives, $16-$44 cheese and charcuterie, $17 cocktails) and no discounted window, section or time. The listings' agreed '5-8pm happy hour' is not the venue's own claim and the venue's own pages contradict it by omission. Worth adding for the guide's purposes: this is a genuinely serious classic-cocktail bar (Clinebell ice programme, Esquire and World's 50 Best mentions per its own about page) that simply does not run a happy hour."
+    },
+    {
+      "name": "BarChi Sushi",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "Could NOT reach - the conflict from the last run is still unresolved and I want that recorded honestly rather than papered over. barchisushi.com sits behind a Cloudflare bot interstitial: curl with a plain UA returns 403, curl with full browser headers (Chrome UA, Accept, Accept-Language, Upgrade-Insecure-Requests) returns 403, WebFetch returns 403, and hitting /wp-json/wp/v2/pages returns the 'Just a moment...' challenge page rather than JSON. Paths tried: /, /happy-hour, /menu, /menus, /menu/?menu=happy-hour. instagram.com/barchisushi/ renders 9 characters of text; facebook.com/barchisushi/ redirects to a login wall. No Toast, Tock, Resy or SevenRooms page for the venue could be located. So the two competing claims - Mon-Sat 4-7pm plus Fri/Sat 10pm-12am plus all-day Sunday 3-10pm, versus happy hour Monday-Saturday only with Sunday merely open - remain exactly as unresolved as the previous run left them. Flagging that this is still a live lead, not a probable dud: even the more conservative reading (Mon-Sat 4-7pm) would qualify Friday and Saturday. It would still have to clear the upscale bar afterwards, which a mid-priced neighbourhood sushi bar may not."
+    },
+    {
+      "name": "The Quill Room (Austin Proper Hotel)",
+      "neighborhood": "downtown",
+      "rejection_reason": "no_weekend_hh",
+      "note": "Tested and fails. The hard re-check the last run asked for was done and it came back empty. properhotel.com is blocked by the egress proxy (EGRESS_BLOCKED), so the check went through opentable.com/r/the-quill-room-austin, a first-party host: it publishes the operating hours 'Thu 6:00 pm-12:00 am / Fri, Sat 6:00 pm-1:00 am' and carries no happy hour information of any kind - no menu section, no schedule, no mention. The reasoning that a 6pm open forces any happy hour to be an evening one is sound, but it only pays off if a happy hour exists, and no first-party surface says one does. Re-open this only if properhotel.com becomes reachable."
+    },
+    {
+      "name": "Fulton (Fairmont Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "no_weekend_hh",
+      "note": "Tested and fails. fairmont-austin.com/dine/fulton/ was fetched directly and its contact block reads 'HOURS / Daily / 7:00am - 1:00am'. The string 'happy hour' does not appear on the page at all. Fulton is the hotel's all-day lobby bar rather than a happy-hour venue, and the Fairmont's own rooftop-happy-hour blog post names only Rules & Regs among its own outlets. A live first-party page with full hours and no happy hour block is the answer."
+    },
+    {
+      "name": "Garrison (Fairmont Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "no_weekend_hh",
+      "note": "Tested and fails. fairmont-austin.com/dine/garrison/ was fetched directly and its contact block reads 'HOURS / Tuesday & Wednesday: 5:00pm - 9:00pm / Thursday - Saturday: 5:00pm - 10:00pm'. No happy hour appears anywhere on the page. Garrison is a Michelin-recommended steakhouse and would have been a strong entry on caliber, but it simply does not run one - and it is closed Sunday and Monday besides."
+    },
+    {
+      "name": "The Peacock (Austin Proper Hotel)",
+      "neighborhood": "downtown",
+      "rejection_reason": "no_weekend_hh",
+      "note": "Tested and fails. properhotel.com is egress-blocked, so the check ran through opentable.com/r/the-peacock-mediterranean-grill-austin, a first-party host: it publishes 'Mon-Wed, Sun 7:00 am-10:00 pm / Thu-Sat 7:00 am-10:30 pm' and no happy hour information of any kind. This matches the previous run's finding exactly - operating hours surface everywhere, a happy hour surfaces nowhere - and it is now confirmed against a first-party listing rather than search snippets."
+    },
+    {
+      "name": "Corner (JW Marriott Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "Tested and fails. cornerrestaurantaustin.com and marriott.com are both blocked by the egress proxy, so the check went through opentable.com/r/corner-austin, a first-party host. Its 'Hora Feliz' happy hour block reads 'Mon - Fri - 4:00 PM - 6:00 PM' with '$7 Texan Tapas, and drink specials you won't want to miss'. Friday is a qualifying day but 16:00-18:00 ends exactly at the cutoff, so it fails the evening test; Saturday and Sunday are excluded outright. Noting one wrinkle for the record: the same page also shows a '3pm-5pm' figure elsewhere in that section, which would fail even more clearly. Either reading kills it."
+    },
+    {
+      "name": "Lambert's Downtown Barbecue",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "Tested and fails, as the previous run predicted. lambertsaustin.com is blocked by the egress proxy (EGRESS_BLOCKED) and exploretock.com/lamberts returns 403, so no page on a first-party host could be opened. What is available is the restaurant's own happy hour menu PDF, whose header reads 'HAPPY HOUR MENU BAR ONLY MONDAY-FRIDAY FROM 3-5PM HALF OFF BAR FOOD MENU', reproduced consistently across independent listings along with the detail that it runs at the Bar & Whiskey with $2 off cocktails, draft beer and wine. A 15:00-17:00 window fails on both axes at once: it excludes Saturday and Sunday entirely, and on Friday it ends a full hour before the 18:00 cutoff. Recorded as afternoon_only rather than unverifiable because the failure is unambiguous and consistent across every source, but flagging that the confirming text is the venue's own PDF as hosted by a third party, not a page on the venue's domain."
+    },
+    {
+      "name": "Trace (W Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "permanently_closed",
+      "note": "This is the weakest rejection in my set and the caveat is part of the finding. No first-party host was reachable: traceaustin.com returns nothing through the proxy and marriott.com is explicitly EGRESS_BLOCKED, so I could not open a page belonging to the venue or the hotel. What is visible from allowlisted and search surfaces is convergent: the Yelp listing for 'TRACE RESTAURANT - 200 Lavaca Street' is titled CLOSED and was still titled CLOSED when updated in both March and June 2026, and a separate restaurant directory carries the banner 'THIS RESTAURANT HAS CHANGED NAMES'. The only happy hour claims that surface are do512 weekly event listings for a 5-7pm window and a listing-derived 'Sunday-Thursday 4:00pm to 6:00pm', neither of which would qualify - the first excludes Friday and Saturday in its weekly recurrence pages, the second ends exactly at the cutoff and excludes Friday and Saturday outright. So even on the most generous reading of a venue that appears not to exist any more, there is no weekend-evening window here. Re-check only if marriott.com becomes reachable."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "agent": "d1",
+  "scope": "Discovery sweep of the ATX FYI 'Ultimate Austin Happy Hour Guide' directory (https://atxfyi.com/happy-hours), a single editorial page carrying 136 venues with a structured 'hh hours:' day-and-time line each, self-dated 'updated may 27 2026'. Parsed in full and filtered mechanically against scripts/rules.py rather than read by eye. Run by the coordinator at the user's request, outside the district fan-out.",
+  "notes": "TIER C, DISCOVERY ONLY. This is an editorial listicle: under docs/METHODOLOGY.md it may never establish hours, so nothing here is published on its authority and no venue record is emitted by this agent. Its value is coverage -- it is a different retrieval path from both the district searches and the hotel sweep, and it surfaced venues the first run never named at all.\n\nMethod: 136 entries parsed, 58 passed a mechanical weekend-AND-evening screen of the quoted hours line, and those were triaged by caliber and by whether central-Austin scope applies. Everything below is a LEAD, not a finding.\n\nWHY THEY ARE ALL unverifiable_source: none of these venues' own domains are reachable from this environment. The egress allowlist in docs/network-allowlist.txt was built from the FIRST run's candidate set, so a venue that run never named has no allowlist entry, and every probe returns 000 before TLS. Confirmed against twelve hosts (deadrabbitaustin.com, maikoaustin.com, lousaustin.com, dumontsdownlow.com, firehouseloungeaustin.com, sanjosehotel.com, numero28.com, thebackspaceaustin.com, speakeasyaustin.com, devilmaycareaustin.com and two spelling variants). This is the re-run's own coverage gap, and it is fixable: the hosts are added to docs/network-allowlist.txt so the next run can open them.\n\nCORROBORATION for leads other agents own this run, recorded here rather than acted on, because a tier C source may not settle any of them:\n- Peche: 'sun & mon all night. tue - sat 4:00pm to 7:00pm' -- matches the claim g1 is testing, and would qualify on both Sunday and Friday.\n- Dean's Italian Steakhouse: 'daily 5 to 6:30pm' at 110 E 2nd St -- matches the claim g1 is testing.\n- BarChi Sushi: 'mon - sat 3:00pm to 7:00pm. fri - sat 10:00pm to 12am. sun all day' -- this is the GENEROUS side of the conflict g1 was sent to resolve, and it would qualify three ways over.\n- Jeffery's: listed TWICE on the same page with incompatible hours -- 'mon all night & sun all night (in the lounge)' and 'mon all night. tues - sun 4:30 to 6:30pm'. Either would qualify on Sunday. A source that contradicts itself within one page is exactly why tier C cannot establish hours; flagged for g4.\n- June's All Day: 'daily 4:00pm to 6:00pm' -- ends at exactly 18:00, so if first-party text agrees, g2 has a clean afternoon_only kill.\n\nAlso noted: Clark's Oyster Bar (1200 W 6th, $$$, in scope and correct caliber) is listed twice as 'mon - fri 3:00pm to 5:00pm' and 'daily 3:00pm to 5:00pm'. Both end at 17:00 and fail the evening test outright, so it is not a lead under either reading and is not recorded below.",
+  "venues": [],
+  "rejected": [
+    {
+      "name": "Devil May Care",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 500 W 6th St Suite 100, 78701. The strongest new candidate this directory produced and absent from the first run entirely, neither published nor rejected. Directory gives 'wed 5 to 9:00pm | thurs - sat 5 - 6:30pm', so Friday and Saturday 17:00-18:30 would both clear the filter, and the caliber reads right for this guide: $$$, described as an upscale dim underground lounge with Mediterranean-inspired dishes, inventive cocktails and live DJs, with $2 oysters and half-price bottles of wine. Blocked: devilmaycareaustin.com, www.devilmaycareaustin.com and devilmaycarebar.com all return 000 (not on the egress allowlist). Highest-priority first-party check for the next run."
+    },
+    {
+      "name": "The Dead Rabbit",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 204 E 6th St, 78701. Austin outpost of the New York cocktail bar, which puts it well inside the 'serious cocktail lounge' bar on caliber. Directory gives 'sun - thur 3:00pm to 6:00pm & 11:00pm to 2:00am': the afternoon window ends at exactly 18:00 and fails, but the 23:00-02:00 window crosses midnight and runs on SUNDAY, which qualifies as a late-night weekend window under rules.is_late_night. A second late-night entry of the same shape as the anchor venue's 'Tuna After Dark'. deadrabbitaustin.com and thedeadrabbit.com both 000."
+    },
+    {
+      "name": "Hotel San Jose",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 1316 S Congress Ave, 78704. Bunkhouse boutique hotel with a courtyard bar, so it belongs to the hotel F&B vein that METHODOLOGY.md identifies as the highest-yield one for the weekend filter, and the first run's hotel agent never reached it. Directory gives 'mon - thur 2 to 6:00pm; daily after 9:00pm in courtyard lounge' -- the afternoon half is weekday-only and fails, but a DAILY after-9pm courtyard window would qualify on all three weekend nights. sanjosehotel.com returns 000. Worth pairing with the Hotel Magdalena and Summer House checks, all Bunkhouse properties on the same stretch."
+    },
+    {
+      "name": "Lou's",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 1900 E Cesar Chavez St, 78702. Directory gives 'daily 4-6:00pm & 9-10:00pm'. The 16:00-18:00 half ends at exactly the cutoff and fails, but the 21:00-22:00 half runs DAILY, which would qualify Friday, Saturday and Sunday as a late-night window. Caliber is the open question rather than the hours -- $$ and not yet assessed against the high-caliber bar. lousaustin.com returns 000."
+    },
+    {
+      "name": "Dumont's Down Low",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 214 W 4th St Ste B, 78701. Described as a cozy sophisticated underground bourbon bar with an extensive whiskey selection and vintage speakeasy setting, which reads as a serious cocktail bar. Directory gives 'mon - fri 5:00pm to 7:00pm sun 5:00pm to 2am', so Friday 17:00-19:00 would qualify and a Sunday 17:00-02:00 window would qualify and additionally count as late-night. Food programme unassessed and may not clear 'real food'. dumontsdownlow.com returns 000."
+    },
+    {
+      "name": "Firehouse Lounge",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 605 Brazos St, 78701. Speakeasy-style cocktail bar behind a hostel lobby. Directory gives 'mon - wed 5:00pm to 8:00pm, thurs - sun 12:00pm to 8:00pm', so Friday, Saturday and Sunday would all run to 20:00 and clear the evening test comfortably. Caliber is the open question: the room is a serious cocktail bar but the food programme may be too thin for this guide, and the hostel setting cuts against the 'worth being seen in' framing. firehouseloungeaustin.com returns 000."
+    },
+    {
+      "name": "Maiko Sushi Lounge",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 311 W 6th St, 78701. Directory gives 'daily 5:00pm to close', which would qualify every weekend night and is the single most generous claim in the whole directory -- and for that reason the one most in need of first-party confirmation, since 'to close' is exactly the phrasing that turns out to mean a permanent bar-menu price list rather than a happy hour. If real, the closest match in the directory to the anchor venue's counter-and-late-window shape. maikoaustin.com and maikosushilounge.com both 000."
+    },
+    {
+      "name": "Numero 28",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 452 W 2nd St, 78701, in the 2nd Street District. Directory gives 'mon - fri 4:30 - 6:30pm. sun 12 - 6:30pm', so Friday 16:30-18:30 and Sunday 12:00-18:30 would both clear 18:00, by thirty minutes in each case -- the margin that the Uchi and Aris re-checks this run showed is precisely where records go wrong, so the end time is the thing to confirm. numero28.com returns 000."
+    },
+    {
+      "name": "The Backspace",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 507 San Jacinto Blvd, 78701. Neapolitan pizza room from the Parkside group. Directory gives 'tue - sat 5:00pm to 6:30pm', so Friday and Saturday 17:00-18:30 would qualify. Caliber is arguable -- a small chef-driven pizzeria rather than a destination dining room -- so it needs a scope call as well as an hours check. thebackspaceaustin.com returns 000."
+    },
+    {
+      "name": "Speakeasy Austin",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 412 Congress Ave D, 78701. Directory gives 'mon all day. tue - sun 3:00pm to 7:00pm', so Friday, Saturday and Sunday would all run to 19:00. Caliber is the likely failure point rather than the hours: a long-running multi-level bar and live music venue, which is closer to the nightlife end than the chef-driven end of this guide's range. speakeasyaustin.com returns 000."
+    },
+    {
+      "name": "Stagger Lee",
+      "neighborhood": "rainey",
+      "rejection_reason": "unverifiable_source",
+      "note": "LEAD, NEVER TESTED -- domain unreachable, not a substantive rejection. 87 Rainey St, 78701. Directory gives 'mon - fri 3:00pm to 7:00pm', so only Friday would qualify, 15:00-19:00. Recorded because the first run's Rainey agent named no candidate at this address at all, and g4 is separately sweeping Rainey this run; whether it clears the caliber bar is unassessed."
+    },
+    {
+      "name": "Cheer Up Charlies",
+      "neighborhood": "downtown",
+      "rejection_reason": "not_upscale",
+      "note": "TESTED AGAINST THE CALIBER BAR, not a reachability problem. 900 Red River St, 78701. Its hours would qualify twice over -- directory gives 'tue - sat 6:00pm to 8:00pm | sun 4 to 10:00pm', and both a Fri/Sat 18:00-20:00 window and a Sunday 16:00-22:00 window clear the evening test -- which is exactly why it is recorded rather than silently dropped. It fails on caliber, not on the filter: an outdoor Red River live-music and queer nightlife venue with drink specials and no serious food programme, which is the 'cheap drink specials are out regardless of how good the deal is' case."
+    },
+    {
+      "name": "Gibson Street Bar",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "not_upscale",
+      "note": "TESTED AGAINST THE CALIBER BAR, not a reachability problem. 1109 S Lamar Blvd, 78704. Directory gives 'mon - fri 4:00pm to 7:00pm', so Friday 16:00-19:00 would clear the filter on hours. Fails on caliber: a casual neighbourhood bar with a patio and bar food, not a chef-driven room, a serious cocktail lounge or a wine bar with real food."
+    },
+    {
+      "name": "Hole in the Wall",
+      "neighborhood": "downtown",
+      "rejection_reason": "not_upscale",
+      "note": "TESTED AGAINST THE CALIBER BAR, not a reachability problem. 2538 Guadalupe St, 78705. Directory gives 'mon - sat 3:00pm to 8:00pm. sun all day', which would qualify on Friday, Saturday and Sunday alike. Fails twice: it is a campus dive bar with $ pricing and select drink specials, and 2538 Guadalupe is in the UT campus district, which is not one of this guide's six central districts either. Neighborhood recorded as downtown only because the schema has no campus value; the operative reason is caliber."
+    },
+    {
+      "name": "Carve American Grille",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "out_of_scope_area",
+      "note": "TESTED FOR SCOPE, not a reachability problem. 7415 SW Parkway #1, 78735 -- Oak Hill / southwest Austin, well outside the six central districts this guide covers. Its hours would otherwise have qualified: directory gives 'daily 3 to 6:30pm', a daily window clearing 18:00 by thirty minutes. Recorded so the same $$$ steak-and-cocktails listing is not re-researched next run. Neighborhood field is a required enum with no out-of-scope value; the note is the operative fact."
+    },
+    {
+      "name": "Salt Traders Coastal Cooking",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "out_of_scope_area",
+      "note": "TESTED FOR SCOPE, not a reachability problem. 1101 S Mopac Expwy, 78746 -- West Lake Hills, explicitly named as out of scope in README.md. Directory gives 'mon 3:30-9:00pm. tue - fri 3:30-6:30pm', so Friday 15:30-18:30 would otherwise have cleared the filter. Recorded to close the lead permanently. Neighborhood field is a required enum with no out-of-scope value; the note is the operative fact."
+    }
+  ]
+}
