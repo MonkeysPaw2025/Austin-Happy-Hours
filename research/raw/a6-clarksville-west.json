@@ -1,0 +1,244 @@
+{
+  "district": "clarksville-west",
+  "venues": [
+    {
+      "id": "aris",
+      "name": "Aris",
+      "neighborhood": "clarksville-west",
+      "category": "steakhouse",
+      "address": {"street": "1111 W 6th St", "city": "Austin", "state": "TX", "zip": "78703"},
+      "cuisine": ["mediterranean", "steakhouse", "seafood"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "fri", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Venue's own page describes happy hour as daily and available at the bar (first come, first served), in the dining room, and on the patio."},
+        {"day": "sat", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Covered by the 'daily' framing on the venue's own page; not separately itemized per weekday."},
+        {"day": "sun", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Covered by the 'daily' framing on the venue's own page; not separately itemized per weekday."}
+      ],
+      "hh_deal_summary": "A daily 5:00-6:30pm happy hour at this Clarksville Mediterranean steakhouse, with cocktail specials, wines by the glass and a short list of kitchen bites, taken at the bar, in the dining room or on the patio.",
+      "discounts": [
+        {"category": "cocktails", "detail": "Cocktail specials on the happy hour menu; a widely repeated secondary claim of 50% off signature cocktails could not be confirmed on the venue's own page.", "example_price": null},
+        {"category": "wine", "detail": "Wines by the glass featured on the happy hour menu; a secondary claim of $10 select glasses is unconfirmed first-party.", "example_price": null},
+        {"category": "food", "detail": "Featured happy hour menu items including the Aris burger, an octopus skewer and a tenderloin skewer.", "example_price": null}
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {"seats_estimate": null, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["steakhouse", "mediterranean", "date-night", "bar-forward", "clarksville"],
+        "crowd_profile": "A modern Mediterranean steakhouse room on West 6th west of Lamar, built around dry-aged prime cuts and a cocktail program the restaurant foregrounds in its own copy. The happy hour is unusually generous in footprint for the category: rather than being penned into the bar, it is served at the bar, in the dining room and on the patio, with bar seats offered first come, first served. I could not open the venue's pages directly, so seat count, lighting and how dressed-up the room actually reads are unconfirmed.",
+        "noise_level": "conversational",
+        "peak_times": ["fri 17:00-18:30", "sat 17:00-18:30"]
+      },
+      "solo_friendly": {"rating": 4, "notes": "The venue's own happy hour copy states bar seating is first come, first served, which is the structural precondition for walking in alone and eating at the counter. Actual counter depth and whether solo diners are common there is unverified."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": "opentable", "url": "https://www.opentable.com/r/iris-austin"},
+      "website": "https://arisrestaurant.us/",
+      "sources": [
+        {
+          "url": "https://arisrestaurant.us/menu/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "happy hour is offered daily from 5:00–6:30 p.m. with cocktail specials, wines by the glass, and featured menu items like their burger, octopus skewer, and tenderloin skewer. Guests can enjoy it at the bar (first come, first served), dining room, or patio.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://arisrestaurant.us/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Aris Restaurant – Mediterranean Steakhouse",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Hours read from a search-index snippet of the venue's own page (arisrestaurant.us); the page could not be opened directly because this environment blocks all outbound HTTPS except GitHub, so currency is unconfirmed. Call before going. Two specific open questions: (1) one aggregator reported the window as 4:30-6:00pm rather than 5:00-6:30pm — if that is the true window this venue FAILS the filter outright, so the end time is the single load-bearing fact to re-check; (2) 'daily' is the venue's own framing and I could not see a per-day table, so Sat and Sun are inferred from that word rather than independently listed. Discount percentages and example prices were deliberately left null because the only sources for them were editorial. Bar seat count, noise level and dress code are inferred from category, not observed.",
+      "anchor_similarity": 2
+    },
+    {
+      "id": "nightcap",
+      "name": "Nightcap",
+      "neighborhood": "clarksville-west",
+      "category": "cocktail-lounge",
+      "address": {"street": "1401 W 6th St", "city": "Austin", "state": "TX", "zip": "78703"},
+      "cuisine": ["new american", "cocktails", "small plates"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "fri", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": "Friday is the only qualifying day; the same window also runs Tue-Thu, which fails the weekend test. Closed Saturday for happy hour and closed Sunday and Monday entirely."}
+      ],
+      "hh_deal_summary": "A Friday 5:00-7:00pm happy hour at this Old West Austin cocktail bar, with $5 and $10 cocktails and a short menu of $10 plates alongside an $18 charcuterie board.",
+      "discounts": [
+        {"category": "cocktails", "detail": "Happy hour cocktails at two price points, built on spirits including vodka, bourbon, tequila and rye, plus zero-proof options.", "example_price": "$5"},
+        {"category": "food", "detail": "Happy hour plates including tomatillo jam, a hummus platter and a Carolina Gold rice dish.", "example_price": "$10"},
+        {"category": "food", "detail": "Assorted cheese and charcuterie board with Italian prosciutto, Spanish chorizo, mixed olives, Marcona almonds and house-baked focaccia.", "example_price": "$18"}
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {"seats_estimate": null, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["cocktail-bar", "late-night", "intimate", "date-night", "old-west-austin"],
+        "crowd_profile": "A small contemporary American cocktail room at the western end of West 6th, pouring sparkling wines, local and international spirits and a built-out cocktail list, with a food menu substantial enough to eat a real meal from. The room keeps genuinely late hours for this stretch of town — open to midnight Thursday through Saturday — which makes the Friday happy hour the front edge of a long evening rather than a last stop before dinner elsewhere. A West 6th district listing characterizes it as a late-night, date-night room; I could not open the venue's own pages, so seat count, lighting and noise are unconfirmed.",
+        "noise_level": "conversational",
+        "peak_times": ["fri 17:00-19:00"]
+      },
+      "solo_friendly": {"rating": 4, "notes": "A cocktail-bar-first room with a full food menu, which normally supports eating alone at the counter. Counter length and whether solo dining is actually common there could not be verified."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": "opentable", "url": "https://www.opentable.com/nightcap"},
+      "website": "https://nightcapaustin.com/",
+      "sources": [
+        {
+          "url": "https://www.nightcapaustin.com/menu/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour Times: Tuesday - Friday 5:00 PM - 7:00 PM",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.nightcapaustin.com/location/nightcap/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour is served 5-7 Tuesday through Friday.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.nightcapaustin.com/menu/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "menu",
+          "quote": "Happy hour food offerings include items like an assorted cheese and charcuterie board with Italian prosciutto, Spanish chorizo, mixed olives, Marcona almonds, and house-baked focaccia for $18.00, plus several $10.00 appetizers featuring dishes like tomatillo jam items, hummus platters, and Carolina Gold rice dishes.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://6street.com/listing/nightcap/",
+          "tier": "C",
+          "type": "listing",
+          "claim": "scene",
+          "quote": "The space is known as a late night, date night spot for guests and friends alike. They serve sparkling wines, local and international spirits and well-crafted cocktails.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Hours read from search-index snippets of the venue's own pages (nightcapaustin.com/menu/ and /location/nightcap/); the pages could not be opened directly because this environment blocks all outbound HTTPS except GitHub, so currency is unconfirmed. Call before going. Two independent snippets of the venue's own site agree on Tue-Fri 5-7pm, which is the strongest agreement I obtained for any venue in this district. Only the Friday leg is listed above; Tue-Thu is excluded as a weekday. Open question: whether any Saturday window exists — the room is open to midnight Thursday through Saturday but no Saturday happy hour surfaced. Note the venue also runs a Sunday 'Burgers and Burgundy' event ($40 for a smash burger plus six wine tasters); I treated that as a priced event, not a happy hour, per the false-positive rule. Bar seat count, noise level and dress code are inferred, not observed.",
+      "anchor_similarity": 3
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Better Half Coffee & Cocktails",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "not_a_real_hh",
+      "note": "SEED LEAD CHASED AND NOT SUPPORTED. 406 Walsh St. A search restricted to betterhalfbar.com surfaced the venue's own schedule as 'happy hours Tuesday-Friday from 3pm-6pm' and returned NO reverse happy hour text anywhere on the site. That window ends exactly at 6:00pm and excludes Sat/Sun, so it fails twice. The claimed 9pm-10pm daily / 4pm-10pm Sunday reverse happy hour traces only to aggregators (austinites101, happieguide, ultimatehappyhours, Yelp-derived snippets) and is contradicted by the venue's own posted hours on the same page: Sunday 8am-8pm. A 9pm reverse happy hour cannot run in a room that closes at 8pm, and a 4pm-10pm Sunday window cannot run six hours past close. Also fails the upscale bar independently: an all-day coffee shop and casual bar sharing a lot with Hold Out Brewery. Recommend deleting this seed so it does not resurface."
+    },
+    {
+      "name": "Uchiko",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "afternoon_only",
+      "note": "4200 N Lamar Blvd, 78756 — Rosedale edge, in territory, and by far the highest anchor-similarity room in this district (modern Japanese, counter seating, serious drinks program; would score 4-5 against Kitsu Nori). Rejected on the exact-6:00pm rule: a search restricted to uchiko.uchirestaurants.com reports 'happy hour runs daily from 4pm - 6pm'. Aggregators variously claim 4-6:30pm or a 5-6:30pm 'Sake Social'; I deferred to the venue's own domain. This is the one rejection most worth a second look if anyone gets fetch access, since a 6:30pm end would make it the district's best entry."
+    },
+    {
+      "name": "Clark's Oyster Bar",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "afternoon_only",
+      "note": "1200 W 6th St. Sources split between Mon-Fri 3-5pm and Sat/Sun 3-5pm; both end at 5:00pm and fail the evening test. All available hours sourcing was Yelp/OpenTable/listicle tier, which is forbidden for hours regardless, and I could not obtain a clarksoysterbar.com snippet before the search budget ran out."
+    },
+    {
+      "name": "Josephine House",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "afternoon_only",
+      "note": "1601 Waterston Ave. Happy hour reported Tue-Fri 3:00-5:00pm — no weekend day, ends an hour before the cutoff. A separate 'Sunday evenings 50% off bottles from Jeffrey's list' promotion surfaced; I treated it as a standing bottle discount rather than a happy hour window, and it could not be confirmed on josephineofaustin.com."
+    },
+    {
+      "name": "Jeffrey's",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "unverifiable_source",
+      "note": "1204 W Lynn St. Clarksville fine-dining institution with a real bar and an obvious fit for this guide, but no happy hour schedule surfaced from its own domain and no weekend evening window appeared in any search. Search budget exhausted before a site-restricted query could be run — this is the biggest genuine gap in my coverage."
+    },
+    {
+      "name": "Rosie's Wine Bar",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "no_weekend_hh",
+      "note": "1130 W 6th St. Happy hour reported Mon-Fri 3:00-5:00pm (half off spritzes and bottles) — weekday-only and ends at 5pm. Notable that the room itself runs late on weekends (Sat to 1am, Sun to 10pm) with no happy hour attached to those hours. Hours sourcing was aggregator-tier only; rosiesaustin.com could not be reached or searched before budget ran out."
+    },
+    {
+      "name": "Cafe Josie",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "permanently_closed",
+      "note": "1200 W 6th St — listed as CLOSED. Its former 4-7pm happy hour (half off appetizers, $1 off margaritas) still circulates widely on happy hour aggregator sites and would otherwise look like a strong weekend candidate. Do not carry it forward."
+    },
+    {
+      "name": "Swedish Hill",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "not_upscale",
+      "note": "1128 W 6th St. Bakery and cafe, open 7:00am-5:00pm daily. No evening service and no bar program, so it cannot produce an evening happy hour."
+    },
+    {
+      "name": "J Carver's",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "unverifiable_source",
+      "note": "Modern American chophouse on West 6th — exactly the right category. A search restricted to jcarveratx.com returned its menu, about, FAQ and private dining pages but surfaced no happy hour page or times at all, which suggests there may be no published happy hour. Could not confirm either way."
+    },
+    {
+      "name": "Wink",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "unverifiable_source",
+      "note": "1014 N Lamar. Searched as instructed but returned no results for a West 6th / Clarksville room under this name; the long-running Wink may no longer be operating. No hours obtainable and status unconfirmed."
+    },
+    {
+      "name": "Flo's Wine Bar & Bottle Shop",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "no_weekend_hh",
+      "note": "3111 W 35th St, Tarrytown — in territory and a genuine wine bar with a pizzeria attached. Happy hour reported as weekdays only (4:30-6:00pm, or 3-5pm in summer). No weekend window, and the weekday window would fail the 6:00pm rule anyway."
+    },
+    {
+      "name": "Olive & June",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "unverifiable_source",
+      "note": "3411 Glenview Ave (Bryker Woods / Tarrytown edge). Upscale Italian with the largest Italian wine, amaro and grappa list in Austin per editorial. Sources reference 'weekday happy hour deals' but publish no times, and no weekend window surfaced. Not confirmable from its own domain."
+    },
+    {
+      "name": "Star Bar",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "not_upscale",
+      "note": "West 6th dive and patio bar, Mon-Fri 4:00-7:00pm with $3 domestic bottles and $5 wells. Weekday-only, and nowhere near the upscale bar for this guide."
+    },
+    {
+      "name": "Fonda San Miguel",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "no_weekend_hh",
+      "note": "2330 W North Loop. Happy hour reported Mon-Thu 4:30-6:30pm only, with sources explicitly noting there is no weekend happy hour. The time window would have qualified had it run on a weekend day."
+    },
+    {
+      "name": "TenTen",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "out_of_scope_area",
+      "note": "501 W 6th St is EAST of Lamar — downtown, outside this territory. Would fail regardless: happy hour reported Mon-Sat 4:30-6:00pm, ending exactly at 6:00pm. Hand to whichever agent owns downtown / Market District."
+    },
+    {
+      "name": "BOA Steakhouse",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "out_of_scope_area",
+      "note": "300 W 6th St — downtown, east of Lamar. Happy hour reported as weekday 4:00-6:00pm in the bar and lounge, which would fail the filter anyway."
+    },
+    {
+      "name": "The Peached Tortilla (Burnet Rd)",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "out_of_scope_area",
+      "note": "5520 Burnet Rd sits near 55th St, north of the 'lower Burnet / 45th St' band assigned to me. HANDOFF: reported happy hour Tue-Sun 5:00-6:30pm would clear the time filter on Fri, Sat and Sun ($5 beers, $6 wines, $7 cocktails, $6 apps, $9 burgers). Chef-driven but $$ and casual, so it is also a borderline call against the upscale bar. Worth passing to whoever covers mid/north Burnet."
+    },
+    {
+      "name": "Hank's",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "out_of_scope_area",
+      "note": "5811 Berkman Dr — northeast Austin, not the Burnet corridor. HANDOFF: reported Sat/Sun 3:00-6:30pm would clear the time filter. Pass to the agent covering that area."
+    },
+    {
+      "name": "Bartlett's",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "out_of_scope_area",
+      "note": "2408 W Anderson Ln — well north of this territory. Current sourcing also indicates no happy hour menu exists; the 4-7pm weekday happy hour still cited online traces back to a 2011 Austin Chronicle review."
+    }
+  ],
+  "notes": "TWO VENUES INCLUDED, BOTH AT confidence 'likely' UNDER THE NEW TIER-S RULE. Neither can be upgraded to 'verified' from this environment.\n\nEVIDENCE CHANNEL: this environment blocks all outbound HTTPS except GitHub — WebFetch returns EGRESS_BLOCKED and direct curl returns 'CONNECT tunnel failed, response 403' on every restaurant domain (confirmed deny-all across nine unrelated hosts). Per revised instructions I stopped retrying fetches and used WebSearch restricted to each venue's own domain. Every hours source in the venues array is tier S: the venue's own page content as rendered by the search index, never opened directly. One caveat the merge step should weigh — these snippets are the search engine's rendering of the venue page, not a byte-exact transcription, so the quotes are faithful to what was returned to me but may compress the page's original wording.\n\nTHE TWO ENTRIES:\n  ARIS, 1111 W 6th — daily 5:00-6:30pm, so fri/sat/sun all clear the 6:00pm cutoff by thirty minutes. This is the district's only true weekend-wide happy hour. RISK: one aggregator reported the window as 4:30-6:00pm instead. If that is correct, Aris fails outright. The end time is the single load-bearing fact in this file and should be re-checked first if anyone gets fetch access or a phone.\n  NIGHTCAP, 1401 W 6th — Tue-Fri 5:00-7:00pm, of which only the FRIDAY leg is listed. This is my most solid entry: two independent snippets of the venue's own site (menu page and location page) agree on the schedule. Closed Sun and Mon; no Saturday window found.\n\nSEED LEAD RESOLVED — BETTER HALF IS A NO. Chased properly as instructed. Its own site shows Tue-Fri 3pm-6pm and carries no reverse happy hour text at all. The claimed 9pm-10pm daily and 4pm-10pm Sunday windows are self-refuting against the same page's posted Sunday close of 8:00pm. It also reads as too casual for this guide. The claim appears to be aggregator drift; recommend deleting the seed rather than re-testing it.\n\nBUDGET EXHAUSTION — REAL COVERAGE GAPS. The session hit its 200-call WebSearch cap before I could run site-restricted queries on the second batch the coordinator named. Three venues are unresolved rather than genuinely rejected, and a re-run with fresh budget should hit these first:\n  1. JEFFREY'S (1204 W Lynn) — biggest gap. Clarksville fine-dining institution with a real bar; never got a site-restricted query. Try `site:jeffreysofaustin.com happy hour`.\n  2. CLARK'S OYSTER BAR (1200 W 6th) — one source claimed Sat/Sun 3-5pm, which is a WEEKEND window even though it fails on time. Worth a `site:clarksoysterbar.com happy hour` query in case the real end time is later than 5pm.\n  3. ROSIE'S WINE BAR (1130 W 6th) — weekday-only per aggregators, never confirmed against rosiesaustin.com. The room runs to 1am Saturday, so a late-night window would not be surprising.\n\nTERRITORY READ: the brief's expectation that little qualifies here is correct, and the reason is specific. This district's convention is a hard weekday 3-5pm, or an early window that ends exactly at 6:00pm — Better Half, Uchiko and TenTen all land precisely on 6:00pm and are killed by the strict rule rather than by being weekday-only. Aris (6:30pm, daily) and Nightcap (7:00pm, Friday) are the only two rooms I found that break the pattern. Tarrytown is thin: Flo's is weekday-only, Olive & June publishes no times. Lower Burnet / 45th is thinner still, with the nearby qualifying windows falling outside my boundaries.\n\nSCENE DATA IS WEAK AND FLAGGED AS SUCH. Bar seat counts are null rather than invented; noise level, dress code and peak times are inferred from category, not observed, and each venue's verification_notes says so. If the guide needs real room detail for Aris or Nightcap, it has to be gathered in an environment that can open pages.\n\nCROSS-DISTRICT HANDOFFS: TenTen (501 W 6th) and BOA (300 W 6th) belong to downtown. The Peached Tortilla (5520 Burnet, Tue-Sun 5:00-6:30pm) belongs to mid/north Burnet and would clear the filter. Hank's (5811 Berkman, Sat/Sun 3:00-6:30pm) belongs to northeast Austin and would also clear it."
+}

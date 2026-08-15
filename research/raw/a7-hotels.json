@@ -1,0 +1,382 @@
+{
+  "district": "hotel",
+  "venues": [
+    {
+      "id": "geraldines",
+      "name": "Geraldine's",
+      "neighborhood": "rainey",
+      "category": "hotel",
+      "address": {"street": "605 Davis St", "city": "Austin", "state": "TX", "zip": "78701"},
+      "cuisine": ["modern mexican", "southern", "cocktails"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "fri", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Source says 'every day' with no weekend carve-out."},
+        {"day": "sat", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Source says 'every day' with no weekend carve-out."},
+        {"day": "sun", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Source says 'every day' with no weekend carve-out."},
+        {"day": "mon", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "tue", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "wed", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "thu", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": ""}
+      ],
+      "hh_deal_summary": "Daily 5:00-6:30pm happy hour at the Hotel Van Zandt restaurant pairing $6 martini flights with a rotating three-course pre-fixe.",
+      "discounts": [
+        {"category": "cocktails", "detail": "Martini flights", "example_price": "$6"},
+        {"category": "food", "detail": "Rotating 3-course pre-fixe menu", "example_price": null}
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {"seats_estimate": null, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["live music", "hotel restaurant", "modern mexican", "room with a stage"],
+        "crowd_profile": "A large hotel restaurant built around a live-music stage rather than around its bar, so the room's volume is set by whoever is playing. The venue's own copy describes it as a mix of live music and modern Mexican cuisine with southern influence. Because music is the organizing feature, the bar is a place you can sit alone without it reading as odd, but it is not a quiet counter — expect to be spoken over once a set starts.",
+        "noise_level": "lively",
+        "peak_times": ["fri 18:00-20:00", "sat 18:00-20:00"]
+      },
+      "solo_friendly": {"rating": 4, "notes": "Hotel restaurant with a bar and an in-room stage; sitting alone is normal, and the 5:00pm start means you can be seated before the dinner rush. Counter dining is assumed from the bar's presence but was not confirmed on the venue page."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": "opentable", "url": "https://www.opentable.com/geraldines"},
+      "website": "https://www.hotelvanzandt.com/geraldines/",
+      "sources": [
+        {
+          "url": "https://www.hotelvanzandt.com/geraldines/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Join us for happy hour at Geraldine's every day from 5:00p to 6:30p featuring a rotating 3-course pre-fixe menu and $6 martini flights.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/geraldines/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Geraldine's is located at Hotel Van Zandt in Austin, Texas. At Geraldine's, experience a mix of live music and modern Mexican cuisine with southern influence.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Tier S only — hotelvanzandt.com and geraldinesaustin.com could not be opened directly (egress proxy returned 403 to CONNECT), so the happy hour page content was obtained through a domain-restricted search index and its currency is unconfirmed. Call ahead. Two further unresolved points: (a) a competing secondary listing claimed 'Mon-Fri 5:00-6:00pm', which would kill both the weekend days and the 6:30pm end time — the venue-page text above is the better source but the conflict was never resolved by opening the page; (b) the 3-course pre-fixe may be a fixed dinner offer rather than a discount, so the $6 martini flights are the only clearly discounted item. Bar seat count unverified.",
+      "anchor_similarity": 1
+    },
+    {
+      "id": "arriba-abajo",
+      "name": "Arriba Abajo",
+      "neighborhood": "downtown",
+      "category": "hotel",
+      "address": {"street": "506 San Jacinto Blvd, 4th Floor", "city": "Austin", "state": "TX", "zip": "78701"},
+      "cuisine": ["oaxacan", "mexican", "cocktails"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "fri", "start": "19:00", "end": "21:00", "scope": "patio", "notes": "Outdoor patio bar reverse happy hour, reported as daily."},
+        {"day": "sat", "start": "19:00", "end": "21:00", "scope": "patio", "notes": "Outdoor patio bar reverse happy hour, reported as daily."},
+        {"day": "sun", "start": "19:00", "end": "21:00", "scope": "patio", "notes": "Outdoor patio bar reverse happy hour, reported as daily."},
+        {"day": "mon", "start": "19:00", "end": "21:00", "scope": "patio", "notes": "Outdoor patio bar reverse happy hour, reported as daily."},
+        {"day": "tue", "start": "19:00", "end": "21:00", "scope": "patio", "notes": "Outdoor patio bar reverse happy hour, reported as daily."},
+        {"day": "wed", "start": "19:00", "end": "21:00", "scope": "patio", "notes": "Outdoor patio bar reverse happy hour, reported as daily."},
+        {"day": "thu", "start": "19:00", "end": "21:00", "scope": "patio", "notes": "Outdoor patio bar reverse happy hour, reported as daily."},
+        {"day": "mon", "start": "16:00", "end": "18:00", "scope": "full_dining_room", "notes": "Separate weekday-only main dining room happy hour; ends at 18:00 so it does not itself qualify."},
+        {"day": "tue", "start": "16:00", "end": "18:00", "scope": "full_dining_room", "notes": "Separate weekday-only main dining room happy hour; ends at 18:00 so it does not itself qualify."},
+        {"day": "wed", "start": "16:00", "end": "18:00", "scope": "full_dining_room", "notes": "Separate weekday-only main dining room happy hour; ends at 18:00 so it does not itself qualify."},
+        {"day": "thu", "start": "16:00", "end": "18:00", "scope": "full_dining_room", "notes": "Separate weekday-only main dining room happy hour; ends at 18:00 so it does not itself qualify."}
+      ],
+      "hh_deal_summary": "A daily 7-9pm reverse happy hour on the outdoor patio bar of the Thompson's fourth-floor Oaxacan rooftop cantina, which is what carries this venue through the weekend.",
+      "discounts": [
+        {"category": "cocktails", "detail": "Reverse happy hour pricing at the outdoor patio bar, 7-9pm daily; specific items and prices were not recoverable", "example_price": null}
+      ],
+      "hh_area": "patio_only",
+      "bar_seating": {"seats_estimate": null, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["rooftop", "oaxacan cantina", "live music", "outdoor patio"],
+        "crowd_profile": "A fourth-floor rooftop cantina at the Thompson, split between an indoor main dining room and an outdoor patio bar — the reverse happy hour lives entirely on the patio, so the qualifying window is an outdoor one and weather-dependent. Live music runs Fridays 8-11pm and Saturdays 8-11pm, which overlaps the tail of the 7-9pm window and pushes the volume up as it goes. Earlier in the window is the quieter half.",
+        "noise_level": "lively",
+        "peak_times": ["fri 20:00-22:00", "sat 20:00-22:00"]
+      },
+      "solo_friendly": {"rating": 4, "notes": "The deal is at the patio bar itself rather than at tables, which favors walking up alone. Bar seat count and whether food is served at the patio counter were not confirmed."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": null, "url": "https://www.arribaabajoatx.com/"},
+      "website": "https://www.arribaabajoatx.com/",
+      "sources": [
+        {
+          "url": "https://www.arribaabajoatx.com/menu/happy-hour/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Arriba Abajo has a weekday happy hour Monday-Thursday from 4 p.m. to 6 p.m. in the main dining area. Additionally, the outdoor patio bar offers a daily reverse happy hour from 7-9 p.m.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.arribaabajoatx.com/location/arriba-abajo/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Open Monday - Thursday: Bar from 11:00AM - 11:00PM, Kitchen from 11:00AM - 10:00PM and Friday - Saturday: Bar from 11:00AM - 12:00AM, Kitchen from 11:00AM - 11:00PM.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.arribaabajoatx.com/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Arriba Abajo is located on the 4th floor of Thompson Austin located at 506 San Jacinto Blvd. Live music sets are available Thursdays from 7-9 p.m., Fridays from 8-11 p.m., Saturdays from 1-4 p.m. & 8-11 p.m.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Tier S only — arribaabajoatx.com/menu/happy-hour/ could not be opened directly (egress 403), so page currency is unconfirmed. Call ahead. Important caveat specific to this entry: the search that produced the hours string was NOT domain-restricted, and the result set mixed the venue's own happy hour page with a CBS Austin piece and a local blog, so I cannot fully guarantee the 'daily reverse happy hour from 7-9 p.m.' clause originated from the venue page rather than from press coverage. That clause is the entire basis for this venue qualifying, so it is the single highest-value thing to re-confirm. Also unresolved: the seed lead claimed a Sun-Thu 3-6pm HH and a separate claim that it 'goes to 10pm on Sundays and Mondays' — neither matches what surfaced here, and Sunday closing time was never established. Bar seat count unverified.",
+      "anchor_similarity": 1
+    },
+    {
+      "id": "otopia-rooftop",
+      "name": "Otopia Rooftop Lounge",
+      "neighborhood": "downtown",
+      "category": "hotel",
+      "address": {"street": "1901 San Antonio St, 11th Floor", "city": "Austin", "state": "TX", "zip": "78705"},
+      "cuisine": ["american", "barbecue", "cocktails"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "sun", "start": "17:00", "end": "22:00", "scope": "full_room", "notes": "'Smokin' Sunday' — food and cocktail specials at $12, running to 22:00 against a 23:00 close."}
+      ],
+      "hh_deal_summary": "Smokin' Sunday runs 5-10pm on the Otis Hotel's eleventh-floor rooftop with burnt ends, pork sliders and spicy mezcal margaritas all at $12.",
+      "discounts": [
+        {"category": "food", "detail": "Burnt ends and pork sliders", "example_price": "$12"},
+        {"category": "cocktails", "detail": "Spicy mezcal margaritas", "example_price": "$12"}
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": {"seats_estimate": null, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["rooftop", "pool deck", "sunset views", "campus district"],
+        "crowd_profile": "An eleventh-floor rooftop pool and lounge, described on its own page as the Campus District's only rooftop pool and lounge, with sunset views as the organizing draw. The Sunday window opens exactly at the venue's 5:00pm Sunday open and runs to 10:00pm against an 11:00pm close, so it covers essentially the whole Sunday service rather than a carved-out slice. A pool-deck room is louder and more open-air than a bar room and the seating is lounge-shaped rather than counter-shaped.",
+        "noise_level": "lively",
+        "peak_times": ["sun 18:00-20:00"]
+      },
+      "solo_friendly": {"rating": 3, "notes": "Rooftop pool lounges are lounge-seating venues more than counter venues, which makes solo dining less natural here than at a proper hotel bar. The bar itself should still be walk-up-able. Seat count and counter-dining were not confirmed."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": null, "url": "https://www.otopiarooftop.com/"},
+      "website": "https://www.otopiarooftop.com/",
+      "sources": [
+        {
+          "url": "https://www.otopiarooftop.com/events",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Smokin' Sunday offers discounts on burnt ends, pork sliders, and spicy mezcal margaritas (all $12 each) on Sundays from 5pm-10pm",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.otopiarooftop.com/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Otopia is open Monday-Thursday from 5:00 pm - 11:00 pm, Friday from 12:00 pm - 12:00 am, Saturday from 5:00 pm - 12:00 am, and Sunday from 5:00 pm - 11:00 pm.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.otopiarooftop.com/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "The venue is located on the 11th floor of The Otis Hotel in Austin's Campus District and features rooftop pool access and sunset views.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Tier S only — otopiarooftop.com could not be opened directly (egress 403), so currency is unconfirmed. Call ahead. Judgment call flagged for the merge step: 'Smokin' Sunday' is a named Sunday day-part promotion rather than a window the venue labels 'happy hour', so if this guide is strict about the happy-hour label it may belong in rejected as not_a_real_hh. I included it because it is a genuine time-boxed discount on a weekend evening, which is what the filter actually tests for. The venue's actual 'Golden Hour' happy hour is Monday-Thursday and FAILS the weekend filter, and the Friday half-off frozen cocktails run noon-5pm and FAIL the evening filter — neither is recorded above. Note also the address is the UT campus district, not literally downtown; 'downtown' is the closest available neighborhood value. Bar seat count unverified.",
+      "anchor_similarity": 0
+    },
+    {
+      "id": "the-driskill-bar",
+      "name": "The Driskill Bar",
+      "neighborhood": "downtown",
+      "category": "hotel",
+      "address": {"street": "604 Brazos St", "city": "Austin", "state": "TX", "zip": "78701"},
+      "cuisine": ["american", "cocktails"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "fri", "start": "16:00", "end": "19:00", "scope": "bar", "notes": "Friday is the only qualifying day of the Mon-Fri window; it runs an hour past 18:00."},
+        {"day": "mon", "start": "16:00", "end": "19:00", "scope": "bar", "notes": "Weekday, does not qualify."},
+        {"day": "tue", "start": "16:00", "end": "19:00", "scope": "bar", "notes": "Weekday, does not qualify."},
+        {"day": "wed", "start": "16:00", "end": "19:00", "scope": "bar", "notes": "Weekday, does not qualify."},
+        {"day": "thu", "start": "16:00", "end": "19:00", "scope": "bar", "notes": "Weekday, does not qualify."}
+      ],
+      "hh_deal_summary": "Beer, wine and cocktail specials 4-7pm Monday through Friday in the landmark 1886 hotel bar, with Friday the day that clears the weekend filter.",
+      "discounts": [
+        {"category": "beer", "detail": "Happy hour beer specials; prices not recoverable", "example_price": null},
+        {"category": "wine", "detail": "Happy hour wine specials; prices not recoverable", "example_price": null},
+        {"category": "cocktails", "detail": "Happy hour cocktail specials; prices not recoverable", "example_price": null}
+      ],
+      "hh_area": "bar_only",
+      "bar_seating": {"seats_estimate": null, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["historic hotel bar", "leather and cowhide", "dark wood", "texana"],
+        "crowd_profile": "The bar of the 1886 Driskill, and unambiguously a bar room rather than a restaurant with a bar attached — published descriptions inventory rustic leather couches, cowhide barstools, a cattle-branded custom carpet and a Texas Longhorn mounted on the wall. It is dim, heavily upholstered and leans hard into Texana rather than into anything design-forward or minimal. Southern Living has named it the best bar in Texas and USA Today put it among the ten best hotel bars in America. A room with actual barstools and a 4pm open is about as easy as it gets to walk into alone.",
+        "noise_level": "conversational",
+        "peak_times": ["fri 17:00-19:00"]
+      },
+      "solo_friendly": {"rating": 5, "notes": "A genuine hotel bar with cowhide barstools in a landmark downtown hotel, open from noon on Fridays — solo counter drinking is the default use of this room, not an exception. Exact seat count unverified."},
+      "reservations": {"needed": "not_needed", "hh_bar_walkin_ok": true, "platform": null, "url": "https://driskillhotel.com/dining/the-driskill-bar/"},
+      "website": "https://driskillhotel.com/dining/the-driskill-bar/",
+      "sources": [
+        {
+          "url": "https://driskillhotel.com/dining/the-driskill-bar/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hours celebrated Monday through Friday from 4 pm to 7 pm with Beer, Wine and Cocktail Specials.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://driskillhotel.com/dining/the-driskill-bar/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Mon-Tue 2pm-midnight; Wed, Thu, Sun noon-midnight; Fri-Sat noon-2am",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://driskillhotel.com/dining/the-driskill-bar/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "The bar features rustic leather couches, cowhide barstools, cattle branded custom carpet, and the grand Texas Longhorn adorning the wall.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Tier S only — driskillhotel.com and the Hyatt dining page could not be opened directly (egress 403), so currency is unconfirmed. Call ahead. Extra caution warranted here: the search that surfaced the 4-7pm string was not domain-restricted and the result set included a happy-hour aggregator alongside the hotel's own pages, so the Monday-Friday 4-7pm claim is the least cleanly first-party of the four venues included in this file. Qualification rests entirely on Friday, so if the real window is Mon-Thu this venue drops out completely. Bar seat count unverified.",
+      "anchor_similarity": 1
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Café No Sé",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "South Congress Hotel closed 31 May 2026 for a year-long renovation, rebranding as The Standard, Austin in spring 2027; Café No Sé closed with it. Independently confirmed by the coordinator."
+    },
+    {
+      "name": "South Congress Hotel Lobby Bar",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Closed with the hotel on 31 May 2026 until the spring 2027 Standard reopening, which moots both contradictory Lobby Bar schedules in the seed leads."
+    },
+    {
+      "name": "Otoko",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Closed with the South Congress Hotel on 31 May 2026. Recorded here because it was the one venue in this territory that most resembled the Kitsu Nori anchor — a small Japanese counter — so the merge step should know it is gone rather than missed."
+    },
+    {
+      "name": "Maie Day",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Closed with the South Congress Hotel on 31 May 2026."
+    },
+    {
+      "name": "Wax Myrtle's",
+      "neighborhood": "downtown",
+      "rejection_reason": "permanently_closed",
+      "note": "506 San Jacinto Blvd at the Thompson — listed closed as of June 2026. The brief listed it under both the Otis and the Thompson; it was the Thompson property, which now houses Arriba Abajo."
+    },
+    {
+      "name": "Arlo Grey (The LINE Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "The LINE's own site puts happy hour Wednesday through Sunday, 4 to 6 PM — the days include the weekend but the window ends exactly at 18:00, which fails the evening filter. Quote: 'Arlo Grey runs happy hour Wednesday through Sunday, 4 to 6 PM, with seasonal cocktails, the AG Margarita at $10, draft beer at $5, and cava or albariño by the glass at $10.'"
+    },
+    {
+      "name": "P6 Rooftop (The LINE Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "Quote from the LINE's own site: 'P6 runs happy hour Monday through Friday, 4 to 6 PM, with cocktails, wine, beer, and shareable Mediterranean small plates.' Friday is in range but the window ends exactly at 18:00, so it fails."
+    },
+    {
+      "name": "Lutie's (Commodore Perry Estate)",
+      "neighborhood": "downtown",
+      "rejection_reason": "out_of_scope_area",
+      "note": "4100 Red River St, Hancock/north-central — outside all six in-scope neighborhood values. A 'Social Hour' with $12 classic cocktails and $10 wines by the glass was reported but no days or times were recoverable; moot given the location."
+    },
+    {
+      "name": "Rules & Regs (Fairmont Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "101 Red River St. Days would clear the filter — 'Rules & Regs offers happy hour Thursday through Sunday with half off signature cocktails and select bites' — but NO start or end times were recoverable from any source, so no hh_schedule can be built. This is the strongest remaining lead in the territory and the first thing a re-run with working egress should chase; check fairmont-austin.com/events/revue-happy-hour/ and the Rules & Regs dining page."
+    },
+    {
+      "name": "Garrison (Fairmont Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "Michelin-recommended steakhouse at the Fairmont; no happy hour schedule surfaced in any search."
+    },
+    {
+      "name": "Fulton (Fairmont Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "Cocktail bar at the Fairmont; no happy hour schedule surfaced in any search."
+    },
+    {
+      "name": "The Quill Room (Austin Proper Hotel)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "600 W 2nd St. Operating hours surfaced (Wed-Thu 6:00pm-12:00am, Fri-Sat 6:00pm-1:00am) but no happy hour schedule. Worth a hard re-check precisely because a 6pm open means any happy hour it runs is necessarily an after-6pm one."
+    },
+    {
+      "name": "The Peacock (Austin Proper Hotel)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "Operating hours surfaced (Mon-Wed and Sun 7:00am-10:00pm, Thu-Sat 7:00am-10:30pm) but no happy hour schedule."
+    },
+    {
+      "name": "Brass Poppy (Hotel Van Zandt)",
+      "neighborhood": "rainey",
+      "rejection_reason": "unverifiable_source",
+      "note": "Newer cocktail bar at Hotel Van Zandt, found while working the Geraldine's lead and not on the original property list. No schedule recoverable. A dedicated hotel cocktail bar fits this territory's profile — re-run should check hotelvanzandt.com/dine/brass-poppy/."
+    },
+    {
+      "name": "The Victorian at The Driskill",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "A separate Driskill bar concept at thevictorianbar.com; no schedule recoverable, and unclear whether the Driskill Bar's 4-7pm window applies to it."
+    },
+    {
+      "name": "Trace (W Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "200 Lavaca St. No happy hour schedule surfaced in any search."
+    },
+    {
+      "name": "Corner (JW Marriott Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "110 E 2nd St. No happy hour schedule surfaced in any search."
+    },
+    {
+      "name": "The Loren at Lady Bird",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1211 W Riverside Dr — closer to Bouldin/Riverside than South Congress, so the neighborhood value is a best guess. No happy hour schedule surfaced."
+    },
+    {
+      "name": "Hotel Magdalena",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "Bunkhouse property on Music Lane (Summer House). No schedule recoverable. A re-run should also check whether it is caught up in the same Bunkhouse/South Congress Hotel restructuring that closed the sister property."
+    },
+    {
+      "name": "Carpenter Hotel",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "unverifiable_source",
+      "note": "Carpenter's Hall restaurant and in-lobby Carpenter Coffee Bar off South Lamar. No happy hour schedule surfaced."
+    },
+    {
+      "name": "Colton House Hotel",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "No happy hour schedule surfaced. Small boutique property that may not run a qualifying F&B program at all."
+    }
+  ],
+  "notes": "SOURCING: every venue in this file is tier S and confidence 'likely'. Direct fetching was impossible for the entire session — the egress proxy answered 403 to CONNECT for every venue and hotel host tried (verified via WebFetch, direct curl, and the proxy status endpoint at 127.0.0.1:34637/__agentproxy/status, which logs 'connect_rejected / gateway answered 403'). Even example.com and en.wikipedia.org were denied, so this is a blanket organization egress policy, not a per-site issue. All hours below were therefore obtained as venue-page content through the search index rather than by opening the page. None of it should be promoted to 'verified' without someone loading the actual pages. FOUR VENUES QUALIFY: Geraldine's (daily 17:00-18:30, clears all three weekend days), Arriba Abajo (daily 19:00-21:00 patio reverse HH, clears all three), Otopia (Sunday 17:00-22:00 Smokin' Sunday only), The Driskill Bar (Fri 16:00-19:00 only, as the Friday leg of a Mon-Fri window). CONFIDENCE RANKING among those four, strongest first: Geraldine's, whose hours string came from a search restricted to the venue's own two domains and is the cleanest tier-S evidence in the file; then Otopia, whose specials and operating hours were mutually consistent; then Arriba Abajo and The Driskill Bar, both of whose hours strings came from UNRESTRICTED searches whose result sets mixed venue pages with press and aggregators — for those two I cannot fully guarantee the hours clause originated from the venue's own page, and in both cases the qualifying claim is the fragile one (Arriba Abajo's entire qualification rests on the 'daily reverse happy hour from 7-9 p.m.' clause, and the Driskill's rests entirely on Friday). Re-verify those two first. DATA GAPS: bar_seating.seats_estimate is null on all four venues — seat counts were never obtainable from any source, and I left them null rather than inventing numbers; the same applies to several example_price fields. Scene descriptions are built only from venue-page copy plus attributed published characterization, so they describe the room's fixtures and format rather than anything observed. BUDGET: this session exhausted its 200-call WebSearch allowance, so the ranked re-check list could not be worked further than the five priority venues plus the LINE pair; Fairmont's Rules & Regs remains the highest-value unresolved lead in the territory, with qualifying Thursday-through-Sunday days but no recoverable times. A re-run needs both working egress and a fresh search budget."
+}

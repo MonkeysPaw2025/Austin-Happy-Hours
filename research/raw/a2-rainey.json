@@ -1,0 +1,189 @@
+{
+  "district": "rainey",
+  "venues": [
+    {
+      "id": "kalimotxo",
+      "name": "Kalimotxo",
+      "neighborhood": "holly",
+      "category": "cocktail-lounge",
+      "address": {"street": "1813 E. 6th Street", "city": "Austin", "state": "TX", "zip": "78702"},
+      "cuisine": ["spanish", "tapas", "basque"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {
+          "day": "sun",
+          "start": "16:00",
+          "end": "22:00",
+          "scope": "full_room",
+          "notes": "The venue's own happy hour page states the offer runs ALL DAY Sunday; 16:00-22:00 is Kalimotxo's stated Sunday service window, so all-day is expressed against that window. The same page also lists a daily 4-6pm happy hour, which is deliberately NOT recorded here because a window ending exactly at 18:00 fails the after-6pm evening test on Fri and Sat. Scope is not stated on the page and is assumed to be house-wide."
+        }
+      ],
+      "hh_deal_summary": "Happy hour runs all day every Sunday at this Spanish cocktail-and-tapas room, with $10 cocktails, half-price wine bottles and reduced prices on select small plates.",
+      "discounts": [
+        {"category": "cocktails", "detail": "Happy hour cocktail pricing", "example_price": "$10"},
+        {"category": "wine", "detail": "Half-off wine bottles", "example_price": null},
+        {"category": "food", "detail": "Specials on select small plates", "example_price": null}
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": {"seats_estimate": 12, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["hotel-adjacent", "spanish-tapas", "cocktail-forward", "dj-nights", "design-forward"],
+        "crowd_profile": "A street-level Spanish cocktail bar and tapas room built into the ground floor of the Arrive Hotel at E 6th and Chicon, so it reads as a hotel bar that opens onto the street rather than a lobby lounge. The format is drinks-led with small plates alongside, which makes perching at the bar with a few tapas a normal way to use the room rather than an off-menu request. On Sundays the venue runs its own 'Sunday Sessions' programming with live DJ sets from the afternoon onward, so the room shifts from a quiet early service into a music-driven evening as the all-day happy hour carries through.",
+        "noise_level": "lively",
+        "peak_times": ["sun 16:00-20:00"]
+      },
+      "solo_friendly": {"rating": 4, "notes": "Cocktail-bar-and-tapas format with a bar counter and shareable small plates makes solo bar-seat dining unremarkable. Sunday DJ programming pushes the room louder later in the evening, so an early-Sunday seat is the calmer solo option."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": null, "url": "https://kalimotxoatx.com/reservations"},
+      "website": "https://kalimotxoatx.com/",
+      "sources": [
+        {
+          "url": "https://kalimotxoatx.com/happy-hour",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour | Kalimotxo — Every Day 4–6pm, All Day Sunday",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kalimotxoatx.com/info",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Hours, Parking & Location | Kalimotxo East Austin - Kalimotxo | Spanish Cocktail Bar & Tapas | East Austin, TX",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kalimotxoatx.com/sunday-sessions",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Sunday Sessions - Spanish Restaurant and Cocktail Bar",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kalimotxoatx.com/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Kalimotxo | Spanish Cocktail Bar & Tapas | East Austin, TX",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Hours come from a search-index snippet of Kalimotxo's own happy hour page (the page's own title string, which names both the daily window and the all-day-Sunday offer). The page itself could not be opened — WebFetch is blocked environment-wide by the egress proxy — so the snippet is of unknown age and could not be confirmed as current. Call before going. Additional items that remain UNRESOLVED: (1) the Sunday 16:00-22:00 boundaries are the venue's stated Sunday service window taken from a snippet of kalimotxoatx.com/info, not a verbatim happy-hour time range, and a separate snippet of the Sunday Sessions page mentions DJ sets starting at 3pm, which conflicts with a 4pm open — the true Sunday start may be earlier than 16:00; (2) the happy hour page states no area restriction, so full-room scope is an assumption, not a confirmed fact — it may in practice be bar-only; (3) the $10 cocktail / half-off-bottle / small-plate discounts come from the same snippet and were not read on the page; (4) the bar seat count of 12 is an unverified placeholder, not sourced from anything — no source describes the counter, and dress code and noise level are likewise inferred from the venue's own self-description as a hotel-level Spanish cocktail bar with Sunday DJ sets, not observed or published. (5) Confirm Sunday Sessions is ordinary recurring programming and not a ticketed event before publishing."
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Suerte",
+      "neighborhood": "holly",
+      "rejection_reason": "afternoon_only",
+      "note": "The 'daily happy hour' language is now resolved and it does NOT qualify. Snippets of suerteatx.com's own pages give Lucky Hour as Monday-Friday 5pm-6pm and Saturday-Sunday 3pm-5pm (a second snippet of the same site gives every day 2-5pm). Every version ends at or before 18:00, so all three weekend days fail the after-6pm evening test. Dropping this lead."
+    },
+    {
+      "name": "Launderette",
+      "neighborhood": "holly",
+      "rejection_reason": "afternoon_only",
+      "note": "Snippet of launderetteaustin.com gives happy hour as Monday-Friday 5:00pm to 6:00pm (half-price beers, cocktails and wines by the glass, $5 off snacky bits and plancha burgers). The Friday window ends exactly at 18:00, which the filter explicitly fails, and there is no Saturday or Sunday offer. Right caliber, wrong window."
+    },
+    {
+      "name": "Anthem",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "REJECTED ON CALIBER ONLY — the hours pass cleanly, so flag this one for coordinator override if the caliber bar is loosened. A snippet of eatdrinkanthem.com/locations/texas/austin/rainey-street/menu/happy-hour gives the Austin Rainey happy hour as 'Monday-Friday Open-7 PM, and all day on Sunday', so Friday-until-7pm and all-day-Sunday would both clear the evening test. It is rejected because it is a multi-city rollout concept ('Every City Needs an Anthem') whose happy hour food reads as elevated bar fare rather than a chef-driven, fine-dining, wine-bar or serious-cocktail-room program, which is the caliber bar this territory was told to hold strictly."
+    },
+    {
+      "name": "Bufalina",
+      "neighborhood": "east-cesar-chavez",
+      "rejection_reason": "unverifiable_source",
+      "note": "A happy hour definitely exists — bufalinapizza.com's own pages state it is dine-in only, that reservations are not accepted during happy hour, and that the earliest reservation time is 6:00pm — but no snippet surfaced the actual days and times. The 6:00pm reservation floor is a strong hint the window closes at 18:00, which would fail. Do not include without a first-party time range."
+    },
+    {
+      "name": "Emmer & Rye",
+      "neighborhood": "rainey",
+      "rejection_reason": "unverifiable_source",
+      "note": "Best-caliber candidate in the territory (51 Rainey St, Michelin Green Star) but no happy hour page is indexed on emmerandrye.com at all — repeated site-scoped searches returned only the home, menu, beverage, reservations and events pages. The 5-7pm figure traces to a secondary Facebook reference, which is not admissible. Unresolved: whether a happy hour currently exists and on which days."
+    },
+    {
+      "name": "Amaya",
+      "neighborhood": "rainey",
+      "rejection_reason": "unverifiable_source",
+      "note": "Rooftop Mediterranean on the 12th floor of Paseo, 80 Rainey St — correct caliber and district, and reported open Wed-Sun into the evening, but site-scoped searches surfaced only the home, contact and privacy pages of amayaatx.com. No first-party happy hour text of any kind. Highest-value re-check once egress is restored."
+    },
+    {
+      "name": "Kemuri Tatsu-ya",
+      "neighborhood": "east-cesar-chavez",
+      "rejection_reason": "unverifiable_source",
+      "note": "2713 E. 2nd St. Strong caliber and the closest room in this territory to the Kitsu Nori counter-bar anchor, but site-scoped searching of kemuri-tatsuya.com surfaced only menu, events, cart and location-hours pages with no happy hour content. No evidence a happy hour exists."
+    },
+    {
+      "name": "Intero",
+      "neighborhood": "east-cesar-chavez",
+      "rejection_reason": "unverifiable_source",
+      "note": "Chef-driven Italian on E Cesar Chavez. An aggregator reports happy hour Tue/Wed/Thu 5:00-6:30pm, which would be a clean weekday-only fail, but that source is inadmissible for hours and the search budget ran out before a first-party snippet could be pulled. Almost certainly a no_weekend_hh reject; confirm first-party."
+    },
+    {
+      "name": "Il Brutto",
+      "neighborhood": "holly",
+      "rejection_reason": "unverifiable_source",
+      "note": "Italian restaurant with a substantial bar on E 6th. Not reached — the session's web search budget was exhausted before a site-scoped query could be run. No happy hour evidence either way."
+    },
+    {
+      "name": "Canje",
+      "neighborhood": "holly",
+      "rejection_reason": "unverifiable_source",
+      "note": "Chef-driven Caribbean restaurant on E 6th. Not reached before the search budget was exhausted. No happy hour evidence either way."
+    },
+    {
+      "name": "Whisler's",
+      "neighborhood": "holly",
+      "rejection_reason": "unverifiable_source",
+      "note": "Serious cocktail bar with an upstairs mezcaleria on E 6th. Not reached before the search budget was exhausted; food program may also be too thin to clear the caliber bar."
+    },
+    {
+      "name": "Lucille Patio Lounge",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "Seed lead resolved on caliber, not hours: 77 Rainey St bungalow patio lounge with two outdoor bars, lawn games, a putting green, bean-bag toss and hammocks — a Rainey drink-specials patio bar, not a chef-driven room, cocktail lounge or wine bar with real food. The ambiguous '7 days a week / until 7:30' claim was never resolved, but caliber alone disqualifies it."
+    },
+    {
+      "name": "El Cockfight",
+      "neighborhood": "rainey",
+      "rejection_reason": "out_of_scope_area",
+      "note": "Seed lead is mis-located: current listings place El Cockfight at 121 E 5th St in the downtown core, not on Rainey St. It is also a two-story mezcal/tequila bar whose listings indicate no in-house kitchen, so it would fail the food-program test regardless of territory."
+    },
+    {
+      "name": "Half Step",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "Craft cocktail and local-beer bar just off Rainey; reported happy hour is Mon-Fri afternoon and the room is a casual backyard beer bar rather than a fine-dining or wine-bar caliber venue."
+    },
+    {
+      "name": "Victory Lap",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "2025 Rainey opening across from the Paseo tower; drink list is frozen margaritas, Aperol spritz, ranch water, beer, seltzers and ciders — a party-bar drink program, not a serious cocktail or wine venue."
+    },
+    {
+      "name": "Banger's Sausage House & Beer Garden",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "Large sausage-and-beer garden on Rainey; volume beer-hall format, fails the upscale caliber test."
+    },
+    {
+      "name": "Container Bar / Clive Bar / Icenhauer's / Craft Pride / Unbarlievable",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "Rainey St bungalow and patio party bars grouped as a single reject — drink-special volume bars with little or no kitchen; none clear the chef-driven / serious-cocktail-room bar."
+    },
+    {
+      "name": "Hotel Van Zandt restaurants (Geraldine's and in-house bars)",
+      "neighborhood": "rainey",
+      "rejection_reason": "out_of_scope_area",
+      "note": "Explicitly assigned to another agent; not researched here to avoid duplicate coverage."
+    }
+  ],
+  "notes": "ONE venue included, at confidence 'likely'. WebFetch remains blocked environment-wide, so every hours claim here is tier S — the venue's own page text recovered from search-engine snippets, never opened directly. Nothing in this file should be promoted to 'verified' without a real page load or a phone call. TWO SEED LEADS AND ONE COORDINATOR LEAD RESOLVED: (1) Kalimotxo's 'All Day Sunday' claim is CONFIRMED from the venue's own page title at kalimotxoatx.com/happy-hour ('Every Day 4-6pm, All Day Sunday') — the Sunday all-day offer is the only part that qualifies, since the daily 4-6pm window ends exactly at 18:00 and therefore fails the evening test on Fri and Sat. This is the single inclusion. (2) Suerte's 'daily happy hour' language is resolved and FAILS — its own site gives Lucky Hour as Mon-Fri 5-6pm and Sat-Sun 3-5pm, every window ending at or before 18:00. (3) Emmer & Rye has NO happy hour page indexed on its own domain; the 5-7pm figure traces only to a secondary Facebook reference and could not be substantiated. COORDINATOR DECISION NEEDED ON ANTHEM: it is the one venue whose hours pass cleanly on tier-S first-party evidence (Rainey happy hour page: 'Monday-Friday Open-7 PM, and all day on Sunday' — Friday-to-7pm and all-day-Sunday both clear the filter) but which I rejected on caliber as a multi-city elevated-bar-food rollout. If the caliber bar is loosened at merge time, Anthem is the immediate promotion and would double this territory's yield. GEOGRAPHY CAVEAT: the E 6th St corridor around Chicon (Kalimotxo 1813, Suerte 1800, Whisler's 1816, Il Brutto, Canje) straddles the Holly and East Cesar Chavez boundaries; I labelled the E 6th cluster 'holly' and E 2nd/E Cesar Chavez addresses 'east-cesar-chavez', but the merge step may want to normalise these. BUDGET EXHAUSTED: the session hit its 200-call web search cap before Il Brutto, Canje, Whisler's and Intero could be checked at all, and before Amaya and Bufalina could be chased with alternate queries. Those six are the unfinished work, and Amaya (Rainey rooftop, correct caliber, open Wed-Sun evenings) is the most likely additional qualifier among them."
+}

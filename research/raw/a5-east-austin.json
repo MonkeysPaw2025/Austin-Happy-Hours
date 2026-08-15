@@ -1,0 +1,296 @@
+{
+  "district": "east-austin",
+  "venues": [
+    {
+      "id": "kalimotxo",
+      "name": "Kalimotxo",
+      "neighborhood": "east-austin",
+      "category": "cocktail-lounge",
+      "address": {"street": "1813 E 6th St", "city": "Austin", "state": "TX", "zip": "78702"},
+      "cuisine": ["spanish", "basque", "tapas", "pintxos"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "sun", "start": "16:00", "end": "22:00", "scope": "full_room", "notes": "'All Day Sunday' happy hour, branded 'Sunday Sessions', with live DJ sets. Venue's own info page gives Sunday service as 4pm-10pm, so the all-day window is treated as 16:00-22:00; the Sunday Sessions page separately references DJ sets starting at 3pm, so the door may open earlier. This is the only window that clears a weekend-evening test."},
+        {"day": "fri", "start": "16:00", "end": "18:00", "scope": "full_room", "notes": "Daily 4-6pm window. Recorded for completeness only - it ends at 18:00 and therefore FAILS the after-6pm weekend-evening filter."},
+        {"day": "sat", "start": "16:00", "end": "18:00", "scope": "full_room", "notes": "Daily 4-6pm window. Recorded for completeness only - it ends at 18:00 and therefore FAILS the after-6pm weekend-evening filter."}
+      ],
+      "hh_deal_summary": "Happy hour runs every day 4-6pm and all day Sunday, with $10 cocktails and burgers, half-off wine bottles and deals on select small plates.",
+      "discounts": [
+        {"category": "cocktails", "detail": "House cocktails at a flat happy-hour price", "example_price": "$10"},
+        {"category": "wine", "detail": "Half-off bottles of wine from the Spanish list", "example_price": "50% off"},
+        {"category": "food", "detail": "Happy-hour burger, plus deals on select small plates / pintxos", "example_price": "$10"}
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": {"seats_estimate": 12, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["hotel-bar", "spanish", "tapas-counter", "dj-sundays", "design-forward"],
+        "crowd_profile": "The room is the ground-floor bar and dining space of the Arrive Austin hotel on E 6th, so it reads as a designed hotel space rather than a neighborhood storefront - a proper bar counter with stool seating fronting a full cocktail program, tapas-sized plates, and porrones poured tableside. Because plates are small and the counter is the anchor, eating alone at the bar is normal here rather than conspicuous. On Sundays the room shifts louder and more social: the venue programs live DJ sets alongside the all-day happy hour, so the same space that is conversational on a weeknight peaks as a party in the late afternoon and evening.",
+        "noise_level": "lively",
+        "peak_times": ["sun 17:00-21:00", "fri 18:00-21:00"]
+      },
+      "solo_friendly": {"rating": 4, "notes": "Bar counter plus a tapas-format menu makes solo counter dining natural. No reservations required for Sunday Sessions per the venue's own Sunday page, so a walk-in bar seat is the intended way in."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": null, "url": "https://kalimotxoatx.com/reservations"},
+      "website": "https://kalimotxoatx.com/",
+      "sources": [
+        {
+          "url": "https://kalimotxoatx.com/happy-hour",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour | Kalimotxo — Every Day 4–6pm, All Day Sunday",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kalimotxoatx.com/sunday-sessions",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Sunday Sessions at Kalimotxo invite you to step into ALL DAY Happy Hour and live DJ sets starting at 3pm. No reservations are required.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kalimotxoatx.com/info",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Open daily for dinner 4pm–10pm (11pm Fri–Sat).",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kalimotxoatx.com/happy-hour",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "menu",
+          "quote": "$10 cocktails and burgers, half-off wine bottles and select small plates.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kalimotxoatx.com/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Kalimotxo celebrates the vibrant small plates culture of Spain, from Basque style pintxos to tapas from Andalusia, all meant to be enjoyed with crushable cocktails, a curated Spanish wine list, and flowing porrones.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kalimotxoatx.com/info",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Kalimotxo is located at the Arrive Hotel, 1813 E. 6th Street, Austin TX 78702.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Hours were read from search-index snippets of Kalimotxo's own pages (kalimotxoatx.com/happy-hour, /sunday-sessions, /info) - WebFetch is blocked environment-wide in this session, so the pages could not be opened directly to confirm the snippets are current. Two unresolved details: (1) the exact start of the Sunday all-day window - the /info page gives Sunday service as 4pm-10pm while the /sunday-sessions page references DJ sets starting at 3pm, so the window may begin at 15:00 rather than 16:00; (2) whether the all-day Sunday deal applies to the full room or only the bar - no first-party statement of scope was found, and 'full_room' is an inference from the all-day framing. Bar seat count (12) is an unverified estimate; no first-party seat count was found. Call before going.",
+      "anchor_similarity": 2
+    },
+    {
+      "id": "juniper",
+      "name": "Juniper",
+      "neighborhood": "east-austin",
+      "category": "chef-driven",
+      "address": {"street": "2400 E Cesar Chavez St, Ste 304", "city": "Austin", "state": "TX", "zip": "78702"},
+      "cuisine": ["italian", "contemporary-italian", "pasta"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "sun", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": "'Aperitivo Hour' runs Sunday-Thursday 5-7pm. Sunday is the ONLY day of that run that falls on a weekend, and 19:00 clears the after-6pm test. Fri and Sat are explicitly excluded from the Aperitivo Hour run."}
+      ],
+      "hh_deal_summary": "Aperitivo Hour, Sunday through Thursday 5-7pm, pairs a dedicated antipasti menu that does not appear on the regular menu with reduced pricing on cocktails and wine.",
+      "discounts": [
+        {"category": "food", "detail": "Dedicated antipasti menu available only during Aperitivo Hour, with dishes not on the regular a la carte menu", "example_price": null},
+        {"category": "cocktails", "detail": "Reduced pricing on cocktails during Aperitivo Hour", "example_price": "$2 off"},
+        {"category": "wine", "detail": "Reduced pricing on wine by the glass during Aperitivo Hour", "example_price": "$2 off"}
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {"seats_estimate": 9, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["chef-counter", "open-kitchen", "high-ceilinged", "italian", "fine-dining"],
+        "crowd_profile": "A tall, architectural room - the restaurant describes twenty-foot timber ceilings - with a nine-seat Chef's Counter looking straight into the open kitchen, plus a separate bar and lounge area where the Aperitivo Hour lives. Lighting is warm and low against the height of the space, and the room is dressed-up enough that it reads as fine dining rather than a neighborhood trattoria, though not jacket territory. The counter format and the antipasti-sized Aperitivo menu make solo counter dining a normal, unremarkable way to use the room; walk-ins are explicitly welcomed. Sunday at 5pm is the quiet end of the room's arc, filling toward 7pm as the Aperitivo window closes and dinner service takes over.",
+        "noise_level": "conversational",
+        "peak_times": ["sun 18:00-19:30"]
+      },
+      "solo_friendly": {"rating": 5, "notes": "Nine-seat Chef's Counter facing the open kitchen, walk-ins welcomed by the restaurant's own Visit page, and a small-plate antipasti format during Aperitivo Hour - about as good as solo counter dining gets in East Austin."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": "opentable", "url": "https://juniperaustin.com/visit"},
+      "website": "https://juniperaustin.com/",
+      "sources": [
+        {
+          "url": "https://juniperaustin.com/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Aperitivo Hour · Sunday – Thursday · 5 – 7 PM",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://juniperaustin.com/visit",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Reservations available seven nights a week, 5 – 10 PM, with walk-ins welcome. For parties of 8 or more, please call (512) 220-9421",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://juniperaustin.com/visit",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "nine-seat Chef's Counter",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://juniperaustin.com/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "contemporary Italian fine dining restaurant in East Austin ... house-made pastas, wood-fired proteins, and seasonal dishes under twenty-foot timber ceilings",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.austinites101.com/blog/post/juniper-austin-new-aperitivo-hour-italian-happy-hour/",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "menu",
+          "quote": "there will be an antipasti menu with dishes that aren't on the regular menu, plus deals",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Hours read from search-index snippets of juniperaustin.com (home page and /visit) - WebFetch is blocked environment-wide, so the pages could not be opened directly to confirm currency. The seed lead's competing claim of 'seven nights a week 5-10 PM' IS RESOLVED: that string is the restaurant's reservation/service window from the /visit page, not the Aperitivo Hour; Aperitivo Hour is separately and consistently stated as Sunday-Thursday 5-7pm, so Friday and Saturday do not qualify. Unresolved: the exact discount amounts ($2 off cocktails and wine comes from an editorial source, tier C, not from Juniper's own site), and whether Aperitivo Hour is bar/lounge-only or also served at tables - 'bar_and_lounge' is an inference from the aperitivo format and the restaurant's recent lounge build-out. TERRITORY NOTE: 2400 E Cesar Chavez is technically the East Cesar Chavez agent's territory; included per instruction, expect a merge duplicate.",
+      "anchor_similarity": 3
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Salty Sow",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "Own site (saltysow.com) states happy hour every day 4:00pm-6:00pm - ends exactly at 18:00, which fails the strict after-6pm test. The seed's claimed Sat & Sun 4:30-6:30pm window does not appear anywhere on the venue's own site; the site does show a dedicated time-boxed Happy Hour Menu (starters, salads, handhelds, vegetables, mains, cocktails & mocktails), so the '$9 seven days a week' framing is a menu, not a separate all-week deal. Caliber is also borderline - it self-describes as an American gastropub."
+    },
+    {
+      "name": "Este",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "2113 Manor Rd. Own site (esteatx.com) gives happy hour Monday-Thursday 5pm-6pm and Friday-Sunday 12pm-5pm. The weekend window is midday and ends at 17:00; the weekday window ends exactly at 18:00. Nothing after 6pm on a weekend. Chef-driven and clearly upscale enough - it simply has no qualifying window."
+    },
+    {
+      "name": "Suerte",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "1800 E 6th St. Own site (suerteatx.com) states 'Lucky Hour runs Monday - Friday 5pm - 6pm and Saturday-Sunday 3pm - 5pm.' Friday ends exactly at 18:00 (fails by rule); Sat/Sun end at 17:00. Upscale caliber is fine, timing is not."
+    },
+    {
+      "name": "Birdie's",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_a_real_hh",
+      "note": "2944 E 12th St. The 'Wine 9-10 p.m.' / 'Wine 9:30-10 p.m.' slots that look like a late-night happy hour are service periods in the restaurant's own posted daily schedule (Snacks 4-5, Dinner 5-9, Wine 9-10), not a discounted window - no price reduction is stated anywhere on birdiesaustin.com. Also closed Sunday and Monday, and now running a ~$79 five-course format."
+    },
+    {
+      "name": "Hillside Farmacy",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "1209 E 11th St. Own site (hillsidefarmacy.com/menu/happy-hour) gives happy hour Wednesday, Thursday & Friday 3pm-5pm, plus an ALL NIGHT HAPPY HOUR in the bar on Thursday nights. Friday ends at 17:00; the all-night offer is a Thursday, which fails the weekend test."
+    },
+    {
+      "name": "Techo Mezcaleria & Agave Bar",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "2201 Manor Rd. Aggregators claim happy hour Tue-Fri 5-7pm plus all day Sunday, which would qualify, but the only first-party text found is an undated and evidently old Facebook post from the venue reading 'New Happy Hour at Techo from 5-7pm Monday- Friday. $5 Mezcal-Ritas, $5 Guava- Agave Margaritas, $5 Micheladas' - different days, and it does not mention Sunday. No current first-party confirmation of the Sunday offer. Caliber is also borderline: a rooftop mezcal bar over a Tex-Mex restaurant with $5 michelada pricing and bar snacks rather than a real food program. Worth a re-check by a later pass with working WebFetch."
+    },
+    {
+      "name": "Whisler's",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "1816 E 6th St. Aggregators claim Mon-Fri 4pm-7pm and Sat/Sun 2pm-5pm, and the Friday window would pass, but whislersatx.com publishes only operating hours (Mon-Fri 4pm-2am, Sat-Sun 2pm-2am) with no happy hour times anywhere on the site. Separately, it is a cocktail bar without its own kitchen (food comes from the Thai Kun operation upstairs), so the 'serious cocktail lounge with real food' bar is doubtful."
+    },
+    {
+      "name": "Canje",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "1914 E 6th St. Clearly upscale and chef-driven modern Caribbean, and open late (Thu-Sat until midnight), but canjeatx.com publishes no happy hour times on any indexed page. Third-party listings assert 'happy hour specials' with no schedule. No first-party hours means no entry."
+    },
+    {
+      "name": "Dai Due",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "2406 Manor Rd. A third-party guide describes an upscale Manor Rd cocktail/wine offer at this address with happy hour Tue-Thu and Sunday 5PM-6PM, which would fail on time anyway (ends exactly at 18:00). daidue.com returns no indexed happy hour page at all. Rejected on both counts."
+    },
+    {
+      "name": "L'Oca d'Oro",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "1900 Simond Ave, Mueller - at the far edge of the Cherrywood/Manor Rd reach. Happy hour reported as Tuesday-Sunday 4-6pm (50% off pastas and spritzes), ending exactly at 18:00, which fails. Not confirmed first-party; would fail on time regardless."
+    },
+    {
+      "name": "Lonesome Rose",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "2314 Manor Rd. Happy hour reported daily 3-5pm. Ends at 17:00. Also a casual Tex-Mex bar and patio rather than an upscale room, so it would fail the caliber bar too."
+    },
+    {
+      "name": "Vixen's Wedding",
+      "neighborhood": "east-austin",
+      "rejection_reason": "permanently_closed",
+      "note": "Formerly 1813 E 6th St in the Arrive Hotel; listings now show it as closed. The Arrive Hotel restaurant space at that address is now Kalimotxo, which is included above."
+    },
+    {
+      "name": "Hotel Vegas",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "1502 E 6th St. Happy hour Mon-Fri 5-7pm with $3 well cocktails and $2 Lone Star tallboys - a dive/live-music bar, well below the caliber bar, and weekday-only anyway."
+    },
+    {
+      "name": "Revelry Kitchen + Bar",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "1410 E 6th St. Advertises 'ALL NIGHT HAPPY HOUR' and late-night tacos & tequila, but it is a casual live-music bar and grill, not a chef-driven room or serious cocktail lounge."
+    },
+    {
+      "name": "Central Machine Works",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "A brewery with a Tue-Thu 9pm-close deal (half-price pitchers, $5 burgers). Weekday-only and not an upscale room."
+    },
+    {
+      "name": "Kinda Tropical",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "Laid-back neighborhood patio bar with casual bites - exactly the East Austin casual-bar category the brief said to be strict about."
+    },
+    {
+      "name": "Vic and Al's",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "Manor Rd. Relaxed daily happy hour at a casual New Orleans-style neighborhood spot; below the caliber bar."
+    },
+    {
+      "name": "Cherrywood Coffeehouse",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "1900 Manor Rd. Happy hour Mon-Fri 3pm-5:30pm ($1 off beer, $2 off margaritas and cocktails) - weekday, afternoon, and a coffeehouse/patio rather than an upscale room."
+    },
+    {
+      "name": "Jacoby's Restaurant & Mercantile",
+      "neighborhood": "east-austin",
+      "rejection_reason": "out_of_scope_area",
+      "note": "3235 E Cesar Chavez - the East Cesar Chavez agent's territory. Flagging for them: reported happy hour Wednesday 5pm-9pm and Thursday-Saturday 5pm-6pm, so the Saturday window would end exactly at 18:00 and fail, while the qualifying Wednesday all-evening window is a weekday. Not first-party verified by me."
+    },
+    {
+      "name": "De Nada Cantina",
+      "neighborhood": "east-austin",
+      "rejection_reason": "out_of_scope_area",
+      "note": "E Cesar Chavez - the other agent's territory. Flagging for them: reported daily happy hour 3:30pm-6:30pm, which WOULD clear the after-6pm test on Fri/Sat/Sun if first-party confirmed. Caliber is borderline (Mexican-inspired cantina). Not verified by me."
+    },
+    {
+      "name": "Sammie's Italian",
+      "neighborhood": "east-austin",
+      "rejection_reason": "out_of_scope_area",
+      "note": "Located at 807 W 6th St, not E 12th - it is a downtown/Clarksville room, outside East Austin entirely. Checked because the seed sweep had it mis-placed on E 12th."
+    }
+  ],
+  "notes": "ENVIRONMENT CONSTRAINT: WebFetch was blocked environment-wide in this session (EGRESS_BLOCKED / CONNECT 403 on every non-GitHub host, including kalimotxoatx.com, juniperaustin.com, saltysow.com, toasttab.com, resy.com and even wikipedia.org). Every hours claim below therefore comes from tier 'S' - search-index snippets of the venue's OWN site - and NO venue in this file can be marked 'verified'. Both included venues are 'likely' and both should be phone-confirmed before publication. The WebSearch budget (200 calls) was exhausted before I could check two remaining candidates: Bar Toti (the cocktail bar attached to Este, 2113 Manor Rd) and Ah Sing Den (1100 E 6th St). Both are plausible upscale East Austin rooms and neither has been screened - a later pass should cover them. SEED VERDICTS: Kalimotxo CONFIRMED on the Sunday leg specifically ('All Day Sunday'); the 4-6pm daily window fails and is recorded only as a non-qualifying note. Juniper CONFIRMED on Sunday only, and the 'seven nights a week 5-10 PM' aggregator claim is RESOLVED as the restaurant's reservation window from its own /visit page, not the Aperitivo Hour - Fri and Sat do NOT qualify. Salty Sow REJECTED: its own site says happy hour is every day 4:00pm-6:00pm, ending exactly at 18:00, and the claimed Sat/Sun 4:30-6:30pm window appears nowhere first-party; the '$9 seven days a week' description corresponds to a time-boxed Happy Hour Menu, not a separate always-on offer, so it fails on time rather than needing the not_a_real_hh label. DUPLICATE WARNING: Juniper sits at 2400 E Cesar Chavez, inside the East Cesar Chavez agent's territory; included per instruction, merge accordingly. Two additional E Cesar Chavez leads (Jacoby's, De Nada Cantina) are listed under rejected/out_of_scope_area with what I learned, for that agent to pick up - De Nada's reported 3:30-6:30pm daily window is the one worth their first-party check."
+}

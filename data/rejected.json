@@ -1,0 +1,810 @@
+{
+  "note": "Venues that were researched and deliberately left out. Kept so the guide's inclusions are auditable, and so the same venue is not re-researched next time.",
+  "rejected": [
+    {
+      "name": "Aba",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "1011 S Congress. Site-restricted search of abarestaurant.com returned no first-party pages, so this is not first-party sourced; the consistent third-party rendering is Monday-Friday 4:00-6:00pm, which is weekday-only and ends exactly at 6:00pm, failing on both counts. Filed as afternoon_only rather than unverifiable_source because both readings of the evidence reject it.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Arlo Grey (The LINE Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "The LINE's own site puts happy hour Wednesday through Sunday, 4 to 6 PM — the days include the weekend but the window ends exactly at 18:00, which fails the evening filter. Quote: 'Arlo Grey runs happy hour Wednesday through Sunday, 4 to 6 PM, with seasonal cocktails, the AG Margarita at $10, draft beer at $5, and cava or albariño by the glass at $10.'",
+      "found_by": "a7"
+    },
+    {
+      "name": "Aviary Wine & Kitchen",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "2110 S Lamar Blvd Ste C. Weekend windows are reported as 4:00-6:00pm Tue-Sat, which ends exactly at 18:00 and therefore FAILS; the 'all night' deal is Monday only, a weekday. Separately, Yelp currently flags this listing as CLOSED, so it may also be permanently closed - verify existence before any future consideration.",
+      "found_by": "a3"
+    },
+    {
+      "name": "Clark's Oyster Bar",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "afternoon_only",
+      "note": "1200 W 6th St. Sources split between Mon-Fri 3-5pm and Sat/Sun 3-5pm; both end at 5:00pm and fail the evening test. All available hours sourcing was Yelp/OpenTable/listicle tier, which is forbidden for hours regardless, and I could not obtain a clarksoysterbar.com snippet before the search budget ran out.",
+      "found_by": "a6"
+    },
+    {
+      "name": "El Alma",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "1025 Barton Springs Rd. Reported daily 3:00-6:00pm. Runs on weekends, but ends exactly at 18:00, which fails the filter by rule. Would qualify only if the first-party menu shows a later end time.",
+      "found_by": "a3"
+    },
+    {
+      "name": "Este",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "2113 Manor Rd. Own site (esteatx.com) gives happy hour Monday-Thursday 5pm-6pm and Friday-Sunday 12pm-5pm. The weekend window is midday and ends at 17:00; the weekday window ends exactly at 18:00. Nothing after 6pm on a weekend. Chef-driven and clearly upscale enough - it simply has no qualifying window.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Hillside Farmacy",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "1209 E 11th St. Own site (hillsidefarmacy.com/menu/happy-hour) gives happy hour Wednesday, Thursday & Friday 3pm-5pm, plus an ALL NIGHT HAPPY HOUR in the bar on Thursday nights. Friday ends at 17:00; the all-night offer is a Thursday, which fails the weekend test.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Josephine House",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "afternoon_only",
+      "note": "1601 Waterston Ave. Happy hour reported Tue-Fri 3:00-5:00pm — no weekend day, ends an hour before the cutoff. A separate 'Sunday evenings 50% off bottles from Jeffrey's list' promotion surfaced; I treated it as a standing bottle discount rather than a happy hour window, and it could not be confirmed on josephineofaustin.com.",
+      "found_by": "a6"
+    },
+    {
+      "name": "L'Oca d'Oro",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "1900 Simond Ave, Mueller - at the far edge of the Cherrywood/Manor Rd reach. Happy hour reported as Tuesday-Sunday 4-6pm (50% off pastas and spritzes), ending exactly at 18:00, which fails. Not confirmed first-party; would fail on time regardless.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Launderette",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "Snippet of launderetteaustin.com gives happy hour as Monday-Friday 5:00pm to 6:00pm (half-price beers, cocktails and wines by the glass, $5 off snacky bits and plancha burgers). The Friday window ends exactly at 18:00, which the filter explicitly fails, and there is no Saturday or Sunday offer. Right caliber, wrong window.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Lonesome Rose",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "2314 Manor Rd. Happy hour reported daily 3-5pm. Ends at 17:00. Also a casual Tex-Mex bar and patio rather than an upscale room, so it would fail the caliber bar too.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Loro",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "2115 S Lamar Blvd. Every source agrees happy hour is 2:00-5:00pm Monday-Friday. Friday is the only weekend-adjacent day and it ends at 17:00, well before the 18:00 cutoff. No late-night or weekend window found.",
+      "found_by": "a3"
+    },
+    {
+      "name": "Lucky Robot",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "1303 S Congress. Site-restricted search surfaced the venue's own menu page and its own happy hour menu PDF (luckyrobotatx.com/images/HappyHourMenu.pdf), rendering as 'Happy Hour Mon - Fri, 4:30PM - 6PM'. Friday ends exactly at 6:00pm, which the brief defines as a failure, and Saturday and Sunday are not covered at all. The only weekend offer found was a 10:30-11:30am window inside Tokyo Brunch - a brunch special, not an evening happy hour. Genuinely disappointing, since this was the strongest Kitsu Nori anchor match in the territory (modern Japanese, sushi counter, real drinks list); it fails on the boundary rule, not on quality.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Odd Duck",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "1201 S Lamar Blvd. Chef-driven and clearly upscale enough, but the window is Sunday-Thursday 4:30-5:30pm. Sunday is in scope but ends at 17:30, failing the after-18:00 test. Fri/Sat excluded entirely.",
+      "found_by": "a3"
+    },
+    {
+      "name": "P6 Rooftop (The LINE Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "Quote from the LINE's own site: 'P6 runs happy hour Monday through Friday, 4 to 6 PM, with cocktails, wine, beer, and shareable Mediterranean small plates.' Friday is in range but the window ends exactly at 18:00, so it fails.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Perla's Seafood and Oyster Bar",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "1400 S Congress. Site-restricted search surfaced perlasaustin.com and its own bar menu PDF, rendering as 'Bar & Afternoon Snacks Daily from 3-5:30pm' alongside 'Dinner Menu Daily, 5:30pm - Close'. Ends at 17:30, well short of the 6:00pm threshold, and it reads as a timed bar-menu availability rather than a discount window - a double failure.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Salty Sow",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "Own site (saltysow.com) states happy hour every day 4:00pm-6:00pm - ends exactly at 18:00, which fails the strict after-6pm test. The seed's claimed Sat & Sun 4:30-6:30pm window does not appear anywhere on the venue's own site; the site does show a dedicated time-boxed Happy Hour Menu (starters, salads, handhelds, vegetables, mains, cocktails & mocktails), so the '$9 seven days a week' framing is a menu, not a separate all-week deal. Caliber is also borderline - it self-describes as an American gastropub.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Suerte",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "The 'daily happy hour' language is now resolved and it does NOT qualify. Snippets of suerteatx.com's own pages give Lucky Hour as Monday-Friday 5pm-6pm and Saturday-Sunday 3pm-5pm (a second snippet of the same site gives every day 2-5pm). Every version ends at or before 18:00, so all three weekend days fail the after-6pm evening test. Dropping this lead.  (a5 also: 1800 E 6th St. Own site (suerteatx.com) states 'Lucky Hour runs Monday - Friday 5pm - 6pm and Saturday-Sunday 3pm - 5pm.' Friday ends exactly at 18:00 (fails by rule); Sat/Sun end at 17:00. Upscale caliber is fine, timing is not.)",
+      "found_by": "a2"
+    },
+    {
+      "name": "TenTen",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "501 W 6th St - confirmed in territory (east of Lamar). Conflict resolved against it: two independent search passes both returned Monday-Saturday 4:30pm-6:00pm, while the seed's 'Tue-Sat 5:00-6:30pm' turned up no supporting source at all. A window ending exactly at 6:00pm fails the filter. Rejecting on aggregator-grade evidence is acceptable here because it only removes a candidate rather than asserting one; if a first-party source later shows 6:30, reinstate.  (a6 also: 501 W 6th St is EAST of Lamar — downtown, outside this territory. Would fail regardless: happy hour reported Mon-Sat 4:30-6:00pm, ending exactly at 6:00pm. Hand to whichever agent owns downtown / Market District.)",
+      "found_by": "a1"
+    },
+    {
+      "name": "TLC",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "South Lamar at Lamar Union. Reported Monday-Friday 2:00-6:00pm ($1 Gulf oysters, $1 off drafts, $7 bites). Friday is the only in-scope day and it ends exactly at 18:00 - fails. No weekend or late-night window found.",
+      "found_by": "a3"
+    },
+    {
+      "name": "Uchiko",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "afternoon_only",
+      "note": "4200 N Lamar Blvd, 78756 — Rosedale edge, in territory, and by far the highest anchor-similarity room in this district (modern Japanese, counter seating, serious drinks program; would score 4-5 against Kitsu Nori). Rejected on the exact-6:00pm rule: a search restricted to uchiko.uchirestaurants.com reports 'happy hour runs daily from 4pm - 6pm'. Aggregators variously claim 4-6:30pm or a 5-6:30pm 'Sake Social'; I deferred to the venue's own domain. This is the one rejection most worth a second look if anyone gets fetch access, since a 6:30pm end would make it the district's best entry.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Flo's Wine Bar & Bottle Shop",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "no_weekend_hh",
+      "note": "3111 W 35th St, Tarrytown — in territory and a genuine wine bar with a pizzeria attached. Happy hour reported as weekdays only (4:30-6:00pm, or 3-5pm in summer). No weekend window, and the weekday window would fail the 6:00pm rule anyway.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Fonda San Miguel",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "no_weekend_hh",
+      "note": "2330 W North Loop. Happy hour reported Mon-Thu 4:30-6:30pm only, with sources explicitly noting there is no weekend happy hour. The time window would have qualified had it run on a weekend day.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Rosie's Wine Bar",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "no_weekend_hh",
+      "note": "1130 W 6th St. Happy hour reported Mon-Fri 3:00-5:00pm (half off spritzes and bottles) — weekday-only and ends at 5pm. Notable that the room itself runs late on weekends (Sat to 1am, Sun to 10pm) with no happy hour attached to those hours. Hours sourcing was aggregator-tier only; rosiesaustin.com could not be reached or searched before budget ran out.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Better Half Coffee & Cocktails",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "not_a_real_hh",
+      "note": "SEED LEAD CHASED AND NOT SUPPORTED. 406 Walsh St. A search restricted to betterhalfbar.com surfaced the venue's own schedule as 'happy hours Tuesday-Friday from 3pm-6pm' and returned NO reverse happy hour text anywhere on the site. That window ends exactly at 6:00pm and excludes Sat/Sun, so it fails twice. The claimed 9pm-10pm daily / 4pm-10pm Sunday reverse happy hour traces only to aggregators (austinites101, happieguide, ultimatehappyhours, Yelp-derived snippets) and is contradicted by the venue's own posted hours on the same page: Sunday 8am-8pm. A 9pm reverse happy hour cannot run in a room that closes at 8pm, and a 4pm-10pm Sunday window cannot run six hours past close. Also fails the upscale bar independently: an all-day coffee shop and casual bar sharing a lot with Hold Out Brewery. Recommend deleting this seed so it does not resurface.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Birdie's",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_a_real_hh",
+      "note": "2944 E 12th St. The 'Wine 9-10 p.m.' / 'Wine 9:30-10 p.m.' slots that look like a late-night happy hour are service periods in the restaurant's own posted daily schedule (Snacks 4-5, Dinner 5-9, Wine 9-10), not a discounted window - no price reduction is stated anywhere on birdiesaustin.com. Also closed Sunday and Monday, and now running a ~$79 five-course format.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Anthem",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "COORDINATOR JUDGEMENT CALL, not a hours failure. Its own Rainey happy hour page reads 'Monday-Friday Open-7 PM, and all day on Sunday', so the Friday and Sunday windows both clear the filter cleanly. Excluded on caliber: it is a multi-city rollout with elevated bar fare rather than a chef-driven kitchen or a serious cocktail programme. If you want the caliber bar loosened, this is the first venue to promote - the hours are the best on this whole list.  (a2 also: REJECTED ON CALIBER ONLY — the hours pass cleanly, so flag this one for coordinator override if the caliber bar is loosened. A snippet of eatdrinkanthem.com/locations/texas/austin/rainey-street/menu/happy-hour gives the Austin Rainey happy hour as 'Monday-Friday Open-7 PM, and all day on Sunday', so Friday-until-7pm and all-day-Sunday would both clear the evening test. It is rejected because it is a multi-city rollout concept ('Every City Needs an Anthem') whose happy hour food reads as elevated bar fare rather than a chef-driven, fine-dining, wine-bar or serious-cocktail-room program, which is the caliber bar this territory was told to hold strictly.)",
+      "found_by": "a0"
+    },
+    {
+      "name": "Banger's Sausage House & Beer Garden",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "Large sausage-and-beer garden on Rainey; volume beer-hall format, fails the upscale caliber test.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Central Machine Works",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "A brewery with a Tue-Thu 9pm-close deal (half-price pitchers, $5 burgers). Weekday-only and not an upscale room.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Cherrywood Coffeehouse",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "1900 Manor Rd. Happy hour Mon-Fri 3pm-5:30pm ($1 off beer, $2 off margaritas and cocktails) - weekday, afternoon, and a coffeehouse/patio rather than an upscale room.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Container Bar / Clive Bar / Icenhauer's / Craft Pride / Unbarlievable",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "Rainey St bungalow and patio party bars grouped as a single reject — drink-special volume bars with little or no kitchen; none clear the chef-driven / serious-cocktail-room bar.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Easy Tiger (South Lamar)",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "not_upscale",
+      "note": "Bakery and beer garden with a greenbelt deck. Casual counter-service format; not a chef-driven restaurant, steakhouse, serious cocktail lounge or wine bar. Rejected on category without pursuing hours.",
+      "found_by": "a3"
+    },
+    {
+      "name": "Habana South Congress",
+      "neighborhood": "south-congress",
+      "rejection_reason": "not_upscale",
+      "note": "Casual Cuban cafe and bar near St. Edward's; third-party listings describe a weekday-only 3-6pm window.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Half Step",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "Craft cocktail and local-beer bar just off Rainey; reported happy hour is Mon-Fri afternoon and the room is a casual backyard beer bar rather than a fine-dining or wine-bar caliber venue.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Hopdoddy Burger Bar (South Congress)",
+      "neighborhood": "south-congress",
+      "rejection_reason": "not_upscale",
+      "note": "Fast-casual burger chain; fails the upscale filter regardless of its weekday 3-6pm window.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Hotel Vegas",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "1502 E 6th St. Happy hour Mon-Fri 5-7pm with $3 well cocktails and $2 Lone Star tallboys - a dive/live-music bar, well below the caliber bar, and weekday-only anyway.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Kinda Tropical",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "Laid-back neighborhood patio bar with casual bites - exactly the East Austin casual-bar category the brief said to be strict about.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Lucille Patio Lounge",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "Seed lead resolved on caliber, not hours: 77 Rainey St bungalow patio lounge with two outdoor bars, lawn games, a putting green, bean-bag toss and hammocks — a Rainey drink-specials patio bar, not a chef-driven room, cocktail lounge or wine bar with real food. The ambiguous '7 days a week / until 7:30' claim was never resolved, but caliber alone disqualifies it.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Opa Coffee & Wine Bar",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "not_upscale",
+      "note": "2050 S Lamar Blvd. The all-day-Sunday and 3-7pm claims appear broadly real, but the venue is a casual Greek cafe and patio (now trading as Opa! Greek Cafe) and the deal set - $2 Lone Star and Modelo cans, $3 mimosas, $4 house cab, $20 sangria pitchers - is decisively below the upscale bar. Rejecting on category, not hours.  (a4 also: 2050 S Lamar - South Lamar territory, not mine.)",
+      "found_by": "a3"
+    },
+    {
+      "name": "Polvo's Seaholm",
+      "neighborhood": "downtown",
+      "rejection_reason": "not_upscale",
+      "note": "Seaholm District Tex-Mex with a $6-margarita afternoon special Tue-Fri; fails both the upscale bar and the weekend-evening test.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Revelry Kitchen + Bar",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "1410 E 6th St. Advertises 'ALL NIGHT HAPPY HOUR' and late-night tacos & tequila, but it is a casual live-music bar and grill, not a chef-driven room or serious cocktail lounge.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Show Me Pizza",
+      "neighborhood": "south-congress",
+      "rejection_reason": "not_upscale",
+      "note": "2809 S 1st St. Casual pizza bar, and its 5-9pm window is Monday and Tuesday only.",
+      "found_by": "a4"
+    },
+    {
+      "name": "St. Elmo Brewing Co.",
+      "neighborhood": "south-congress",
+      "rejection_reason": "not_upscale",
+      "note": "440 E St Elmo Rd. Taproom and beer garden served by food trucks - not a chef-driven restaurant, serious cocktail lounge, or wine bar with real food.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Star Bar",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "not_upscale",
+      "note": "West 6th dive and patio bar, Mon-Fri 4:00-7:00pm with $3 domestic bottles and $5 wells. Weekday-only, and nowhere near the upscale bar for this guide.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Swedish Hill",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "not_upscale",
+      "note": "1128 W 6th St. Bakery and cafe, open 7:00am-5:00pm daily. No evening service and no bar program, so it cannot produce an evening happy hour.",
+      "found_by": "a6"
+    },
+    {
+      "name": "The Park at Lamar",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "not_upscale",
+      "note": "Happy hour reported Monday-Friday 4-8pm, which would pass the time test on Friday, but the venue is a large casual patio bar ($5 appetizers, $2.50 domestic bottles and drafts) with no chef-driven or serious-cocktail credential. Fails the upscale bar.",
+      "found_by": "a3"
+    },
+    {
+      "name": "Vic and Al's",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "Manor Rd. Relaxed daily happy hour at a casual New Orleans-style neighborhood spot; below the caliber bar.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Victory Lap",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "2025 Rainey opening across from the Paseo tower; drink list is frozen margaritas, Aperol spritz, ranch water, beer, seltzers and ciders — a party-bar drink program, not a serious cocktail or wine venue.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Bartlett's",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "out_of_scope_area",
+      "note": "2408 W Anderson Ln — well north of this territory. Current sourcing also indicates no happy hour menu exists; the 4-7pm weekday happy hour still cited online traces back to a 2011 Austin Chronicle review.",
+      "found_by": "a6"
+    },
+    {
+      "name": "BOA Steakhouse",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "out_of_scope_area",
+      "note": "300 W 6th St — downtown, east of Lamar. Happy hour reported as weekday 4:00-6:00pm in the bar and lounge, which would fail the filter anyway.",
+      "found_by": "a6"
+    },
+    {
+      "name": "De Nada Cantina",
+      "neighborhood": "east-austin",
+      "rejection_reason": "out_of_scope_area",
+      "note": "E Cesar Chavez - the other agent's territory. Flagging for them: reported daily happy hour 3:30pm-6:30pm, which WOULD clear the after-6pm test on Fri/Sat/Sun if first-party confirmed. Caliber is borderline (Mexican-inspired cantina). Not verified by me.",
+      "found_by": "a5"
+    },
+    {
+      "name": "El Cockfight",
+      "neighborhood": "rainey",
+      "rejection_reason": "out_of_scope_area",
+      "note": "Seed lead is mis-located: current listings place El Cockfight at 121 E 5th St in the downtown core, not on Rainey St. It is also a two-story mezcal/tequila bar whose listings indicate no in-house kitchen, so it would fail the food-program test regardless of territory.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Hank's",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "out_of_scope_area",
+      "note": "5811 Berkman Dr — northeast Austin, not the Burnet corridor. HANDOFF: reported Sat/Sun 3:00-6:30pm would clear the time filter. Pass to the agent covering that area.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Hotel Van Zandt restaurants (Geraldine's and in-house bars)",
+      "neighborhood": "rainey",
+      "rejection_reason": "out_of_scope_area",
+      "note": "Explicitly assigned to another agent; not researched here to avoid duplicate coverage.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Jacoby's Restaurant & Mercantile",
+      "neighborhood": "east-austin",
+      "rejection_reason": "out_of_scope_area",
+      "note": "3235 E Cesar Chavez - the East Cesar Chavez agent's territory. Flagging for them: reported happy hour Wednesday 5pm-9pm and Thursday-Saturday 5pm-6pm, so the Saturday window would end exactly at 18:00 and fail, while the qualifying Wednesday all-evening window is a weekday. Not first-party verified by me.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Jupiter Supper Club",
+      "neighborhood": "downtown",
+      "rejection_reason": "out_of_scope_area",
+      "note": "718 Congress Ave, downtown - not South Congress. Surfaces in territory searches purely from the 'Congress' name collision. Handing to the downtown agent: it reportedly runs a Friday/Saturday midnight-2am Late Night Social Hour, but its Nova Lounge late-night experience carries a $30/person ticketed cover, which may make it a false positive under the ticketed-events rule.  (also seen by a1)",
+      "found_by": "a4"
+    },
+    {
+      "name": "Lutie's (Commodore Perry Estate)",
+      "neighborhood": "downtown",
+      "rejection_reason": "out_of_scope_area",
+      "note": "4100 Red River St, Hancock/north-central — outside all six in-scope neighborhood values. A 'Social Hour' with $12 classic cocktails and $10 wines by the glass was reported but no days or times were recoverable; moot given the location.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Otoko / Watertrade",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "out_of_scope_area",
+      "note": "Address verified by multiple sources as 1603 S Congress Ave (South Congress Hotel), which is SoCo, not the South Lamar/Zilker/Barton Springs/Lamar Union territory. Thu-Sat 5-11pm service hours match the seed, but no happy hour or discounted bar offer was found - Watertrade is a full-price Japanese cocktail bar. Hand to whichever agent owns South Congress.",
+      "found_by": "a3"
+    },
+    {
+      "name": "Perry's Steakhouse & Grille",
+      "neighborhood": "downtown",
+      "rejection_reason": "out_of_scope_area",
+      "note": "114 W 7th St - upscale and downtown but outside the assigned sub-areas. Hand to whichever agent owns the 7th St / west downtown corridor.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Sammie's Italian",
+      "neighborhood": "east-austin",
+      "rejection_reason": "out_of_scope_area",
+      "note": "Located at 807 W 6th St, not E 12th - it is a downtown/Clarksville room, outside East Austin entirely. Checked because the seed sweep had it mis-placed on E 12th.",
+      "found_by": "a5"
+    },
+    {
+      "name": "The Peached Tortilla (Burnet Rd)",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "out_of_scope_area",
+      "note": "5520 Burnet Rd sits near 55th St, north of the 'lower Burnet / 45th St' band assigned to me. HANDOFF: reported happy hour Tue-Sun 5:00-6:30pm would clear the time filter on Fri, Sat and Sun ($5 beers, $6 wines, $7 cocktails, $6 apps, $9 burgers). Chef-driven but $$ and casual, so it is also a borderline call against the upscale bar. Worth passing to whoever covers mid/north Burnet.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Cafe Josie",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "permanently_closed",
+      "note": "1200 W 6th St — listed as CLOSED. Its former 4-7pm happy hour (half off appetizers, $1 off margaritas) still circulates widely on happy hour aggregator sites and would otherwise look like a strong weekend candidate. Do not carry it forward.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Cafe No Se",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Inside the South Congress Hotel. Closed 31 May 2026 with the hotel. Was explicitly assigned to the hotel agent.  (a7 also: South Congress Hotel closed 31 May 2026 for a year-long renovation, rebranding as The Standard, Austin in spring 2027; Café No Sé closed with it. Independently confirmed by the coordinator.)",
+      "found_by": "a4"
+    },
+    {
+      "name": "Maie Day",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "1603 S Congress. CLOSED - the South Congress Hotel shut on 31 May 2026 for a year-long renovation and rebrand to The Standard, Austin, reopening spring 2027; Maie Day closed with it and 126 staff were laid off. Anyone working from older listings will still find a live-looking happy hour page, so this entry exists to stop a wasted trip. The earlier 'Friday-Sunday 4:00-6:00pm' seed claim versus the venue's own 'Tuesday-Saturday, 5-6:30p' page text is now moot and needs no further chasing.  (a7 also: Closed with the South Congress Hotel on 31 May 2026.)",
+      "found_by": "a4"
+    },
+    {
+      "name": "Otoko",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Inside the South Congress Hotel (1603 S Congress). Closed 31 May 2026 with the hotel's renovation and rebrand to The Standard, Austin. Was also the hotel agent's assignment, not mine.  (a7 also: Closed with the South Congress Hotel on 31 May 2026. Recorded here because it was the one venue in this territory that most resembled the Kitsu Nori anchor — a small Japanese counter — so the merge step should know it is gone rather than missed.)",
+      "found_by": "a4"
+    },
+    {
+      "name": "South Congress Hotel Lobby Bar",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Closed with the hotel on 31 May 2026 until the spring 2027 Standard reopening, which moots both contradictory Lobby Bar schedules in the seed leads.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Vixen's Wedding",
+      "neighborhood": "east-austin",
+      "rejection_reason": "permanently_closed",
+      "note": "Formerly 1813 E 6th St in the Arrive Hotel; listings now show it as closed. The Arrive Hotel restaurant space at that address is now Kalimotxo, which is included above.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Watertrade",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Cocktail lounge attached to Otoko inside the South Congress Hotel. Not named individually in the closure confirmation, but it operates as Otoko's bar inside the closed hotel, so treat as closed for the same renovation period - flagging the inference rather than asserting it.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Wax Myrtle's",
+      "neighborhood": "downtown",
+      "rejection_reason": "permanently_closed",
+      "note": "506 San Jacinto Blvd at the Thompson — listed closed as of June 2026. The brief listed it under both the Otis and the Thompson; it was the Thompson property, which now houses Arriba Abajo.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Amaya",
+      "neighborhood": "rainey",
+      "rejection_reason": "unverifiable_source",
+      "note": "Rooftop Mediterranean on the 12th floor of Paseo, 80 Rainey St — correct caliber and district, and reported open Wed-Sun into the evening, but site-scoped searches surfaced only the home, contact and privacy pages of amayaatx.com. No first-party happy hour text of any kind. Highest-value re-check once egress is restored.",
+      "found_by": "a2"
+    },
+    {
+      "name": "BarChi Sushi",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "206 Colorado St, 2nd Street District. Sources actively CONFLICT across search passes: one pass gave Mon-Sat 4-7pm plus Fri/Sat late-night 10pm-12am plus all-day Sunday 3-10pm; a later pass touching barchisushi.com's own pages said Happy Hour runs 'Monday through Saturday' with Sunday merely open 4-10pm, which would kill the Sunday claim. Unresolved. Separately, it is a mid-priced neighborhood sushi bar and may fail the upscale bar even if hours verify.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Brass Poppy (Hotel Van Zandt)",
+      "neighborhood": "rainey",
+      "rejection_reason": "unverifiable_source",
+      "note": "Newer cocktail bar at Hotel Van Zandt, found while working the Geraldine's lead and not on the original property list. No schedule recoverable. A dedicated hotel cocktail bar fits this territory's profile — re-run should check hotelvanzandt.com/dine/brass-poppy/.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Bufalina",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "A happy hour definitely exists — bufalinapizza.com's own pages state it is dine-in only, that reservations are not accepted during happy hour, and that the earliest reservation time is 6:00pm — but no snippet surfaced the actual days and times. The 6:00pm reservation floor is a strong hint the window closes at 18:00, which would fail. Do not include without a first-party time range.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Canje",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "Chef-driven Caribbean restaurant on E 6th. Not reached before the search budget was exhausted. No happy hour evidence either way.  (a5 also: 1914 E 6th St. Clearly upscale and chef-driven modern Caribbean, and open late (Thu-Sat until midnight), but canjeatx.com publishes no happy hour times on any indexed page. Third-party listings assert 'happy hour specials' with no schedule. No first-party hours means no entry.)",
+      "found_by": "a2"
+    },
+    {
+      "name": "Carpenter Hotel",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "unverifiable_source",
+      "note": "Carpenter's Hall restaurant and in-lobby Carpenter Coffee Bar off South Lamar. No happy hour schedule surfaced.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Colton House Hotel",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "No happy hour schedule surfaced. Small boutique property that may not run a qualifying F&B program at all.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Corner (JW Marriott Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "110 E 2nd St. No happy hour schedule surfaced in any search.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Dai Due",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "2406 Manor Rd. A third-party guide describes an upscale Manor Rd cocktail/wine offer at this address with happy hour Tue-Thu and Sunday 5PM-6PM, which would fail on time anyway (ends exactly at 18:00). daidue.com returns no indexed happy hour page at all. Rejected on both counts.",
+      "found_by": "a5"
+    },
+    {
+      "name": "Dean's Italian Steakhouse",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "110 E 2nd St. Official HH page identified at deanssteakhouseaustin.com/menus/happy-hour but unopenable. Repeated passes describe daily 5:00-6:30pm on The Veranda ($8 wine, $9 cocktails, $10 small plates) - would qualify Fri/Sat/Sun - but the claim rides on OpenTable/Yelp/SinglePlatform. The aggregator's 11pm-2am late-night claim looks refuted: the venue closes 11pm Fri/Sat. Cheapest re-check of the set since the exact URL is known.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Elizabeth Street Cafe",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1501 S 1st St. NOT ACTUALLY TESTED - search budget exhausted before a site-restricted query could be issued. A happy hour discount menu is referenced by third parties but no days or times were obtained.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Emmer & Rye",
+      "neighborhood": "rainey",
+      "rejection_reason": "unverifiable_source",
+      "note": "Best-caliber candidate in the territory (51 Rainey St, Michelin Green Star) but no happy hour page is indexed on emmerandrye.com at all — repeated site-scoped searches returned only the home, menu, beverage, reservations and events pages. The 5-7pm figure traces to a secondary Facebook reference, which is not admissible. Unresolved: whether a happy hour currently exists and on which days.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Fixe Southern House",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "W 5th St. Editorial claims daily 4:00-6:00pm; a window ending exactly at 6:00pm fails, but the end time could not be confirmed first-party.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Fulton (Fairmont Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "Cocktail bar at the Fairmont; no happy hour schedule surfaced in any search.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Garrison (Fairmont Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "Michelin-recommended steakhouse at the Fairmont; no happy hour schedule surfaced in any search.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Hotel Magdalena",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "Bunkhouse property on Music Lane (Summer House). No schedule recoverable. A re-run should also check whether it is caught up in the same Bunkhouse/South Congress Hotel restructuring that closed the sister property.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Il Brutto",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "Italian restaurant with a substantial bar on E 6th. Not reached — the session's web search budget was exhausted before a site-scoped query could be run. No happy hour evidence either way.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Intero",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "Chef-driven Italian on E Cesar Chavez. An aggregator reports happy hour Tue/Wed/Thu 5:00-6:30pm, which would be a clean weekday-only fail, but that source is inadmissible for hours and the search budget ran out before a first-party snippet could be pulled. Almost certainly a no_weekend_hh reject; confirm first-party.",
+      "found_by": "a2"
+    },
+    {
+      "name": "J Carver's",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "unverifiable_source",
+      "note": "Modern American chophouse on West 6th — exactly the right category. A search restricted to jcarveratx.com returned its menu, about, FAQ and private dining pages but surfaced no happy hour page or times at all, which suggests there may be no published happy hour. Could not confirm either way.",
+      "found_by": "a6"
+    },
+    {
+      "name": "J-Prime Steakhouse Austin",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "301 Brazos St Ste 150 - now treated as in scope per coordinator. Austin location definitively exists (the San Antonio-only hypothesis is wrong). Search returns 'happy hour is from 4-7 (bar only!)' with Sunday bar hours 4pm-9pm, which would qualify on Sunday, but the sources carrying it were Yelp/OpenTable/Tripadvisor/Birdeye. Second-highest priority re-check.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Jeffrey's",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "unverifiable_source",
+      "note": "1204 W Lynn St. Clarksville fine-dining institution with a real bar and an obvious fit for this guide, but no happy hour schedule surfaced from its own domain and no weekend evening window appeared in any search. Search budget exhausted before a site-restricted query could be run — this is the biggest genuine gap in my coverage.",
+      "found_by": "a6"
+    },
+    {
+      "name": "June's All Day",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1722 S Congress. NOT ACTUALLY TESTED - a site-restricted junesallday.com query returned no first-party pages, and the session's web-search budget was exhausted before alternate query shapes could be tried. Third-party listings describe a daily 4:00-6:00pm window that would fail, but that is unconfirmed.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Kemuri Tatsu-ya",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "2713 E. 2nd St. Strong caliber and the closest room in this territory to the Kitsu Nori counter-bar anchor, but site-scoped searching of kemuri-tatsuya.com surfaced only menu, events, cart and location-hours pages with no happy hour content. No evidence a happy hour exists.",
+      "found_by": "a2"
+    },
+    {
+      "name": "Lambert's Downtown Barbecue",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "2nd Street District. Editorial claims a weekday-only 3-5pm window, failing both the weekend and evening tests, but unconfirmed first-party.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Lenoir",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1807 S 1st St. Third-party listings describe a weekday-only 4:30-6:30pm wine garden happy hour with no weekend window; not confirmed first-party. If that characterization is right it fails on days regardless of the 18:30 end.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Mattie's at Green Pastures",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "811 W Live Oak St, Bouldin/Dawson. NOT ACTUALLY TESTED - budget exhausted; no happy hour schedule confirmed either way.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Olive & June",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "unverifiable_source",
+      "note": "3411 Glenview Ave (Bryker Woods / Tarrytown edge). Upscale Italian with the largest Italian wine, amaro and grappa list in Austin per editorial. Sources reference 'weekday happy hour deals' but publish no times, and no weekend window surfaced. Not confirmable from its own domain.",
+      "found_by": "a6"
+    },
+    {
+      "name": "Peche",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "208 W 4th St, Warehouse District. Strongest weekend-evening candidate in the territory: multiple passes return 'all night Sunday and Monday, 4-7pm Tuesday-Friday', which would qualify Sun (and Fri). But every result set mixing that claim was dominated by Tripadvisor/OpenTable/Cheerhop/austinhappyhourlist/totalhappyhour - all validator-forbidden - and I could not attribute the sentence to pecheaustin.com. Re-check first when a fetch path exists; the official page is at pecheaustin.com/news-item/happy-hour/.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Red Ash Italia",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "303 Colorado St, Warehouse District. Secondary sources give 4:30-6:30pm Monday-Friday, which would make only Friday qualify; the Time Out 'daily' claim looks stale. Needs first-party confirmation of both the days and the 6:30 end time.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Rules & Regs (Fairmont Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "101 Red River St. Days would clear the filter — 'Rules & Regs offers happy hour Thursday through Sunday with half off signature cocktails and select bites' — but NO start or end times were recoverable from any source, so no hh_schedule can be built. This is the strongest remaining lead in the territory and the first thing a re-run with working egress should chase; check fairmont-austin.com/events/revue-happy-hour/ and the Rules & Regs dining page.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Small Victory",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "108 E 7th St. Listings agree: closed Sun and Mon, Tue-Sat 5pm-1am, HH 5-8pm, which would qualify Fri/Sat. No first-party attribution obtainable. Note 108 E 7th is also arguably outside the stated territory boundaries - confirm ownership with the coordinator.",
+      "found_by": "a1"
+    },
+    {
+      "name": "Soto South Lamar",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "unverifiable_source",
+      "note": "1100 S Lamar Blvd Ste 2115, Lamar Union. First-party specials page exists at sotosouthlamar.com/austin-soto-happy-hours-specials but was refused by the egress proxy, and my web search budget was exhausted before I could run the coordinator's suggested search pattern on it. Two irreconcilable readings remain on the table: '5pm-6:30pm Tuesday-Sunday' (would QUALIFY Fri/Sat/Sun) versus '4:00-6:00pm' (FAILS). Exec chef Andy Chen confirmed. Note the seed premise is wrong in detail: Soto is a long-standing Lamar Union tenant with coverage back to 2018, not a recent replacement for Cantine. THIS IS THE TOP UNFINISHED LEAD IN MY TERRITORY - one search away from resolution.",
+      "found_by": "a3"
+    },
+    {
+      "name": "South Congress Cafe",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1600 S Congress. No first-party happy hour days or times obtained, and upscale status is borderline for this list.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Still Austin Whiskey Co.",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "440 E St Elmo Rd, St. Elmo. Distillery cocktail bar with a kitchen; no happy hour schedule could be attributed to a first-party page before the budget ran out.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Summer House on Music Lane",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1101 Music Ln. NOT ACTUALLY TESTED - budget exhausted. In territory and unaffected by the South Congress Hotel closure: it sits in the Hotel Magdalena/Music Lane complex, a separate building.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Sway (South First)",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1417 S 1st St. Third-party listings describe a weekday happy hour only; no first-party confirmation obtained.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Techo Mezcaleria & Agave Bar",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "2201 Manor Rd. Aggregators claim happy hour Tue-Fri 5-7pm plus all day Sunday, which would qualify, but the only first-party text found is an undated and evidently old Facebook post from the venue reading 'New Happy Hour at Techo from 5-7pm Monday- Friday. $5 Mezcal-Ritas, $5 Guava- Agave Margaritas, $5 Micheladas' - different days, and it does not mention Sunday. No current first-party confirmation of the Sunday offer. Caliber is also borderline: a rooftop mezcal bar over a Tex-Mex restaurant with $5 michelada pricing and bar snacks rather than a real food program. Worth a re-check by a later pass with working WebFetch.",
+      "found_by": "a5"
+    },
+    {
+      "name": "The Loren at Lady Bird",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1211 W Riverside Dr — closer to Bouldin/Riverside than South Congress, so the neighborhood value is a best guess. No happy hour schedule surfaced.",
+      "found_by": "a7"
+    },
+    {
+      "name": "The Peacock (Austin Proper Hotel)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "Operating hours surfaced (Mon-Wed and Sun 7:00am-10:00pm, Thu-Sat 7:00am-10:30pm) but no happy hour schedule.",
+      "found_by": "a7"
+    },
+    {
+      "name": "The Quill Room (Austin Proper Hotel)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "600 W 2nd St. Operating hours surfaced (Wed-Thu 6:00pm-12:00am, Fri-Sat 6:00pm-1:00am) but no happy hour schedule. Worth a hard re-check precisely because a 6pm open means any happy hour it runs is necessarily an after-6pm one.",
+      "found_by": "a7"
+    },
+    {
+      "name": "The Victorian at The Driskill",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "A separate Driskill bar concept at thevictorianbar.com; no schedule recoverable, and unclear whether the Driskill Bar's 4-7pm window applies to it.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Trace (W Austin)",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "200 Lavaca St. No happy hour schedule surfaced in any search.",
+      "found_by": "a7"
+    },
+    {
+      "name": "Vespaio / Enoteca Vespaio",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1610 / 1610B S Congress. NOT ACTUALLY TESTED - budget exhausted before a site-restricted query could be issued.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Whisler's",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "Serious cocktail bar with an upstairs mezcaleria on E 6th. Not reached before the search budget was exhausted; food program may also be too thin to clear the caliber bar.  (a5 also: 1816 E 6th St. Aggregators claim Mon-Fri 4pm-7pm and Sat/Sun 2pm-5pm, and the Friday window would pass, but whislersatx.com publishes only operating hours (Mon-Fri 4pm-2am, Sat-Sun 2pm-2am) with no happy hour times anywhere on the site. Separately, it is a cocktail bar without its own kitchen (food comes from the Thai Kun operation upstairs), so the 'serious cocktail lounge with real food' bar is doubtful.)",
+      "found_by": "a2"
+    },
+    {
+      "name": "Winebelly",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "519 W Oltorf St, Bouldin Creek. NOT ACTUALLY TESTED - budget ran out mid-query. Third-party mentions of half-off select bottles on Sunday and Monday read as an untimed bottle promotion rather than a timed happy hour, so both the timing and whether it is a real HH remain open. Highest-value untested candidate in the district.",
+      "found_by": "a4"
+    },
+    {
+      "name": "Wink",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "unverifiable_source",
+      "note": "1014 N Lamar. Searched as instructed but returned no results for a West 6th / Clarksville room under this name; the long-running Wink may no longer be operating. No hours obtainable and status unconfirmed.",
+      "found_by": "a6"
+    }
+  ]
+}

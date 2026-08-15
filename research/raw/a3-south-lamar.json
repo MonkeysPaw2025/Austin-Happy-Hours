@@ -1,0 +1,224 @@
+{
+  "district": "south-lamar",
+  "venues": [
+    {
+      "id": "kitsu-nori",
+      "name": "Kitsu Nori",
+      "neighborhood": "south-lamar",
+      "category": "chef-driven",
+      "address": {"street": "2310 S Lamar Blvd Suite 102", "city": "Austin", "state": "TX", "zip": "78704"},
+      "cuisine": ["japanese", "sushi", "handrolls"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "mon", "start": "16:00", "end": "17:30", "scope": "full_room", "notes": "'Tuna Time' early window - FAILS the weekend-evening filter, recorded for completeness"},
+        {"day": "tue", "start": "16:00", "end": "17:30", "scope": "full_room", "notes": "'Tuna Time' early window - FAILS the filter, recorded for completeness"},
+        {"day": "wed", "start": "16:00", "end": "17:30", "scope": "full_room", "notes": "'Tuna Time' early window - FAILS the filter, recorded for completeness"},
+        {"day": "thu", "start": "16:00", "end": "17:30", "scope": "full_room", "notes": "'Tuna Time' early window - FAILS the filter, recorded for completeness"},
+        {"day": "fri", "start": "16:00", "end": "17:30", "scope": "full_room", "notes": "'Tuna Time' early window - FAILS the filter (ends 17:30), recorded for completeness"},
+        {"day": "sat", "start": "16:00", "end": "17:30", "scope": "full_room", "notes": "'Tuna Time' early window - FAILS the filter (ends 17:30), recorded for completeness"},
+        {"day": "sun", "start": "16:00", "end": "17:30", "scope": "full_room", "notes": "'Tuna Time' early window - FAILS the filter (ends 17:30), recorded for completeness"},
+        {"day": "fri", "start": "22:00", "end": "23:00", "scope": "full_room", "notes": "'Tuna After Dark' late-night window - QUALIFIES. End time is the least certain element; one search rendering gave the late window as running to 00:00"},
+        {"day": "sat", "start": "22:00", "end": "23:00", "scope": "full_room", "notes": "'Tuna After Dark' late-night window - QUALIFIES. End time is the least certain element; one search rendering gave the late window as running to 00:00"},
+        {"day": "sun", "start": "21:00", "end": "22:00", "scope": "full_room", "notes": "'Tuna After Dark' late-night window - QUALIFIES"},
+        {"day": "mon", "start": "21:00", "end": "22:00", "scope": "full_room", "notes": "'Tuna After Dark' late-night window - weekday, does not carry qualification"},
+        {"day": "tue", "start": "21:00", "end": "22:00", "scope": "full_room", "notes": "'Tuna After Dark' late-night window - weekday"},
+        {"day": "wed", "start": "21:00", "end": "22:00", "scope": "full_room", "notes": "'Tuna After Dark' late-night window - weekday"},
+        {"day": "thu", "start": "21:00", "end": "22:00", "scope": "full_room", "notes": "'Tuna After Dark' late-night window - weekday"}
+      ],
+      "hh_deal_summary": "A late-night 'Tuna After Dark' window (10-11pm Fri/Sat, 9-10pm Sun) takes 50% off handrolls and crudos with drink specials, alongside a daily early 'Tuna Time' at 4-5:30pm that does not qualify.",
+      "discounts": [
+        {"category": "sushi", "detail": "50% off handrolls", "example_price": ""},
+        {"category": "sushi", "detail": "50% off crudos", "example_price": ""},
+        {"category": "wine", "detail": "Red / white wine by the glass (Tuna Time)", "example_price": "$7"},
+        {"category": "cocktails", "detail": "Cocktails (Tuna Time); 50% off frozens", "example_price": "$10"},
+        {"category": "food", "detail": "Miso soup $2, edamame $2, sunomono $5 (Tuna Time)", "example_price": "$2"}
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": {"seats_estimate": 14, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["counter-first", "dim", "intimate", "wood-and-indigo", "omakase-rhythm", "small-room"],
+        "crowd_profile": "A genuinely small room of about 30 seats, split roughly half and half between a 14-seat sushi counter and a 16-seat dining room, with additional patio seating. The sushi bar is the organizing element rather than an afterthought - The Infatuation describes 'a dramatic sushi bar center stage' and notes that every seat has a clear view of the work, so the dining tables are oriented toward the counter rather than away from it. The chef designed the room himself around a kintsugi conceit: natural-edge wood tables whose cracks are filled with gold epoxy, broken dishware from other restaurants repaired the same way, dark tones and deep indigo blue under warm minimalist lighting.",
+        "noise_level": "conversational",
+        "peak_times": ["fri 18:00-20:00", "sat 18:00-20:00"]
+      },
+      "solo_friendly": {"rating": 5, "notes": "A 14-seat counter facing an open sushi pass with tiered omakase progressions starting around $38 is the archetypal format for solo counter dining; walk-ins and reservations are both reported as available. Solo diners at the counter should be entirely unremarkable here."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": "opentable", "url": "https://www.opentable.com/r/kitsu-nori-austin"},
+      "website": "https://kitsunori.com/",
+      "sources": [
+        {
+          "url": "https://kitsunori.com/page/happy-hour-menu",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Tuna Time runs Monday-Sunday from 4:00 PM - 5:30 PM, featuring 50% off crudos and handrolls, $7 red/white wine, and $10 cocktails. Additionally, Tuna After Dark offers 50% off handrolls and crudos from 9:00 PM - 10:00 PM Monday-Thursday and Sunday, with extended hours of 9:00 PM - 10:00 PM on Friday-Saturday.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.instagram.com/p/DZsjzxNnCfD/",
+          "tier": "S",
+          "type": "instagram",
+          "claim": "hours",
+          "quote": "KitsuNori_ added a late night Tuna After Dark happy hour ...",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kitsunori.com/page/happy-hour-menu",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Kitsu Nori's late night happy hour runs from 10:00 PM - 12:00 AM. Their Late Night Happy Hour features 50% off handrolls and 50% off crudos, plus drink specials.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.theinfatuation.com/austin/reviews/kitsu-nori",
+          "tier": "D",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "The small space has a dramatic sushi bar center stage, and no matter where you sit, you'll get a great view of the headliners-dry-aged tuna and wagyu steak.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://communityimpact.com/austin/south-central-austin/dining/2025/12/11/kitsu-nori-to-bring-handrolls-and-sushi-to-south-lamar-in-austin/",
+          "tier": "D",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "The 30-seat space features a counter and dining room, outdoor patios, and omakase options with takeout planned.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "PROVENANCE CAVEAT - read before publishing. Every direct fetch from this session was refused by the network egress proxy, so kitsunori.com, its Toast page, OpenTable and Instagram could NOT be opened. The hours quotes above are the text returned to me by the WebSearch tool when it indexed those first-party URLs; they are reproduced exactly as the tool returned them, but they are search-index renderings, not text read off the live page, hence tier 'S' and confidence 'likely'. Two things remain genuinely unresolved. (1) The exact late-night end time: one rendering says the late window runs 10:00pm-12:00am, another implies 9-10pm on most days with a later Fri/Sat variant; I have encoded Fri/Sat 22:00-23:00 and Sun 21:00-22:00 per the coordinator's more internally coherent reading, but the end time could be as late as 00:00. (2) The exact day split of Tuna After Dark: the rendering I received is self-contradictory (it gives the same 9:00-10:00 PM times for both the Mon-Thu/Sun group and the 'extended' Fri-Sat group). What IS consistently corroborated across three independent searches is that a post-9pm late-night happy hour exists and runs on weekend days, which is what carries qualification. Open the happy hour page directly before this goes to print.",
+      "anchor_similarity": 5
+    },
+    {
+      "id": "uchi",
+      "name": "Uchi",
+      "neighborhood": "south-lamar",
+      "category": "chef-driven",
+      "address": {"street": "801 S Lamar Blvd", "city": "Austin", "state": "TX", "zip": "78704"},
+      "cuisine": ["japanese", "sushi"],
+      "price_tier": "$$$$",
+      "hh_schedule": [
+        {"day": "mon", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social - runs every day"},
+        {"day": "tue", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social - runs every day"},
+        {"day": "wed", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social - runs every day"},
+        {"day": "thu", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social - runs every day"},
+        {"day": "fri", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "QUALIFIES - ends 18:30, after the 18:00 cutoff"},
+        {"day": "sat", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "QUALIFIES - ends 18:30, after the 18:00 cutoff"},
+        {"day": "sun", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "QUALIFIES - ends 18:30, after the 18:00 cutoff"}
+      ],
+      "hh_deal_summary": "Sake Social runs every single day from 5:00 to 6:30pm, a sake-led happy hour at one of Austin's benchmark Japanese restaurants.",
+      "discounts": [
+        {"category": "sake", "detail": "Sake specials - the anchor of the Sake Social offer", "example_price": ""}
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {"seats_estimate": 20, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["chef-driven", "sushi-counter", "dim", "polished", "benchmark-room"],
+        "crowd_profile": "Uchi occupies a converted South Lamar house and is the long-standing benchmark for high-end Japanese dining in Austin, with a sushi counter as the focal point of the room and a separate bar and lounge area where the Sake Social offer is served. The room is materially larger and more polished than the small counter-first bars elsewhere in this district, so the counter is one element of the restaurant rather than the whole of it. Detailed first-hand room characterisation could not be verified in this session - see verification_notes."
+      ,
+        "noise_level": "lively",
+        "peak_times": ["fri 18:00-20:00", "sat 18:00-20:00"]
+      },
+      "solo_friendly": {"rating": 4, "notes": "A sushi counter plus a dedicated bar and lounge running a daily early-evening offer makes solo counter or bar dining workable and normal; walk-ins are reported as welcome for the social hour. Rated 4 rather than 5 because the room is large and reservation-driven, so a solo walk-in depends on bar capacity."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": "opentable", "url": "https://uchi.uchirestaurants.com/location/sushi-austin/"},
+      "website": "https://uchi.uchirestaurants.com/location/sushi-austin/",
+      "sources": [
+        {
+          "url": "https://uchi.uchirestaurants.com/location/sushi-austin/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Uchi and Uchiko offer a sake social hour every day from 5:00-6:30pm. Walk-ins are welcome, and reservations are available.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.facebook.com/uchiaustin",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Sake Social, every single day. Join us from 5-6:30pm for sake social hour",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://do512.com/events/weekly/tue/sake-social-hour",
+          "tier": "C",
+          "type": "listing",
+          "claim": "general",
+          "quote": "Sake Social Hour in Austin at Uchi",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "PROVENANCE CAVEAT - read before publishing. uchi.uchirestaurants.com and uchirestaurants.com were both refused by the network egress proxy, so no first-party page was opened directly; the hours text is search-index derived, hence tier 'S' and confidence 'likely'. IMPORTANT DISCLOSURE: the Facebook quote above was relayed to me by the project coordinator, not retrieved by me - I could not verify it myself because this session's web search budget was exhausted before I could re-run the query, and I did not surface that Facebook page in my own searches. Treat that one source as second-hand until someone opens facebook.com/uchiaustin. My own independent searches did return the 5:00-6:30pm daily 'sake social hour' claim, which is what the record rests on. Countervailing evidence that has NOT been fully eliminated: several of my searches instead reported 'happy hour daily from 4PM - 6PM' and 'Saturday and Sunday happy hour from 4-6 pm', which would FAIL the filter. These may be a separate, additional offer rather than a contradiction, but that has not been established. The 'all night Sunday or Monday' seed variant found no corroboration anywhere and should be treated as false. Also unverified: the bar seat count of 20 is an estimate, not a sourced figure, and the scope of the Sake Social offer (bar_and_lounge vs full room) is assumed. Confirm before print.",
+      "anchor_similarity": 4
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Soto South Lamar",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "unverifiable_source",
+      "note": "1100 S Lamar Blvd Ste 2115, Lamar Union. First-party specials page exists at sotosouthlamar.com/austin-soto-happy-hours-specials but was refused by the egress proxy, and my web search budget was exhausted before I could run the coordinator's suggested search pattern on it. Two irreconcilable readings remain on the table: '5pm-6:30pm Tuesday-Sunday' (would QUALIFY Fri/Sat/Sun) versus '4:00-6:00pm' (FAILS). Exec chef Andy Chen confirmed. Note the seed premise is wrong in detail: Soto is a long-standing Lamar Union tenant with coverage back to 2018, not a recent replacement for Cantine. THIS IS THE TOP UNFINISHED LEAD IN MY TERRITORY - one search away from resolution."
+    },
+    {
+      "name": "Otoko / Watertrade",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "out_of_scope_area",
+      "note": "Address verified by multiple sources as 1603 S Congress Ave (South Congress Hotel), which is SoCo, not the South Lamar/Zilker/Barton Springs/Lamar Union territory. Thu-Sat 5-11pm service hours match the seed, but no happy hour or discounted bar offer was found - Watertrade is a full-price Japanese cocktail bar. Hand to whichever agent owns South Congress."
+    },
+    {
+      "name": "Opa Coffee & Wine Bar",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "not_upscale",
+      "note": "2050 S Lamar Blvd. The all-day-Sunday and 3-7pm claims appear broadly real, but the venue is a casual Greek cafe and patio (now trading as Opa! Greek Cafe) and the deal set - $2 Lone Star and Modelo cans, $3 mimosas, $4 house cab, $20 sangria pitchers - is decisively below the upscale bar. Rejecting on category, not hours."
+    },
+    {
+      "name": "Loro",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "2115 S Lamar Blvd. Every source agrees happy hour is 2:00-5:00pm Monday-Friday. Friday is the only weekend-adjacent day and it ends at 17:00, well before the 18:00 cutoff. No late-night or weekend window found."
+    },
+    {
+      "name": "Odd Duck",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "1201 S Lamar Blvd. Chef-driven and clearly upscale enough, but the window is Sunday-Thursday 4:30-5:30pm. Sunday is in scope but ends at 17:30, failing the after-18:00 test. Fri/Sat excluded entirely."
+    },
+    {
+      "name": "Aviary Wine & Kitchen",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "2110 S Lamar Blvd Ste C. Weekend windows are reported as 4:00-6:00pm Tue-Sat, which ends exactly at 18:00 and therefore FAILS; the 'all night' deal is Monday only, a weekday. Separately, Yelp currently flags this listing as CLOSED, so it may also be permanently closed - verify existence before any future consideration."
+    },
+    {
+      "name": "El Alma",
+      "neighborhood": "barton-springs",
+      "rejection_reason": "afternoon_only",
+      "note": "1025 Barton Springs Rd. Reported daily 3:00-6:00pm. Runs on weekends, but ends exactly at 18:00, which fails the filter by rule. Would qualify only if the first-party menu shows a later end time."
+    },
+    {
+      "name": "TLC",
+      "neighborhood": "lamar-union",
+      "rejection_reason": "afternoon_only",
+      "note": "South Lamar at Lamar Union. Reported Monday-Friday 2:00-6:00pm ($1 Gulf oysters, $1 off drafts, $7 bites). Friday is the only in-scope day and it ends exactly at 18:00 - fails. No weekend or late-night window found."
+    },
+    {
+      "name": "The Park at Lamar",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "not_upscale",
+      "note": "Happy hour reported Monday-Friday 4-8pm, which would pass the time test on Friday, but the venue is a large casual patio bar ($5 appetizers, $2.50 domestic bottles and drafts) with no chef-driven or serious-cocktail credential. Fails the upscale bar."
+    },
+    {
+      "name": "Easy Tiger (South Lamar)",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "not_upscale",
+      "note": "Bakery and beer garden with a greenbelt deck. Casual counter-service format; not a chef-driven restaurant, steakhouse, serious cocktail lounge or wine bar. Rejected on category without pursuing hours."
+    }
+  ],
+  "notes": "== SOURCING METHOD AND ITS LIMITS - PLEASE READ ==\nEvery direct HTTP fetch from this session was refused by the network egress proxy (403 on CONNECT for every host tested, including kitsunori.com, uchirestaurants.com, sotosouthlamar.com, loroeats.com, toasttab.com, opentable.com, resy.com, instagram.com, yelp.com, and even example.com and wikipedia.org). WebFetch and curl both fail; web.archive.org is blocked at the tool level. No venue page in this district was ever opened directly.\n\nPer the coordinator's direction, hours are therefore recorded from WebSearch output that indexed the venues' own URLs, tagged tier 'S', and every such venue is capped at confidence 'likely'. One thing the merge step must understand about that channel: WebSearch returns a written summary of the indexed pages, not the page text itself. The quotes in the sources arrays are reproduced exactly as the search tool returned them to me - they are verbatim in the sense that I have not paraphrased them, but they are NOT verbatim extracts from the venues' own pages, and in at least one case the rendering was internally self-contradictory (the Kitsu Nori late-night day split gives identical 9:00-10:00 PM times for both the 'Mon-Thu and Sunday' group and the supposedly 'extended' Fri-Sat group). Please do not let these graduate to 'verified' without someone opening the actual pages.\n\nOne further disclosure: the Uchi Facebook quote ('Sake Social, every single day. Join us from 5-6:30pm for sake social hour') was relayed to me by the coordinator rather than retrieved by me. I could not confirm it because this session hit its 200-call web search ceiling before I could re-run the query, and that page did not appear in any of my own searches. It is recorded because the coordinator vouched for it, but it is second-hand and flagged as such in the venue's verification_notes.\n\n== WHAT ACTUALLY CARRIES THE TWO QUALIFYING VENUES ==\nKitsu Nori: three independent searches of mine agreed that a post-9pm late-night happy hour ('Tuna After Dark', 50% off handrolls and crudos) exists and runs on weekend days, even though they disagreed on the precise end time (10-11pm vs 10pm-midnight). That convergence, not any single quote, is the real basis for qualification. The early 'Tuna Time' 4:00-5:30pm daily window fails the filter and is recorded only for schedule completeness. Note this overturns the previous sweep's finding of no happy hour: kitsunori.com/page/happy-hour-menu is a real, indexed first-party page.\nUchi: my own independent searches did return the daily 5:00-6:30pm sake social hour, which ends after 18:00 and so qualifies on all three weekend days. Countervailing 'daily 4PM-6PM' and 'Sat and Sun 4-6pm' claims also appeared in my searches and have not been fully eliminated - they may describe a second, separate offer, but that is unestablished. The seed's 'all night Sunday or Monday' variant found zero corroboration and I judge it likely a bleed-over from Aviary Wine + Kitchen's all-night-Monday deal.\n\n== ANCHOR VENUE: KITSU NORI - THE ROOM (CALIBRATION STANDARD) ==\nCaveat: assembled from published editorial, since no first-party imagery or page could be opened. Re-verify in person before using it to grade other agents' rooms.\n\nScale and layout: a genuinely small room, 30 seats total, reported as a 14-seat sushi counter plus a 16-seat dining room, with outdoor patio seating in addition. The sushi bar is the organizing element - The Infatuation describes 'a dramatic sushi bar center stage' and notes that no matter where you sit you get a clear view of the work. This is a counter-first room where the dining tables are oriented toward the bar rather than a dining room that happens to have a bar attached. Roughly half the indoor seats are counter seats, which is a very high ratio and is the single strongest calibration signal.\n\nMaterials and lighting: designed by the chef himself around a kintsugi conceit - natural-edge wood tables whose cracks are filled with gold epoxy, broken dishware from other restaurants repaired the same way, natural wood throughout, dark tones and deep indigo blue. Lighting is repeatedly characterized as moody, warm and minimalist. A dim, low-contrast, wood-and-indigo room, not a bright or hard-surfaced one.\n\nNoise and register: intimate and cozy without being cramped; the service register is described as moving at a 'quiet omakase rhythm', and press framing emphasized a deliberately quiet, low-key opening over a loud one. Some diners do flag noise at peak, so call it conversational rather than truly hushed - a 30-seat room gets loud at capacity by proximity, not by design.\n\nDress and solo dining: no dress code signal anywhere; South Lamar smart-casual is the operating norm, and the omakase-inspired coursed progressions start at a relatively accessible $38, which keeps the room from reading as special-occasion-formal. Solo counter dining should be entirely normal - a 14-seat counter facing an open sushi pass with tiered omakase is the archetypal format for it, and reservations plus walk-ins are both reported as available.\n\nPeak: dinner-weighted. Reported service is roughly 11:00am-2:30pm and 4:00pm-10:00pm daily, extending to 11:00pm Friday and Saturday, which is exactly what makes a 10pm Fri/Sat late-night happy hour structurally possible.\n\nHow to use this as the anchor: a 5/5 match is a small (under ~40 seat) chef-driven room where counter seats are a large share of total seating, the counter faces open cooking, the palette is dark wood and dim warm light, the noise is conversational, dress is smart-casual not dressy, and a person eating alone at the counter would not be remarkable. A large dining room with a 10-seat service bar tucked to one side is a 1 or 2 no matter how good the food is. Uchi is scored 4: same chef-driven Japanese counter DNA and dim polished register, but a materially larger, more reservation-driven room where the counter is one element rather than the whole.\n\n== TERRITORY COVERAGE ==\nSwept South Lamar Blvd from Barton Springs south past Oltorf, plus Lamar Union, Zilker and Barton Springs Rd. Beyond the seeds I checked Odd Duck, Aviary Wine + Kitchen, TLC, The Park at Lamar, Easy Tiger and El Alma. The dominant pattern in this district is a 4:00-6:00pm or 2:00-5:00pm window ending at or before 18:00, which fails by rule - El Alma, TLC, Aviary and Fig all land on exactly 6:00pm. Soto is the one unfinished lead and is a single search from resolution."
+}

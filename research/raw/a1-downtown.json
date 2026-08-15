@@ -1,0 +1,79 @@
+{
+  "district": "downtown",
+  "venues": [],
+  "rejected": [
+    {
+      "name": "Peche",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "208 W 4th St, Warehouse District. Strongest weekend-evening candidate in the territory: multiple passes return 'all night Sunday and Monday, 4-7pm Tuesday-Friday', which would qualify Sun (and Fri). But every result set mixing that claim was dominated by Tripadvisor/OpenTable/Cheerhop/austinhappyhourlist/totalhappyhour - all validator-forbidden - and I could not attribute the sentence to pecheaustin.com. Re-check first when a fetch path exists; the official page is at pecheaustin.com/news-item/happy-hour/."
+    },
+    {
+      "name": "J-Prime Steakhouse Austin",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "301 Brazos St Ste 150 - now treated as in scope per coordinator. Austin location definitively exists (the San Antonio-only hypothesis is wrong). Search returns 'happy hour is from 4-7 (bar only!)' with Sunday bar hours 4pm-9pm, which would qualify on Sunday, but the sources carrying it were Yelp/OpenTable/Tripadvisor/Birdeye. Second-highest priority re-check."
+    },
+    {
+      "name": "Jupiter Supper Club",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "718 Congress Ave. CORRECTION TO MY EARLIER READ: I could NOT support rejecting this as not_a_real_hh, and the evidence now points the other way. The Fri/Sat midnight-2am 'Late Night Social Hour' ($13 craft cocktails, 30% off wine, bites $8-14) appears to be a genuine discount menu that runs alongside - not identical to - the separately ticketed $30 Nova Lounge live-jazz experience (Fri/Sat 8pm-2am). Two distinct offerings that overlap in time. Also a separate 'Weekday Unwind' Tue-Fri 5-7pm. If the midnight-2am menu is real it qualifies squarely. Priority re-check."
+    },
+    {
+      "name": "BarChi Sushi",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "206 Colorado St, 2nd Street District. Sources actively CONFLICT across search passes: one pass gave Mon-Sat 4-7pm plus Fri/Sat late-night 10pm-12am plus all-day Sunday 3-10pm; a later pass touching barchisushi.com's own pages said Happy Hour runs 'Monday through Saturday' with Sunday merely open 4-10pm, which would kill the Sunday claim. Unresolved. Separately, it is a mid-priced neighborhood sushi bar and may fail the upscale bar even if hours verify."
+    },
+    {
+      "name": "Dean's Italian Steakhouse",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "110 E 2nd St. Official HH page identified at deanssteakhouseaustin.com/menus/happy-hour but unopenable. Repeated passes describe daily 5:00-6:30pm on The Veranda ($8 wine, $9 cocktails, $10 small plates) - would qualify Fri/Sat/Sun - but the claim rides on OpenTable/Yelp/SinglePlatform. The aggregator's 11pm-2am late-night claim looks refuted: the venue closes 11pm Fri/Sat. Cheapest re-check of the set since the exact URL is known."
+    },
+    {
+      "name": "Small Victory",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "108 E 7th St. Listings agree: closed Sun and Mon, Tue-Sat 5pm-1am, HH 5-8pm, which would qualify Fri/Sat. No first-party attribution obtainable. Note 108 E 7th is also arguably outside the stated territory boundaries - confirm ownership with the coordinator."
+    },
+    {
+      "name": "Red Ash Italia",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "303 Colorado St, Warehouse District. Secondary sources give 4:30-6:30pm Monday-Friday, which would make only Friday qualify; the Time Out 'daily' claim looks stale. Needs first-party confirmation of both the days and the 6:30 end time."
+    },
+    {
+      "name": "TenTen",
+      "neighborhood": "downtown",
+      "rejection_reason": "afternoon_only",
+      "note": "501 W 6th St - confirmed in territory (east of Lamar). Conflict resolved against it: two independent search passes both returned Monday-Saturday 4:30pm-6:00pm, while the seed's 'Tue-Sat 5:00-6:30pm' turned up no supporting source at all. A window ending exactly at 6:00pm fails the filter. Rejecting on aggregator-grade evidence is acceptable here because it only removes a candidate rather than asserting one; if a first-party source later shows 6:30, reinstate."
+    },
+    {
+      "name": "Lambert's Downtown Barbecue",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "2nd Street District. Editorial claims a weekday-only 3-5pm window, failing both the weekend and evening tests, but unconfirmed first-party."
+    },
+    {
+      "name": "Fixe Southern House",
+      "neighborhood": "downtown",
+      "rejection_reason": "unverifiable_source",
+      "note": "W 5th St. Editorial claims daily 4:00-6:00pm; a window ending exactly at 6:00pm fails, but the end time could not be confirmed first-party."
+    },
+    {
+      "name": "Perry's Steakhouse & Grille",
+      "neighborhood": "downtown",
+      "rejection_reason": "out_of_scope_area",
+      "note": "114 W 7th St - upscale and downtown but outside the assigned sub-areas. Hand to whichever agent owns the 7th St / west downtown corridor."
+    },
+    {
+      "name": "Polvo's Seaholm",
+      "neighborhood": "downtown",
+      "rejection_reason": "not_upscale",
+      "note": "Seaholm District Tex-Mex with a $6-margarita afternoon special Tue-Fri; fails both the upscale bar and the weekend-evening test."
+    }
+  ],
+  "notes": "TIER S COULD NOT BE APPLIED - PLEASE READ BEFORE MERGING. I attempted the revised evidence rule and found that this environment's WebSearch cannot deliver what tier S is defined as. Three specific failures, each verified rather than assumed: (1) The site: operator is NOT honored. `site:tentenaustin.com happy hour times` returned Wikipedia, events.unl.edu, Time Out and Patch, and zero tentenaustin.com pages. `site:pecheaustin.com happy hour` returned two Wikipedia articles alongside the venue's pages. (2) WebSearch does not return attributable per-result snippets. It returns a list of links plus one synthesized prose answer written over the WHOLE mixed result set. There is no field telling me which sentence came from which URL. (3) The result sets are dominated by exactly the sources the validator forbids for hours - Yelp, OpenTable, Tripadvisor, Cheerhop, austinhappyhourlist, totalhappyhour, ultimatehappyhours, happyhouraustin.buzz, GoldenBuzz, Happie Guide, wanderlog, Birdeye. Consequence: if I had written the sentence 'Happy hour is all night on Sunday and Monday, and 4-7 p.m. Tuesday through Friday' into a source record with url=pecheaustin.com, tier=S, type=official_site, I would have been asserting a provenance I cannot establish - and most likely laundering aggregator text into a record that passes the validator precisely because it is labelled first-party. That is a worse failure than the empty list, so I did not do it. The phrasing is third-person listicle prose ('Happy hour at Peche is...'), not the second-person menu voice a venue writes in, which is further reason to doubt it is Peche's own text. Direct evidence that the synthesizer is unreliable: two passes on BarChi returned contradictory Sunday claims (all-day Sunday 3-10pm vs happy hour Monday-Saturday only), so the same instrument produced opposite answers about the same venue. WHAT WOULD UNBLOCK THIS: any tool returning raw per-result snippets with URL attribution, or read access to a single venue host. If tier S is meant to survive, the validator needs a way to distinguish a real indexed snippet from a synthesized summary, otherwise every agent on this project will face the same choice I did. TWO ITEMS RESOLVED AS REQUESTED: TenTen is moved from unverifiable to a substantive rejection - both passes give 4:30-6:00pm, which fails the filter, and the seed's 5:00-6:30pm has no supporting source; I was willing to reject on aggregator-grade evidence because rejecting only removes a candidate. Jupiter I could NOT reject as not_a_real_hh, and I want to flag that I was wrong earlier rather than bank the conclusion offered to me: the midnight-2am Late Night Social Hour reads as a genuine discount menu ($13 cocktails, 30% off wine, bites $8-14) running alongside the separately ticketed $30 Nova Lounge jazz set, not as the same thing. It stays a live candidate. RE-CHECK PRIORITY: Peche, J-Prime (301 Brazos, 4-7pm bar-only, Sunday bar open 4-9pm), Jupiter, Dean's (exact URL known), Small Victory, Red Ash, BarChi. Scene descriptions omitted throughout - room detail cannot be responsibly written from search summaries."
+}

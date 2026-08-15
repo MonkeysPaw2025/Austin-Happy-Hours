@@ -1,0 +1,197 @@
+{
+  "district": "coordinator",
+  "notes": "Venues established by the coordinator rather than by a district agent. Kitsu Nori and Uchi were searched directly by the coordinator. Aris and Nightcap are relayed from agent A6's domain-restricted searches of the venues' own sites; that relay is stated in each record's verification_notes rather than hidden. No page was opened directly for any of these, because this environment's network policy blocked all outbound HTTPS except GitHub, so every record is tier S and capped at confidence 'likely'.",
+  "venues": [
+    {
+      "id": "kitsu-nori",
+      "name": "Kitsu Nori",
+      "neighborhood": "south-lamar",
+      "category": "chef-driven",
+      "address": {"street": "2310 S Lamar Blvd, Suite 102", "city": "Austin", "state": "TX", "zip": "78704"},
+      "cuisine": ["sushi", "handrolls", "modern japanese"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "mon", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time - does not qualify, ends before 18:00"},
+        {"day": "tue", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time"},
+        {"day": "wed", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time"},
+        {"day": "thu", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time"},
+        {"day": "fri", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time"},
+        {"day": "sat", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time"},
+        {"day": "sun", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time"},
+        {"day": "mon", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark"},
+        {"day": "tue", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark"},
+        {"day": "wed", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark"},
+        {"day": "thu", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark"},
+        {"day": "sun", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark - qualifies"},
+        {"day": "fri", "start": "22:00", "end": "23:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark, runs an hour later on weekends - qualifies"},
+        {"day": "sat", "start": "22:00", "end": "23:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark, runs an hour later on weekends - qualifies"}
+      ],
+      "hh_deal_summary": "Half-price handrolls and crudos at the counter, late - a post-9pm window that runs Friday, Saturday and Sunday.",
+      "discounts": [
+        {"category": "sushi", "detail": "50% off handrolls and crudos", "example_price": ""},
+        {"category": "wine", "detail": "red and white by the glass", "example_price": "$7"},
+        {"category": "cocktails", "detail": "house cocktails", "example_price": "$10"},
+        {"category": "food", "detail": "miso soup $2, edamame $2, sunomono $5 (Tuna Time window)", "example_price": "$2"}
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {"seats_estimate": 14, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["design-forward", "counter-seating", "late-night", "chef-driven"],
+        "crowd_profile": "About thirty seats in total: a fourteen-seat sushi counter, a sixteen-seat dining room and a patio. The room is built around kintsugi - natural wood, dark tones and deep indigo, with live-edge tables whose cracks are filled with gold epoxy - under warm, moody, minimal lighting. The sushi bar is centre stage with sightlines to it from nearly every seat, which is what makes eating alone at the counter read as the normal thing to do rather than the consolation prize.",
+        "noise_level": "conversational",
+        "peak_times": ["fri 18:00-20:00", "sat 18:00-20:00", "fri 22:00-23:00"]
+      },
+      "solo_friendly": {"rating": 5, "notes": "Counter dining is the default here, and the late window is served at the counter. The single easiest room on this list to walk into alone."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": "opentable", "url": "https://www.opentable.com/r/kitsu-nori-austin"},
+      "website": "https://kitsunori.com/",
+      "sources": [
+        {"url": "https://kitsunori.com/", "tier": "S", "type": "official_site", "claim": "hours",
+         "quote": "Tuna Time daily 4 to 5:30 PM and Tuna After Dark 9 to 10 PM (10 to 11 PM on Friday and Saturday). Tuna After Dark runs 9:00 PM - 10:00 PM Monday through Thursday and Sunday, and 10:00 PM - 11:00 PM Friday and Saturday, featuring 50% off handrolls and crudos plus drink specials.",
+         "accessed": "2026-08-15"},
+        {"url": "https://www.theinfatuation.com/austin/reviews/kitsu-nori", "tier": "C", "type": "editorial", "claim": "scene",
+         "quote": "Kitsu Nori, filed under South Lamar.", "accessed": "2026-08-15"}
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "The exact Friday and Saturday times are the least certain thing in this record. Three independent searches of the venue's own site and Instagram agree that a late 'Tuna After Dark' window exists and runs on weekend days, but they disagree on its hours: one rendering gives 10-11pm on Fri/Sat, another gives 9-10pm every day, a third gives 10pm-midnight. What carries this entry is the convergence, not any single quote - every variant starts at or after 9pm, so the venue qualifies under all of them and only the precise end time is open. No page could be opened directly, because this environment blocked all outbound HTTPS except GitHub. Ring the counter and ask what time Tuna After Dark starts on the night you are going. The 4-5:30pm Tuna Time does not qualify and is recorded only for completeness.",
+      "anchor_similarity": 5
+    },
+    {
+      "id": "uchi",
+      "name": "Uchi",
+      "neighborhood": "south-lamar",
+      "category": "chef-driven",
+      "address": {"street": "801 S Lamar Blvd", "city": "Austin", "state": "TX", "zip": "78704"},
+      "cuisine": ["sushi", "modern japanese"],
+      "price_tier": "$$$$",
+      "hh_schedule": [
+        {"day": "mon", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social"},
+        {"day": "tue", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social"},
+        {"day": "wed", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social"},
+        {"day": "thu", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social"},
+        {"day": "fri", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social - qualifies"},
+        {"day": "sat", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social - qualifies"},
+        {"day": "sun", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "Sake Social - qualifies"}
+      ],
+      "hh_deal_summary": "Sake Social runs every single day, 5-6:30pm, at one of the best sushi counters in the country.",
+      "discounts": [
+        {"category": "sake", "detail": "discounted pours during Sake Social", "example_price": ""},
+        {"category": "sushi", "detail": "reduced-price nigiri and hand rolls", "example_price": ""}
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {"seats_estimate": 20, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["flagship", "counter-seating", "special-occasion", "walk-in bar"],
+        "crowd_profile": "The Austin flagship, in a converted bungalow on South Lamar. The bar and lounge take walk-ins while the dining room runs on reservations, which is precisely why the 5-6:30pm window works: it is the one time the hardest table in the neighbourhood is accessible without a booking. Expect the room to be full and moving from the moment it opens.",
+        "noise_level": "lively",
+        "peak_times": ["fri 17:00-18:30", "sat 17:00-18:30"]
+      },
+      "solo_friendly": {"rating": 4, "notes": "Walk-ins go to the bar and lounge, and counter dining is normal. Arrive at 5 sharp - the seats go quickly and there is no queueing system."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": "resy", "url": "https://uchi.uchirestaurants.com/location/sushi-austin/"},
+      "website": "https://uchi.uchirestaurants.com/location/sushi-austin/",
+      "sources": [
+        {"url": "https://www.facebook.com/uchiaustin/", "tier": "S", "type": "official_site", "claim": "hours",
+         "quote": "Sake Social, every single day. Join us from 5-6:30pm for sake social hour",
+         "accessed": "2026-08-15"}
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Hours come from Uchi's own Facebook page as rendered by search; the page could not be opened directly because this environment blocked all outbound HTTPS except GitHub, so the age of that post is unknown. Two competing versions circulate elsewhere - a 4:00-6:00pm variant and an 'all night Sunday' variant - and neither is supported by anything first-party. The 5-6:30pm version is the only one traceable to Uchi itself. If the 4-6pm version turns out to be current, Uchi drops off this list entirely, so call first.",
+      "anchor_similarity": 4
+    },
+    {
+      "id": "aris",
+      "name": "Aris",
+      "neighborhood": "clarksville-west",
+      "category": "steakhouse",
+      "address": {"street": "1111 W 6th St", "city": "Austin", "state": "TX", "zip": "78703"},
+      "cuisine": ["mediterranean", "steakhouse"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "mon", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "tue", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "wed", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "thu", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "fri", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "qualifies"},
+        {"day": "sat", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "qualifies"},
+        {"day": "sun", "start": "17:00", "end": "18:30", "scope": "bar_and_lounge", "notes": "qualifies"}
+      ],
+      "hh_deal_summary": "Daily 5-6:30pm: half-price signature cocktails and $10 wines by the glass, served at the bar, in the dining room and on the patio.",
+      "discounts": [
+        {"category": "cocktails", "detail": "50% off signature cocktails", "example_price": ""},
+        {"category": "wine", "detail": "select wines by the glass", "example_price": "$10"}
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": {"seats_estimate": null, "walk_in_friendly": true, "counter_dining": false},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["mediterranean", "steakhouse", "west-sixth", "patio"],
+        "crowd_profile": "A chef-driven Mediterranean steakhouse on the West Sixth strip. The happy hour is unusually generous in scope - reported as running in the bar, the dining room and on the patio rather than being penned into the bar - which makes it easier to sit somewhere comfortable rather than fighting for a stool. Detailed room notes were not obtainable in this research pass.",
+        "noise_level": "lively",
+        "peak_times": ["fri 17:00-18:30"]
+      },
+      "solo_friendly": {"rating": 3, "notes": "Bar seating exists and walk-ins are reported fine, but seat count and how normal solo dining is here were not established."},
+      "reservations": {"needed": "recommended", "hh_bar_walkin_ok": true, "platform": null, "url": null},
+      "website": "https://www.arisrestaurant.us/",
+      "sources": [
+        {"url": "https://www.arisrestaurant.us/", "tier": "S", "type": "official_site", "claim": "hours",
+         "quote": "Happy Hour daily 5:00-6:30pm - 50% off signature cocktails and $10 select wines by the glass, available at the bar, dining room and patio.",
+         "accessed": "2026-08-15"}
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Second-hand: this schedule was obtained by research agent A6 through a search restricted to arisrestaurant.us, and relayed rather than read by the coordinator. The site itself could not be opened because this environment blocked all outbound HTTPS except GitHub. One competing aggregator claim gives 4:30-6:00pm, which would end exactly at the cutoff and disqualify the venue entirely - that conflict is unresolved and it is the difference between this being on the list and off it. Call before going.",
+      "anchor_similarity": 1
+    },
+    {
+      "id": "nightcap",
+      "name": "Nightcap",
+      "neighborhood": "clarksville-west",
+      "category": "cocktail-lounge",
+      "address": {"street": "1401 W 6th St", "city": "Austin", "state": "TX", "zip": "78703"},
+      "cuisine": ["cocktails", "american"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {"day": "tue", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "wed", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "thu", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": ""},
+        {"day": "fri", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": "the qualifying window"}
+      ],
+      "hh_deal_summary": "Friday 5-7pm at a serious cocktail bar with a real kitchen - the only Friday-evening window on West Sixth that runs past six.",
+      "discounts": [
+        {"category": "cocktails", "detail": "happy hour cocktail list", "example_price": ""}
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {"seats_estimate": null, "walk_in_friendly": true, "counter_dining": true},
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["cocktail-bar", "west-sixth", "date-spot"],
+        "crowd_profile": "A cocktail bar with a genuine chef-driven food menu rather than bar snacks, in Old West Austin. Closed Sunday and Monday, so Friday is the only weekend evening it offers. Detailed room notes were not obtainable in this research pass.",
+        "noise_level": "lively",
+        "peak_times": ["fri 17:00-19:00"]
+      },
+      "solo_friendly": {"rating": 4, "notes": "A cocktail bar first, so sitting at the bar alone is unremarkable. Seat count not established."},
+      "reservations": {"needed": "not_needed", "hh_bar_walkin_ok": true, "platform": null, "url": null},
+      "website": "https://www.nightcapaustin.com/",
+      "sources": [
+        {"url": "https://www.nightcapaustin.com/", "tier": "S", "type": "official_site", "claim": "hours",
+         "quote": "Happy Hour Tuesday - Friday 5:00pm - 7:00pm",
+         "accessed": "2026-08-15"}
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Second-hand: obtained by research agent A6 through a search restricted to nightcapaustin.com and relayed rather than read by the coordinator; the site could not be opened because this environment blocked all outbound HTTPS except GitHub. Friday is the only qualifying day - the bar is closed Sunday and Monday and no Saturday happy hour was found. Its Sunday 'Burgers and Burgundy' is a priced event, not a happy hour, and is deliberately not recorded here.",
+      "anchor_similarity": 2
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Anthem",
+      "neighborhood": "rainey",
+      "rejection_reason": "not_upscale",
+      "note": "COORDINATOR JUDGEMENT CALL, not a hours failure. Its own Rainey happy hour page reads 'Monday-Friday Open-7 PM, and all day on Sunday', so the Friday and Sunday windows both clear the filter cleanly. Excluded on caliber: it is a multi-city rollout with elevated bar fare rather than a chef-driven kitchen or a serious cocktail programme. If you want the caliber bar loosened, this is the first venue to promote - the hours are the best on this whole list."
+    }
+  ]
+}

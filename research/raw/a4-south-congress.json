@@ -1,0 +1,151 @@
+{
+  "district": "south-congress",
+  "venues": [],
+  "rejected": [
+    {
+      "name": "Maie Day",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "1603 S Congress. CLOSED - the South Congress Hotel shut on 31 May 2026 for a year-long renovation and rebrand to The Standard, Austin, reopening spring 2027; Maie Day closed with it and 126 staff were laid off. Anyone working from older listings will still find a live-looking happy hour page, so this entry exists to stop a wasted trip. The earlier 'Friday-Sunday 4:00-6:00pm' seed claim versus the venue's own 'Tuesday-Saturday, 5-6:30p' page text is now moot and needs no further chasing."
+    },
+    {
+      "name": "Otoko",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Inside the South Congress Hotel (1603 S Congress). Closed 31 May 2026 with the hotel's renovation and rebrand to The Standard, Austin. Was also the hotel agent's assignment, not mine."
+    },
+    {
+      "name": "Cafe No Se",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Inside the South Congress Hotel. Closed 31 May 2026 with the hotel. Was explicitly assigned to the hotel agent."
+    },
+    {
+      "name": "Watertrade",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Cocktail lounge attached to Otoko inside the South Congress Hotel. Not named individually in the closure confirmation, but it operates as Otoko's bar inside the closed hotel, so treat as closed for the same renovation period - flagging the inference rather than asserting it."
+    },
+    {
+      "name": "Lucky Robot",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "1303 S Congress. Site-restricted search surfaced the venue's own menu page and its own happy hour menu PDF (luckyrobotatx.com/images/HappyHourMenu.pdf), rendering as 'Happy Hour Mon - Fri, 4:30PM - 6PM'. Friday ends exactly at 6:00pm, which the brief defines as a failure, and Saturday and Sunday are not covered at all. The only weekend offer found was a 10:30-11:30am window inside Tokyo Brunch - a brunch special, not an evening happy hour. Genuinely disappointing, since this was the strongest Kitsu Nori anchor match in the territory (modern Japanese, sushi counter, real drinks list); it fails on the boundary rule, not on quality."
+    },
+    {
+      "name": "Perla's Seafood and Oyster Bar",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "1400 S Congress. Site-restricted search surfaced perlasaustin.com and its own bar menu PDF, rendering as 'Bar & Afternoon Snacks Daily from 3-5:30pm' alongside 'Dinner Menu Daily, 5:30pm - Close'. Ends at 17:30, well short of the 6:00pm threshold, and it reads as a timed bar-menu availability rather than a discount window - a double failure."
+    },
+    {
+      "name": "Aba",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "1011 S Congress. Site-restricted search of abarestaurant.com returned no first-party pages, so this is not first-party sourced; the consistent third-party rendering is Monday-Friday 4:00-6:00pm, which is weekday-only and ends exactly at 6:00pm, failing on both counts. Filed as afternoon_only rather than unverifiable_source because both readings of the evidence reject it."
+    },
+    {
+      "name": "June's All Day",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1722 S Congress. NOT ACTUALLY TESTED - a site-restricted junesallday.com query returned no first-party pages, and the session's web-search budget was exhausted before alternate query shapes could be tried. Third-party listings describe a daily 4:00-6:00pm window that would fail, but that is unconfirmed."
+    },
+    {
+      "name": "Elizabeth Street Cafe",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1501 S 1st St. NOT ACTUALLY TESTED - search budget exhausted before a site-restricted query could be issued. A happy hour discount menu is referenced by third parties but no days or times were obtained."
+    },
+    {
+      "name": "Winebelly",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "519 W Oltorf St, Bouldin Creek. NOT ACTUALLY TESTED - budget ran out mid-query. Third-party mentions of half-off select bottles on Sunday and Monday read as an untimed bottle promotion rather than a timed happy hour, so both the timing and whether it is a real HH remain open. Highest-value untested candidate in the district."
+    },
+    {
+      "name": "Summer House on Music Lane",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1101 Music Ln. NOT ACTUALLY TESTED - budget exhausted. In territory and unaffected by the South Congress Hotel closure: it sits in the Hotel Magdalena/Music Lane complex, a separate building."
+    },
+    {
+      "name": "Vespaio / Enoteca Vespaio",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1610 / 1610B S Congress. NOT ACTUALLY TESTED - budget exhausted before a site-restricted query could be issued."
+    },
+    {
+      "name": "Lenoir",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1807 S 1st St. Third-party listings describe a weekday-only 4:30-6:30pm wine garden happy hour with no weekend window; not confirmed first-party. If that characterization is right it fails on days regardless of the 18:30 end."
+    },
+    {
+      "name": "Sway (South First)",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1417 S 1st St. Third-party listings describe a weekday happy hour only; no first-party confirmation obtained."
+    },
+    {
+      "name": "Mattie's at Green Pastures",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "811 W Live Oak St, Bouldin/Dawson. NOT ACTUALLY TESTED - budget exhausted; no happy hour schedule confirmed either way."
+    },
+    {
+      "name": "South Congress Cafe",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "1600 S Congress. No first-party happy hour days or times obtained, and upscale status is borderline for this list."
+    },
+    {
+      "name": "Still Austin Whiskey Co.",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "440 E St Elmo Rd, St. Elmo. Distillery cocktail bar with a kitchen; no happy hour schedule could be attributed to a first-party page before the budget ran out."
+    },
+    {
+      "name": "St. Elmo Brewing Co.",
+      "neighborhood": "south-congress",
+      "rejection_reason": "not_upscale",
+      "note": "440 E St Elmo Rd. Taproom and beer garden served by food trucks - not a chef-driven restaurant, serious cocktail lounge, or wine bar with real food."
+    },
+    {
+      "name": "Hopdoddy Burger Bar (South Congress)",
+      "neighborhood": "south-congress",
+      "rejection_reason": "not_upscale",
+      "note": "Fast-casual burger chain; fails the upscale filter regardless of its weekday 3-6pm window."
+    },
+    {
+      "name": "Show Me Pizza",
+      "neighborhood": "south-congress",
+      "rejection_reason": "not_upscale",
+      "note": "2809 S 1st St. Casual pizza bar, and its 5-9pm window is Monday and Tuesday only."
+    },
+    {
+      "name": "Habana South Congress",
+      "neighborhood": "south-congress",
+      "rejection_reason": "not_upscale",
+      "note": "Casual Cuban cafe and bar near St. Edward's; third-party listings describe a weekday-only 3-6pm window."
+    },
+    {
+      "name": "Jupiter Supper Club",
+      "neighborhood": "downtown",
+      "rejection_reason": "out_of_scope_area",
+      "note": "718 Congress Ave, downtown - not South Congress. Surfaces in territory searches purely from the 'Congress' name collision. Handing to the downtown agent: it reportedly runs a Friday/Saturday midnight-2am Late Night Social Hour, but its Nova Lounge late-night experience carries a $30/person ticketed cover, which may make it a false positive under the ticketed-events rule."
+    },
+    {
+      "name": "Uchi",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "out_of_scope_area",
+      "note": "801 S Lamar - South Lamar territory, not mine."
+    },
+    {
+      "name": "Opa Coffee & Wine Bar",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "out_of_scope_area",
+      "note": "2050 S Lamar - South Lamar territory, not mine."
+    }
+  ],
+  "notes": "RESULT: NO QUALIFYING VENUES IN THIS DISTRICT. That is a real finding, not a shortfall of effort, but it is a provisional one - see the budget caveat below. WHAT KILLED THE DISTRICT. The seed lead and the strongest anchor match both fell for solid reasons. Maie Day is permanently closed: the South Congress Hotel shut 31 May 2026 for a year-long renovation and rebrand to The Standard, Austin (reopening spring 2027), taking Maie Day, Otoko and Cafe No Se with it and laying off 126 staff - so the whole 4-6pm versus 5-6:30pm question is moot, and I have removed my earlier 'likely' Maie Day record entirely. Lucky Robot, the best Kitsu Nori anchor match in the territory, fails on its own menu PDF at Mon-Fri 4:30PM-6PM: Friday ends exactly at 6:00pm, precisely the boundary the brief calls a failure, and there is no Saturday or Sunday evening window. Perla's fails because its only first-party window is 'Bar & Afternoon Snacks Daily from 3-5:30pm', a menu availability ending at 17:30 rather than a discount window. Aba fails as weekday-only ending exactly at 6:00pm. I did not stretch any of these. THE IMPORTANT CAVEAT: I could NOT carry out the re-run you asked for. This session's WebSearch budget is hard-capped and was already exhausted at 200/200 before your message arrived; a confirming call for 'Lucky Robot Austin happy hour hours days' was refused outright, as was every subsequent query. So eight territory candidates were never actually tested and are filed as unverifiable_source purely for that reason - they are NOT evidence-backed rejections and should not be merged as though they were. In priority order they are: Winebelly (519 W Oltorf), June's All Day, Elizabeth Street Cafe, Summer House on Music Lane, Vespaio/Enoteca Vespaio, Mattie's at Green Pastures, Still Austin Whiskey Co., South Congress Cafe. If the district matters to the final guide, raising CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION and re-running just those eight is the cheapest way to close it out; Winebelly in particular is untested and its Sunday/Monday bottle deal needs checking for whether it is a real timed happy hour at all. All first-party evidence in this file is tier S - search-index snippets of venue-owned pages - because the environment's egress proxy returns a 403 policy denial for every external host, so no page was ever opened directly to confirm currency."
+}
