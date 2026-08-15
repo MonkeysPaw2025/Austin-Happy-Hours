@@ -1,0 +1,185 @@
+# ==========================================================================
+# Austin-Happy-Hours - network allowlist
+#
+# Hosts blocked by the egress gateway during the 2026-08-15 research run.
+# Every one returned: 'gateway answered 403 to CONNECT' - a policy denial at
+# the gateway, before any TLS handshake. Only GitHub was reachable.
+#
+# Blocking these is why all 10 venues in the guide are marked 'call ahead'
+# rather than confirmed: no restaurant page could be opened to verify hours.
+# Allowing them lets a re-run confirm the 10 and close out ~46 untested
+# candidates listed in data/rejected.json under 'unverifiable_source'.
+#
+# If your allowlist does not accept '#' comments, use APPENDIX A or B below.
+# If it matches exact hosts rather than domains, also add APPENDIX C, or
+# prefix each entry with '*.' where wildcards are supported.
+# ==========================================================================
+
+# --- Restaurant sites (apex domains) ---
+abarestaurant.com
+amayaatx.com
+arisrestaurant.us
+barchisushi.com
+betterhalfbar.com
+bufalinapizza.com
+cafenoseaustin.com
+deanssteakhouseaustin.com
+eatdrinkanthem.com
+emmerandrye.com
+junesallday.com
+juniperaustin.com
+jupitersupperclub.com
+kalimotxoatx.com
+kemuri-tatsuya.com
+kitsunori.com
+launderetteaustin.com
+loroeats.com
+lucilleaustin.com
+luckyrobotatx.com
+maieday.com
+nightcapaustin.com
+nixtataqueria.com
+pecheaustin.com
+perlasaustin.com
+redashgrill.com
+rosiesaustin.com
+saltysow.com
+smallvictory.bar
+sotosouthlamar.com
+suerteatx.com
+suerteaustin.com
+tentenaustin.com
+uchirestaurants.com
+
+# --- Hotel food & beverage ---
+arribaabajoatx.com
+driskillhotel.com
+fairmont-austin.com
+fairmont.com
+geraldinesaustin.com
+hotelvanzandt.com
+hyatt.com
+otopiarooftop.com
+thevictorianbar.com
+
+# --- Booking, ordering and social - where current hours actually live ---
+exploretock.com
+facebook.com
+instagram.com
+opentable.com
+resy.com
+toasttab.com
+yelp.com
+
+# --- Editorial and archive ---
+archive.org
+eater.com
+texasmonthly.com
+
+# --- Control domains - used only to prove the block was blanket, not a denylist ---
+example.com
+google.com
+wikipedia.org
+
+# --- Not observed blocked, but needed to finish the research ---
+# Scene/editorial sources and booking platforms the re-run will reach for.
+austinmonthly.com
+communityimpact.com
+culturemap.com
+do512.com
+sevenrooms.com
+squareup.com
+theinfatuation.com
+thrillist.com
+timeout.com
+
+# ==========================================================================
+# APPENDIX A - bare list, no comments, newline separated
+# ==========================================================================
+
+abarestaurant.com
+amayaatx.com
+archive.org
+arisrestaurant.us
+arribaabajoatx.com
+austinmonthly.com
+barchisushi.com
+betterhalfbar.com
+bufalinapizza.com
+cafenoseaustin.com
+communityimpact.com
+culturemap.com
+deanssteakhouseaustin.com
+do512.com
+driskillhotel.com
+eatdrinkanthem.com
+eater.com
+emmerandrye.com
+example.com
+exploretock.com
+facebook.com
+fairmont-austin.com
+fairmont.com
+geraldinesaustin.com
+google.com
+hotelvanzandt.com
+hyatt.com
+instagram.com
+junesallday.com
+juniperaustin.com
+jupitersupperclub.com
+kalimotxoatx.com
+kemuri-tatsuya.com
+kitsunori.com
+launderetteaustin.com
+loroeats.com
+lucilleaustin.com
+luckyrobotatx.com
+maieday.com
+nightcapaustin.com
+nixtataqueria.com
+opentable.com
+otopiarooftop.com
+pecheaustin.com
+perlasaustin.com
+redashgrill.com
+resy.com
+rosiesaustin.com
+saltysow.com
+sevenrooms.com
+smallvictory.bar
+sotosouthlamar.com
+squareup.com
+suerteatx.com
+suerteaustin.com
+tentenaustin.com
+texasmonthly.com
+theinfatuation.com
+thevictorianbar.com
+thrillist.com
+timeout.com
+toasttab.com
+uchirestaurants.com
+wikipedia.org
+yelp.com
+
+# ==========================================================================
+# APPENDIX B - comma separated, single line
+# ==========================================================================
+
+abarestaurant.com,amayaatx.com,archive.org,arisrestaurant.us,arribaabajoatx.com,austinmonthly.com,barchisushi.com,betterhalfbar.com,bufalinapizza.com,cafenoseaustin.com,communityimpact.com,culturemap.com,deanssteakhouseaustin.com,do512.com,driskillhotel.com,eatdrinkanthem.com,eater.com,emmerandrye.com,example.com,exploretock.com,facebook.com,fairmont-austin.com,fairmont.com,geraldinesaustin.com,google.com,hotelvanzandt.com,hyatt.com,instagram.com,junesallday.com,juniperaustin.com,jupitersupperclub.com,kalimotxoatx.com,kemuri-tatsuya.com,kitsunori.com,launderetteaustin.com,loroeats.com,lucilleaustin.com,luckyrobotatx.com,maieday.com,nightcapaustin.com,nixtataqueria.com,opentable.com,otopiarooftop.com,pecheaustin.com,perlasaustin.com,redashgrill.com,resy.com,rosiesaustin.com,saltysow.com,sevenrooms.com,smallvictory.bar,sotosouthlamar.com,squareup.com,suerteatx.com,suerteaustin.com,tentenaustin.com,texasmonthly.com,theinfatuation.com,thevictorianbar.com,thrillist.com,timeout.com,toasttab.com,uchirestaurants.com,wikipedia.org,yelp.com
+
+# ==========================================================================
+# APPENDIX C - explicit subdomains, for exact-host allowlists
+# ==========================================================================
+
+austin.eater.com
+order.toasttab.com
+uchi.uchirestaurants.com
+uchiba.uchirestaurants.com
+uchiko.uchirestaurants.com
+www.amayaatx.com
+www.eatdrinkanthem.com
+www.hotelvanzandt.com
+www.pecheaustin.com
+
