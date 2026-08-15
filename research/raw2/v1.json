@@ -1,0 +1,306 @@
+{
+  "agent": "v1",
+  "scope": "Re-verification of four already-published venues by opening their own pages directly: Kitsu Nori (south-lamar, the anchor), Uchi (south-lamar), Aris (clarksville-west), Nightcap (clarksville-west). Every hours claim below was read off a page I fetched myself this session; nothing here rests on a search snippet.",
+  "notes": "Three of four survive and are upgraded from tier S / 'likely' to tier A / 'verified'. One dies. Details the coordinator must act on:\n\n1. UCHI IS DEAD. The brief's precision warning was the right one. uchi.uchirestaurants.com/location/sushi-austin/ now carries a structured hours block reading 'happy hour / every day / 4pm - 6pm'. I confirmed that in the raw HTML (<h2>happy hour</h2> followed by <span class=\"days\">every day</span><span class=\"times\">4pm - 6pm</span>), not just the flattened text. 16:00-18:00 ends exactly at the cutoff, so it fails. The 'Sake Social' branding the old record was built on does not appear anywhere on the current site - the Austin location page, the Austin menu page and the /happenings/ page have no occurrence of 'sake social' at all. The Austin menu page does still carry a live 'happy hour' menu tab (happy hour omakase $120 for two, discounted cool/hot tastings, $7 handrolls), so the happy hour exists; it is simply an afternoon one now. Rejected as afternoon_only rather than hh_discontinued for that reason. facebook.com/uchiaustin, the source the old record leaned on, redirects to a login wall (HTTP 400) and could not be opened, so the 5-6:30pm claim cannot be re-checked at its origin - but it is superseded by a first-party page I did open.\n\n2. ARIS SURVIVES, BUT SUNDAY MUST BE DELETED. arisrestaurant.us/menu/ gives 'Happy Hour is offered daily from 5:00-6:30 p.m.' - so the 17:00-18:30 window is real and the competing 4:30-6:00pm aggregator claim in the old verification_notes is resolved against. But both /contact-us/ and /our-story/ state 'Closed on Sunday'. The old record's Sunday window cannot exist and I have removed it. Fri and Sat remain and both qualify. I also removed the old record's specific discount claims ('50% off signature cocktails', '$10 select wines by the glass') - the live page says only 'cocktail specials, wines by the glass' with no percentages or prices, so those numbers are not supported by anything I read. Address corrected to include Bldg. A, Ste. 150 per the site. Price tier raised to $$$$ to match The Infatuation's rating of the room.\n\n3. NIGHTCAP SURVIVES INTACT. Two separate first-party menu pages give Tue-Fri 5:00-7:00pm, so Friday genuinely runs to 19:00 and not 18:00. Confirmed also that Saturday is NOT a happy hour day even though the bar is open until midnight Thu-Sat, so Friday remains the single qualifying day. I found no trace of the 'Burgers and Burgundy' Sunday event anywhere on the current site, and the bar is closed Sunday and Monday, so that footnote can be dropped. I dropped the old 6street.com scene source: that host is not on the allowlist and returned 000. Scene is now sourced from Nightcap's own /about page instead, which is stronger.\n\n4. KITSU NORI CONFIRMED, WITH ONE COSMETIC WOBBLE. kitsunori.com/happy-hour and kitsunori.com/menu carry identical text: 'Tuna After Dark Sun to Thu 9 to 10 PM - Fri and Sat 10 to 11 PM'. That matches the published record exactly, and the old record's three-way disagreement about the end time is now resolved. The weekly hours table at /contact backs it: Fri and Sat close at 11 PM, Sun-Thu at 10 PM, which is precisely what a 10-11pm Fri/Sat and 9-10pm Sun-Thu window requires. The one wobble: the site's 'today' widget rendered 'Open today 11:00 AM to 10:00 PM' on a Saturday, contradicting the Saturday 4 PM-11 PM row in the weekly table on the same page. It is a generic footer widget that appears identically on every page and I read it as buggy, not as evidence the room shuts at 10 on Saturdays. It does not touch the Sunday 9-10 PM window, which qualifies on its own. Noted in verification_notes rather than used to downgrade. Address corrected: the site says Suite 200 (the published record says Suite 102, and The Infatuation says Suite 101 - all three disagree, and I have taken the venue's own).\n\nCould not reach, for the record: opentable.com returned 000 for the Aris reservation link; instagram.com returns an empty shell without a login; facebook.com redirects to a login wall; 6street.com is off-allowlist and returned 000. None of those were load-bearing - every surviving venue is carried by its own website.",
+  "venues": [
+    {
+      "id": "kitsu-nori",
+      "name": "Kitsu Nori",
+      "neighborhood": "south-lamar",
+      "category": "chef-driven",
+      "address": {
+        "street": "2310 S Lamar Blvd, Suite 200",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78704"
+      },
+      "cuisine": ["sushi", "handrolls", "modern japanese"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        { "day": "mon", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time - does not qualify, ends before 18:00" },
+        { "day": "tue", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time - does not qualify" },
+        { "day": "wed", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time - does not qualify" },
+        { "day": "thu", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time - does not qualify" },
+        { "day": "fri", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time - does not qualify" },
+        { "day": "sat", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time - does not qualify" },
+        { "day": "sun", "start": "16:00", "end": "17:30", "scope": "bar_and_lounge", "notes": "Tuna Time - does not qualify" },
+        { "day": "sun", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark - qualifies. Kitchen closes at 10 PM on Sunday, so this is the last hour of service." },
+        { "day": "mon", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark" },
+        { "day": "tue", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark" },
+        { "day": "wed", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark" },
+        { "day": "thu", "start": "21:00", "end": "22:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark" },
+        { "day": "fri", "start": "22:00", "end": "23:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark runs an hour later on Fri and Sat - qualifies. Room is open until 11 PM these nights." },
+        { "day": "sat", "start": "22:00", "end": "23:00", "scope": "bar_and_lounge", "notes": "Tuna After Dark runs an hour later on Fri and Sat - qualifies. Room is open until 11 PM these nights." }
+      ],
+      "hh_deal_summary": "Half off handrolls and crudos at the counter, twice a day. The late window - Tuna After Dark - is the one that matters here: 9-10pm Sunday through Thursday, and 10-11pm on Friday and Saturday, which is the last hour the room is open.",
+      "discounts": [
+        { "category": "sushi", "detail": "50% off handrolls, excluding A5, caviar, lobster and uni handrolls", "example_price": "" },
+        { "category": "sushi", "detail": "50% off crudos - tuna, salmon and yellowtail", "example_price": "" },
+        { "category": "cocktails", "detail": "50% off frozens; house cocktails", "example_price": "$10" },
+        { "category": "wine", "detail": "red and white by the glass", "example_price": "$7" },
+        { "category": "food", "detail": "miso soup $2, sunomono $5", "example_price": "$2" }
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": { "seats_estimate": 14, "walk_in_friendly": true, "counter_dining": true },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["design-forward", "counter-seating", "late-night", "chef-driven"],
+        "crowd_profile": "A small room built around a sushi counter that is deliberately centre stage - the venue's own Visit page calls it a 'walk-in handroll counter' with a patio, open seven days. The Infatuation (April 2026, rated 8.2) describes it as 'a small space' with 'a dramatic sushi bar center stage', and notes that 'no matter where you sit, you'll get a great view of the headliners'. That sightline is the thing that makes eating alone at the counter read as the normal move rather than the consolation prize. Kintsugi is the design motif: natural wood, dark tones and deep indigo under warm, minimal lighting. Roughly thirty seats in total across the counter, the dining room and the patio.",
+        "noise_level": "conversational",
+        "peak_times": ["fri 18:00-20:00", "sat 18:00-20:00", "fri 22:00-23:00"]
+      },
+      "solo_friendly": {
+        "rating": 5,
+        "notes": "Counter dining is the default and the late window is served at the counter. The venue's own Visit page leads with 'walk-in handroll counter'. The easiest room on this list to walk into alone."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "opentable",
+        "url": "https://www.opentable.com/r/kitsu-nori-austin"
+      },
+      "website": "https://kitsunori.com/",
+      "sources": [
+        {
+          "url": "https://kitsunori.com/happy-hour",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Tuna Time Daily · 4:00 to 5:30 PM Tuna After Dark Sun to Thu 9 to 10 PM · Fri and Sat 10 to 11 PM",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kitsunori.com/menu",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Tuna Time Daily · 4:00 to 5:30 PM Tuna After Dark Sun to Thu 9 to 10 PM · Fri and Sat 10 to 11 PM",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kitsunori.com/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour Tuna Time daily 4 to 5:30 PM · Tuna After Dark 9 to 10 PM (10 to 11 Fri and Sat)",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://kitsunori.com/contact",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Sunday 11 AM to 2:30 PM · 4 PM to 10 PM Monday 11 AM to 2:30 PM · 4 PM to 10 PM Tuesday 11 AM to 2:30 PM · 4 PM to 10 PM Wednesday 11 AM to 2:30 PM · 4 PM to 10 PM Thursday 11 AM to 2:30 PM · 4 PM to 10 PM Friday 11 AM to 2:30 PM · 4 PM to 11 PM Saturday 11 AM to 2:30 PM · 4 PM to 11 PM",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.theinfatuation.com/austin/reviews/kitsu-nori",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "The small space has a dramatic sushi bar center stage, and no matter where you sit, you'll get a great view of the headliners - dry-aged tuna and wagyu steak. ... Better yet, go during happy hour, when much of the menu is half off.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://communityimpact.com/austin/south-central-austin/dining/2025/12/11/kitsu-nori-to-bring-handrolls-and-sushi-to-south-lamar-in-austin/",
+          "tier": "D",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "The 30-seat space features a counter and dining room, outdoor patios, and omakase options with takeout planned.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "verified",
+      "confidence_change": "likely -> verified",
+      "verification_notes": "Upgraded from 'likely'. The previous record could not open any page and rested on three conflicting search renderings of the Tuna After Dark end time. That is now resolved: kitsunori.com/happy-hour and kitsunori.com/menu were both fetched and read this session and carry identical wording - 'Tuna After Dark Sun to Thu 9 to 10 PM · Fri and Sat 10 to 11 PM' - and the home page agrees. The published Fri/Sat 10-11pm and Sun 9-10pm windows are correct as recorded. The weekly hours table at /contact corroborates it structurally: Fri and Sat close at 11 PM while Sun-Thu close at 10 PM, exactly matching the shape of the late window. One unresolved cosmetic discrepancy, recorded rather than hidden: the site's 'today' widget showed 'Open today 11:00 AM to 10:00 PM' on Saturday 2026-08-15, which contradicts the Saturday 4 PM-11 PM row in the weekly table printed on the same page. I read the widget as buggy - it renders identically on every page - but if it is right and the room really closes at 10 on Saturdays, the Saturday 10-11pm window could not run. Friday and Sunday are unaffected either way, so the venue qualifies regardless. Address corrected to Suite 200 per the venue's own Visit page; the previously published Suite 102 and The Infatuation's Suite 101 are both unsupported. The 4-5:30pm Tuna Time is recorded for completeness and does not qualify.",
+      "anchor_similarity": 5,
+      "found_by": "v1"
+    },
+    {
+      "id": "aris",
+      "name": "Aris",
+      "neighborhood": "clarksville-west",
+      "category": "steakhouse",
+      "address": {
+        "street": "1111 W 6th St, Bldg. A, Ste. 150",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78703"
+      },
+      "cuisine": ["mediterranean", "steakhouse"],
+      "price_tier": "$$$$",
+      "hh_schedule": [
+        { "day": "mon", "start": "17:00", "end": "18:30", "scope": "full_room", "notes": "does not qualify - weekday" },
+        { "day": "tue", "start": "17:00", "end": "18:30", "scope": "full_room", "notes": "does not qualify - weekday" },
+        { "day": "wed", "start": "17:00", "end": "18:30", "scope": "full_room", "notes": "does not qualify - weekday" },
+        { "day": "thu", "start": "17:00", "end": "18:30", "scope": "full_room", "notes": "does not qualify - weekday" },
+        { "day": "fri", "start": "17:00", "end": "18:30", "scope": "full_room", "notes": "qualifies - runs 30 minutes past the 18:00 cutoff. Room open until 11 PM." },
+        { "day": "sat", "start": "17:00", "end": "18:30", "scope": "full_room", "notes": "qualifies - runs 30 minutes past the 18:00 cutoff. Room open until 11 PM." }
+      ],
+      "hh_deal_summary": "5-6:30pm, the first ninety minutes the doors are open, with cocktail specials, wines by the glass and a short list of featured plates - the burger, the octopus skewer, the tenderloin skewer. Taken at the bar, in the dining room or on the patio, not penned into the bar.",
+      "discounts": [
+        { "category": "cocktails", "detail": "cocktail specials (the site names no percentage or price)", "example_price": "" },
+        { "category": "wine", "detail": "wines by the glass (the site names no price)", "example_price": "" },
+        { "category": "food", "detail": "featured menu items - burger, octopus skewer, tenderloin skewer", "example_price": "" }
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": { "seats_estimate": null, "walk_in_friendly": true, "counter_dining": false },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["mediterranean", "steakhouse", "west-sixth", "patio", "date-spot"],
+        "crowd_profile": "A modern Mediterranean steakhouse from Sof Hospitality, in a glass building on the West Sixth end of Clarksville. The venue's own copy describes 'sleek interiors, open kitchen views, and a lively bar'. The Infatuation (March 2025, rated 8.0) is more specific about the layout: a dry-aging room near the entrance sits as 'an anchor between the large wraparound bar and the dimly lit dining room', and characterises the crowd there as 'couples on third dates and businesspeople in suits'. The happy hour is unusually generous in scope for a room like this - the site states it is available at the bar (first come, first served), in the dining room and on the patio - so you are not fighting for a stool to get it. Bar seat count is not published.",
+        "noise_level": "lively",
+        "peak_times": ["fri 17:00-18:30", "sat 17:00-18:30"]
+      },
+      "solo_friendly": {
+        "rating": 3,
+        "notes": "A large wraparound bar that takes happy hour on a first come, first served basis, so a solo stool is workable - but this is a dining-room steakhouse rather than a counter, and the room reads as couples and expense accounts. Seat count not published."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "opentable",
+        "url": "https://www.opentable.com/r/iris-reservations-austin?restref=1388707"
+      },
+      "website": "https://www.arisrestaurant.us/",
+      "sources": [
+        {
+          "url": "https://arisrestaurant.us/menu/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour is offered daily from 5:00–6:30 p.m. with cocktail specials, wines by the glass, and featured menu items like our burger, octopus skewer, and tenderloin skewer. Guests can enjoy it at the bar (first come, first served), dining room, or patio. We also welcome private happy hour bookings for groups or events.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://arisrestaurant.us/contact-us/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Opening Hours Closed on Sunday Monday - Thursday 5:00 p.m - 10:00 p.m Friday - Saturday 5:00 p.m - 11:00 p.m",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://arisrestaurant.us/our-story/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Closed on Sunday Monday-Thursday 5:00 p.m – 10:00 p.m Friday-Saturday 5:00 p.m – 11:00 p.m",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.theinfatuation.com/austin/reviews/aris",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "It's an anchor between the large wraparound bar and the dimly lit dining room full of couples on third dates and businesspeople in suits swirling glasses of Bordeaux like their livelihoods depend on it.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "verified",
+      "confidence_change": "likely -> verified, and Sunday removed from the schedule",
+      "verification_notes": "Upgraded from 'likely', with a correction that changes the record. The previous entry was second-hand relay through a domain-restricted search and was flagged as the weakest in the set; arisrestaurant.us/menu/ has now been opened and read directly and gives 'Happy Hour is offered daily from 5:00–6:30 p.m.'. That settles the unresolved 4:30-6:00pm aggregator conflict in the old notes against the aggregator - the window runs to 6:30pm and does clear the 18:00 cutoff. The correction: the previously published Sunday window does not exist. Both /contact-us/ and /our-story/ state 'Closed on Sunday'. The site's word 'daily' therefore means daily-that-it-is-open, and the qualifying days are Friday and Saturday only. That internal inconsistency on the site is the one thing left open, and it does not touch Fri or Sat, when the room is open 5pm-11pm. Also corrected: the old record's '50% off signature cocktails' and '$10 select wines by the glass' are not on the live page, which names no percentage and no price - those figures have been dropped rather than carried forward. Note the home page itself carries no happy hour text at all; the detail lives only on /menu/. The dinner menu PDF (uploaded 2026-02) is a scanned image with no extractable text.",
+      "anchor_similarity": 1,
+      "found_by": "v1"
+    },
+    {
+      "id": "nightcap",
+      "name": "Nightcap",
+      "neighborhood": "clarksville-west",
+      "category": "cocktail-lounge",
+      "address": {
+        "street": "1401 West 6th Street",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78703"
+      },
+      "cuisine": ["cocktails", "american"],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        { "day": "tue", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": "does not qualify - weekday" },
+        { "day": "wed", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": "does not qualify - weekday" },
+        { "day": "thu", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": "does not qualify - weekday" },
+        { "day": "fri", "start": "17:00", "end": "19:00", "scope": "bar_and_lounge", "notes": "the only qualifying window. Bar is open Fri until midnight; happy hour ends at 7pm." }
+      ],
+      "hh_deal_summary": "Friday 5-7pm at a ten-year-old cocktail bar with a real kitchen: $5 vodka martinis, $10 signature cocktails and mocktails, $7 house wine, and half the appetizer list cut to $10. The only Friday-evening happy hour on West Sixth that genuinely runs past six.",
+      "discounts": [
+        { "category": "cocktails", "detail": "Valhalla vodka martinis, dirty or dry, served up", "example_price": "$5" },
+        { "category": "cocktails", "detail": "signature cocktails - Before The Pickle Gets Tickled, Whiskey Business, Squirt Alert, Rye You No Call - reduced from $14-16", "example_price": "$10" },
+        { "category": "cocktails", "detail": "zero-proof mocktails, reduced from $15", "example_price": "$10" },
+        { "category": "wine", "detail": "house bubbles, house white, house red by the glass ($30 bottle)", "example_price": "$7" },
+        { "category": "beer", "detail": "Miller Lite, Modelo Especial, reduced from $6", "example_price": "$5" },
+        { "category": "food", "detail": "cheese & charcuterie cut from $28 to $18; crispy Brussels sprouts, the dip plate, arroz con pollo and crispy polenta each cut from $16-20 to $10", "example_price": "$10" }
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": { "seats_estimate": null, "walk_in_friendly": true, "counter_dining": true },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": ["cocktail-bar", "west-sixth", "date-spot", "late-night", "patio"],
+        "crowd_profile": "Ten years old and, in its own words, 'known as a late-night, date-night spot', with a 'cozy atmosphere' the bar calls 'welcoming, romantic and also a great place to dine solo'. It describes itself as hard to classify as bar or restaurant - 'a nightly dinner party at your friend's house' - and the food menu backs that up: a $98 wagyu and a $36 market fish sit alongside the cocktail list, so this is not a bar-snacks operation. Private and semi-private areas plus a large outdoor patio. Bar seat count is not published. Open Tue-Wed to 10pm and Thu-Sat to midnight; closed Sunday and Monday.",
+        "noise_level": "lively",
+        "peak_times": ["fri 17:00-19:00", "fri 21:00-23:00"]
+      },
+      "solo_friendly": {
+        "rating": 4,
+        "notes": "The bar states outright that it is 'a great place to dine solo', and it is a cocktail bar first, so a stool alone at 5pm on a Friday is unremarkable. Seat count not established."
+      },
+      "reservations": {
+        "needed": "not_needed",
+        "hh_bar_walkin_ok": true,
+        "platform": "opentable",
+        "url": "https://www.opentable.com/nightcap"
+      },
+      "website": "https://www.nightcapaustin.com/",
+      "sources": [
+        {
+          "url": "https://nightcapaustin.com/food-menu",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour Menu ... Tuesday – Friday 5:00 PM – 7:00 PM",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://nightcapaustin.com/drink-menu",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "TUESDAY - FRIDAY 5:00PM - 7:00PM HAPPY HOUR VALHALLA VODKA MARTINIS $5.00",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://nightcapaustin.com/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Hours Tuesday - Wednesday 5:00PM - 10:00PM Thursday - Saturday 5:00PM - 12:00AM Closed Sunday, Monday",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://nightcapaustin.com/about",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Our space is now known as a late-night, date-night spot for guests and friends alike. The cozy atmosphere is welcoming, romantic and is also a great place to dine solo.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "verified",
+      "confidence_change": "likely -> verified",
+      "verification_notes": "Upgraded from 'likely'. The previous record was A6's relay through a domain-restricted search; two of Nightcap's own menu pages have now been opened and read. The food menu's happy hour tab is headed 'Tuesday – Friday 5:00 PM – 7:00 PM' and the drink menu's happy hour section is headed 'TUESDAY - FRIDAY 5:00PM - 7:00PM', so the Friday window genuinely runs to 19:00 and the '5-7 not 5-6' question the brief raised is settled. Friday remains the only qualifying day, and I checked the alternative rather than assuming it: the site's own hours are Tue-Wed 5pm-10pm, Thu-Sat 5pm-midnight, closed Sunday and Monday - so the bar IS open on Saturday, it simply has no Saturday happy hour on either menu. The old record's Sunday 'Burgers and Burgundy' footnote can be dropped; nothing on the current site mentions it, and the bar is closed Sundays. Discount detail is new and read off the live drink and food menus rather than carried over. The old 6street.com scene source was removed - that host is off the allowlist and returned nothing - and replaced with Nightcap's own /about page.",
+      "anchor_similarity": 2,
+      "found_by": "v1"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Uchi",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "TESTED AND FAILS - this is a kill, not an unreachable page. Uchi's own Austin location page, https://uchi.uchirestaurants.com/location/sushi-austin/, was fetched and read on 2026-08-15. Its structured info block reads: 'hours / sun - thur 4pm - 10pm / fri- sat 4pm - 11pm / happy hour / every day / 4pm - 6pm'. I confirmed that in the raw HTML as well as the flattened text - <h2 class=\"text-md info-title\"><strong>happy hour</strong></h2> followed by <span class=\"days\">every day</span> and <span class=\"times\">4pm - 6pm</span> - so it is not an artifact of text extraction. A 16:00-18:00 window ends exactly at the evening cutoff and fails under rules.is_evening, which is the precise failure mode the brief warned about for this venue. The published record's 5:00-6:30pm 'Sake Social' is not supported anywhere on the current site: the string 'sake social' does not appear on the Austin location page, on the Austin menu page (https://uchi.uchirestaurants.com/location/sushi-austin/menu/), or on /happenings/. The happy hour itself has not been discontinued - the Austin menu still carries a live happy hour tab with a $120 nine-course happy hour omakase for two, discounted cool and hot tastings, and $7 handrolls - it is simply an afternoon happy hour now, hence afternoon_only rather than hh_discontinued. The old record's supporting source, facebook.com/uchiaustin, could not be re-checked: it redirects to a Facebook login wall and returns HTTP 400. That does not rescue the venue, because a first-party page that I did open now says something different and more restrictive. Uchi must be removed from the guide."
+    }
+  ]
+}
