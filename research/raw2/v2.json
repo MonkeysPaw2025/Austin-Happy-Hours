@@ -1,0 +1,386 @@
+{
+  "agent": "v2",
+  "scope": "Re-verification of three already-published venues by opening their live pages directly: Kalimotxo (east-austin), Juniper (east-austin), Geraldine's (rainey). Task was to falsify the previous run's tier-S records, not to confirm them.",
+  "notes": "Two of three survived and were upgraded from tier S / 'likely' to tier A / 'verified'. One (Kalimotxo) could not be reached at all and is returned as unverifiable_source rather than as a kill -- see the note on it, which distinguishes 'tested and fails' from 'could not reach'.\n\nGERALDINE'S -- the headline finding, and it cuts the opposite way from what the brief anticipated. The restaurant's own landing page (https://www.hotelvanzandt.com/geraldines/, 96KB of server-rendered HTML, (c)2026) no longer contains the string 'happy' ANYWHERE, and its Hours block now lists only Dinner / Breakfast / Brunch. Taken alone that read as a clean hh_discontinued kill. It is not: the happy hour was renamed and moved. It now lives on the hotel's events system as 'Dinner Before Dark Happy Hour', with its own event page (https://www.hotelvanzandt.com/events/dinner-before-dark-happy-hour/) reading 'Available daily from 5:00 p.m. to 6:30 p.m.', and the Geraldine's calendar (https://www.hotelvanzandt.com/geraldines/calendar/) listing it at 5:00pm - 6:30pm on every single dated row of August 2026 including Fridays (7th, 14th, 21st), Saturdays (1st, 8th, 15th, 22nd) and Sundays (2nd, 9th, 16th). The 18:30 end is confirmed exactly, so the window clears 18:00 and the venue qualifies. This also RESOLVES the previous record's open conflict: the competing 'Mon-Fri 5:00-6:00pm' listing is wrong on both counts -- the calendar shows the offer on Saturdays and Sundays and the end time is 6:30pm. Lesson for the coordinator: on hotel F&B, an absence of 'happy hour' on the restaurant page is NOT proof of discontinuation until the hotel's events/calendar system has been checked. That check nearly killed a venue that in fact qualifies.\n\nJUNIPER -- confirmed at tier A off the venue's own home page, which carries 'Aperitivo Hour · Sunday – Thursday · 5 – 7 PM' in its Visit/Hours block. Sunday is in, the window really runs to 19:00, and Friday/Saturday really are excluded. Two corrections to the existing record, both downgrades of unsupported detail: (1) the dedicated /visit page lists hours as 'Open 7 days a week / 5 PM – 10 PM' and does NOT mention Aperitivo Hour at all -- an omission rather than a contradiction, but worth knowing; (2) the site publishes exactly two menus (/menus/a-la-carte and /menus/beverage) and NEITHER contains an Aperitivo Hour section, any aperitivo pricing, or the word 'aperitivo' outside two cocktail ingredient names. So the existing record's 'dedicated antipasti menu not on the regular menu' and '$2 off cocktails and wine' rest solely on one tier-C blog post and are not corroborated first-party. I have kept them only as an attributed tier-C menu claim and said so. Also: the existing record asserted 'a separate bar and lounge area where the Aperitivo Hour lives'. Nothing on the live site describes a bar or a lounge -- the room is described as 'Twenty-foot timber ceilings, an open kitchen, a glassed courtyard, and a nine-seat Chef's Counter'. I have changed hh_area from bar_and_lounge to full_dining_room and flagged it as an assumption, because the site states no area restriction.\n\nKALIMOTXO -- could not reach. kalimotxoatx.com is hard-down from this session's egress path, not JS-only: every request to every path returns HTTP 503 with the body 'upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure'. This is the gateway failing to connect to the origin, not a bot block and not an empty JS shell. Sibling host emmerandrye.com (same hospitality group) returns the identical 503, which suggests a group-wide hosting outage rather than a closure. Detail for the next run's environment notes: kalimotxoatx.com is ALSO the one host where the proxy does TLS passthrough instead of re-terminating, so curl through HTTPS_PROXY fails cert validation ('unable to get local issuer certificate', origin chain is Let's Encrypt YR2 / ISRG Root YR, not in the bundle); the reachable path is a direct connection (transparent intercept), which then returns the 503. So there are two separate failure layers on that host and only the second one matters.\n\nBudget/coverage note: I did not test any venue outside my three.",
+  "venues": [
+    {
+      "id": "geraldines",
+      "name": "Geraldine's",
+      "neighborhood": "rainey",
+      "category": "hotel",
+      "address": {
+        "street": "605 Davis St",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78701"
+      },
+      "cuisine": [
+        "modern mexican",
+        "southern",
+        "cocktails"
+      ],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {
+          "day": "fri",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "full_room",
+          "notes": "Confirmed on Geraldine's own event calendar as running on Friday August 7th, 14th and 21st 2026, 5:00pm - 6:30pm. The event page states 'Available daily' with no weekend carve-out."
+        },
+        {
+          "day": "sat",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "full_room",
+          "notes": "Confirmed on the calendar on Saturday August 1st, 8th, 15th and 22nd 2026, 5:00pm - 6:30pm."
+        },
+        {
+          "day": "sun",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "full_room",
+          "notes": "Confirmed on the calendar on Sunday August 2nd, 9th and 16th 2026, 5:00pm - 6:30pm."
+        },
+        {
+          "day": "mon",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "full_room",
+          "notes": "Confirmed on the calendar (Monday August 3rd, 10th, 17th)."
+        },
+        {
+          "day": "tue",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "full_room",
+          "notes": "Confirmed on the calendar (Tuesday August 4th, 11th, 18th)."
+        },
+        {
+          "day": "wed",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "full_room",
+          "notes": "Confirmed on the calendar (Wednesday August 5th, 12th, 19th)."
+        },
+        {
+          "day": "thu",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "full_room",
+          "notes": "Confirmed on the calendar (Thursday August 6th, 13th, 20th)."
+        }
+      ],
+      "hh_deal_summary": "'Dinner Before Dark', Geraldine's daily 5:00-6:30pm happy hour, is a rotating three-course prix fixe at $39.99 alongside $6 martini flights; the hotel's own write-up adds half off all wine by the glass, all draft beer and select cocktails, plus select Primeros at happy-hour pricing.",
+      "discounts": [
+        {
+          "category": "cocktails",
+          "detail": "Martini flights, named on both the event page and the calendar listing",
+          "example_price": "$6"
+        },
+        {
+          "category": "food",
+          "detail": "Rotating three-course prix fixe menu (soup or salad, meat or vegetable entree, dessert), with vegetarian options built into every course",
+          "example_price": "$39.99"
+        },
+        {
+          "category": "wine",
+          "detail": "All wine by the glass half off during the window, per the hotel's Geraldine's feature page. Not repeated on the event page.",
+          "example_price": null
+        },
+        {
+          "category": "beer",
+          "detail": "All draft beer half off during the window, per the hotel's Geraldine's feature page. Not repeated on the event page.",
+          "example_price": null
+        },
+        {
+          "category": "food",
+          "detail": "Select Primeros (first courses from the Heritage Flavors Reborn menu) at happy-hour pricing, per the hotel's Geraldine's feature page",
+          "example_price": null
+        }
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": {
+        "seats_estimate": null,
+        "walk_in_friendly": true,
+        "counter_dining": true
+      },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": [
+          "live music",
+          "hotel restaurant",
+          "modern mexican",
+          "room with a stage",
+          "fourth floor"
+        ],
+        "crowd_profile": "A fourth-floor hotel dining room at Hotel Van Zandt looking out over Rainey Street, organised around an in-house stage rather than around its bar - Hotel Van Zandt's own write-up describes designer Mark Zeff's brief as 'elegant cowboy with a sense of humour', and the room scales from a 15-person private dinner to a 200-guest buyout. Volume is set by the calendar, not by the crowd: evening performance sets run 9:00pm to 10:30pm Thursday through Sunday and brunch sets 11:00am to 1:00pm, which means the 5:00-6:30pm happy hour window sits in the quiet gap before the stage starts and is the calmest hour of the day here. The offer is built as a seated three-course dinner rather than a bar-snack menu, so it reads as early dining at a table more than as perching at the bar; the hotel's copy is explicit that it is not a reduced-portion format ('no smaller portions, no limited options'). Agave anchors the bar, with tequila and mezcal leading the cocktail list.",
+        "noise_level": "lively",
+        "peak_times": [
+          "thu 21:00-22:30",
+          "fri 21:00-22:30",
+          "sat 21:00-22:30",
+          "sun 11:00-13:00"
+        ]
+      },
+      "solo_friendly": {
+        "rating": 3,
+        "notes": "Downgraded from the previous record's 4. Sitting alone in a hotel restaurant with a stage is unremarkable, and the 5:00pm start puts you in before both the dinner rush and the 9:00pm music set. But the happy hour offer itself is a seated three-course prix fixe, which is a less natural solo format than a bar-snack menu, and no source read on this pass confirms a bar counter you can eat the prix fixe at. Counter dining is assumed from the bar's presence, not confirmed."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "opentable",
+        "url": "https://www.opentable.com/geraldines"
+      },
+      "website": "https://www.hotelvanzandt.com/geraldines/",
+      "sources": [
+        {
+          "url": "https://www.hotelvanzandt.com/events/dinner-before-dark-happy-hour/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour Dinner Before Dark Happy Hour Time : 5:00pm - 6:30pm Location : Geraldine's, Hotel Van Zandt. Ease into the evening with Dinner Before Dark at Geraldine's. Available daily from 5:00 p.m. to 6:30 p.m., this early dining experience features a rotating three-course prix fixe menu for $39.99, showcasing seasonal ingredients and chef-driven flavors. Pair your meal with our $6 martini flights, the perfect way to toast golden hour.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/geraldines/calendar/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy Hour Dinner Before Dark Happy Hour Join us for happy hour at Geraldine's every day from 5:00p to 6:30p featuring a rotating 3-course pre-fixe menu and $6 martini flights. Date : August 15, 2026 5:00pm - 6:30pm Location : Geraldine's, Hotel Van Zandt",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/geraldines/calendar/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Friday, August 14th 1:00pm - 5:00pm HVZ Pool Club Series 5:00pm - 6:30pm Dinner Before Dark Happy Hour 9:00pm - 10:30pm Music at Geraldine's ft. Lew Apollo | Neo Soul",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/geraldines/calendar/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Sunday, August 16th 11:00am - 1:00pm Jazz Brunch ft. Elena Diaz 1:00pm - 5:00pm HVZ Pool Club Series 5:00pm - 6:30pm Dinner Before Dark Happy Hour",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/stories/how-geraldines-is-setting-the-bar-for-austins-culinary-future/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "menu",
+          "quote": "Dinner Before Dark: Geraldine's Early Bird Supper Series. If you're searching for happy hour in Austin, Dinner Before Dark is what you actually want. It's a prix-fixe early evening series with no smaller portions, no limited options, no sense that you're eating before the real diners arrive. At $39.99 per guest, the three-course prix-fixe gives a choice of soup or salad, a meat or vegetable entree, and dessert. Vegetarian paths are built into every course as a matter of design, not an afterthought. Select cocktails and nonalcoholic drinks, all wine by the glass, and all draft beer are half off. The $6 martini flight makes its own case, while select Primeros are offered at happy-hour pricing.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/stories/how-geraldines-is-setting-the-bar-for-austins-culinary-future/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Geraldine's, on the fourth floor of Hotel Van Zandt, looking out over Rainey Street, is actively shaping what comes next: Modern Mexican Kitchen with Southern Influence and live music push each other forward from Thursday through Sunday. ... Performance sets run from 9:00pm to 10:30pm on evening shows, with brunch sets from 11:00am to 1:00pm. ... Step off the elevator on the fourth floor and the city's noise stays where you left it. Designer Mark Zeff set out to deliver an 'elegant cowboy with a sense of humour'. For private events, the space scales from an intimate dinner of 15 to a full buyout of 200, a full stage, professional sound system, and Chef Ledesma's kitchen running the menu.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/geraldines/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Hours Dinner Sunday - Wednesday 5:00pm - 11:00pm Thursday - Saturday 5:00pm - 12:00am Breakfast Monday - Friday 7:00am - 11:00am Brunch Saturday - Sunday 9:00am - 2:00pm *Please note, our kitchen closes at 10:00 p.m. daily.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/geraldines/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Led by Executive Chef Sergio Ledesma, the kitchen explores modern Mexican cuisine through the lens of regional traditions, seasonal Texas ingredients, and the agricultural richness of the surrounding region. ... Soulful Hospitality LIVE MUSIC THURSDAY - SUNDAY. Geraldine's has earned its place as a true original in Austin's legendary live music scene. Beloved by musicians and locals alike, our in-house stage sets the tone for an unforgettable time.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "verified",
+      "verification_notes": "UPGRADED from 'likely'/tier S to 'verified'/tier A on 2026-08-15. Three of the hotel's own pages were opened directly. The dedicated event page states 'Available daily from 5:00 p.m. to 6:30 p.m.'; the Geraldine's calendar independently lists 'Dinner Before Dark Happy Hour 5:00pm - 6:30pm' on every dated row of August 2026, Fridays, Saturdays and Sundays included. The 18:30 end time asked about in the brief is CONFIRMED EXACTLY on two separate first-party pages, so the window clears the 18:00 evening test.\n\nRESOLVED from the previous record: the competing secondary listing claiming 'Mon-Fri 5:00-6:00pm' is wrong on both points -- the calendar shows the offer running Saturdays and Sundays, and the end time is 6:30pm on the venue's own event page. That conflict is closed.\n\nRESOLVED but worth recording: the happy hour has been RENAMED and MOVED since the previous run. The restaurant's own landing page (hotelvanzandt.com/geraldines/) no longer contains the word 'happy' anywhere in 96KB of server-rendered HTML, and its Hours block lists only Dinner, Breakfast and Brunch. Read alone that page would have justified an hh_discontinued kill. The offer is alive under the name 'Dinner Before Dark Happy Hour' in the hotel's events system. Anyone re-checking this venue must look at /geraldines/calendar/ and /events/dinner-before-dark-happy-hour/, not just the restaurant page.\n\nSTILL UNRESOLVED: (1) No first-party page states WHERE the offer is served. hh_area 'full_dining_room' is an assumption from the format (a seated three-course prix fixe, described as an 'early dining experience') and from the absence of any stated area restriction; the previous record's 'bar_and_lounge' was equally an assumption. It could in practice be dining-room-only with no bar service, or bar-inclusive. (2) The half-off wine-by-the-glass, half-off draft beer and half-off select cocktails come from the hotel's own long-form feature page, which is marketing copy and is NOT repeated on the event page or the calendar listing -- those two name only the $39.99 prix fixe and the $6 martini flights. Treat the drink discounts beyond the martini flight as unconfirmed. (3) Whether a guest can order the $6 martini flight without buying the $39.99 prix fixe is not stated anywhere. (4) Bar seat count is unknown; no source read describes the counter. (5) Reservation platform: the pages point to both OpenTable and Tablz (app.tablz.com/geraldines); the OpenTable URL was NOT opened on this pass (curl returned 000) and is carried over from the previous record unverified.",
+      "anchor_similarity": 1,
+      "found_by": "v2"
+    },
+    {
+      "id": "juniper",
+      "name": "Juniper",
+      "neighborhood": "east-austin",
+      "category": "chef-driven",
+      "address": {
+        "street": "2400 E Cesar Chavez St, Ste 304",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78702"
+      },
+      "cuisine": [
+        "italian",
+        "northern-italian",
+        "pasta"
+      ],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {
+          "day": "sun",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "'Aperitivo Hour' runs Sunday-Thursday 5-7pm per Juniper's own home page. Sunday is the ONLY day of that run that falls on a weekend, and the 19:00 end clears the after-18:00 evening test. Friday and Saturday are explicitly outside the run."
+        },
+        {
+          "day": "mon",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "Part of the Sunday-Thursday Aperitivo Hour run. Weekday, does not qualify; recorded for completeness."
+        },
+        {
+          "day": "tue",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "Part of the Sunday-Thursday Aperitivo Hour run. Weekday, does not qualify; recorded for completeness."
+        },
+        {
+          "day": "wed",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "Part of the Sunday-Thursday Aperitivo Hour run. Weekday, does not qualify; recorded for completeness."
+        },
+        {
+          "day": "thu",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "Part of the Sunday-Thursday Aperitivo Hour run. Weekday, does not qualify; recorded for completeness."
+        }
+      ],
+      "hh_deal_summary": "Aperitivo Hour runs Sunday through Thursday, 5-7pm, at this Northern Italian dining room; Sunday is the one weekend night it covers. Juniper's own site states the window but publishes no Aperitivo menu or prices - the reported antipasti menu and drink discounts come from a single editorial write-up.",
+      "discounts": [
+        {
+          "category": "food",
+          "detail": "Reported dedicated antipasti menu with dishes not on the regular a la carte menu. ATTRIBUTED TO EDITORIAL (austinites101.com), not to Juniper - the restaurant publishes only an A La Carte and a Beverage menu, neither of which contains an aperitivo section.",
+          "example_price": null
+        },
+        {
+          "category": "cocktails",
+          "detail": "Reported reduced pricing on cocktails during Aperitivo Hour. ATTRIBUTED TO EDITORIAL, not confirmed on Juniper's beverage menu, which lists only full prices (cocktails $16-$26).",
+          "example_price": null
+        },
+        {
+          "category": "wine",
+          "detail": "Reported reduced pricing on wine by the glass during Aperitivo Hour. ATTRIBUTED TO EDITORIAL, not confirmed first-party.",
+          "example_price": null
+        }
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": {
+        "seats_estimate": 9,
+        "walk_in_friendly": true,
+        "counter_dining": true
+      },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": [
+          "chef-counter",
+          "open-kitchen",
+          "high-ceilinged",
+          "northern-italian",
+          "fine-dining"
+        ],
+        "crowd_profile": "A tall, hard-surfaced room - Juniper's own copy names 'Twenty-foot timber ceilings, an open kitchen, a glassed courtyard, and a nine-seat Chef's Counter' - serving Northern Italian food on East Cesar Chavez since 2015. The nine counter seats face straight into the kitchen, and the restaurant states walk-ins are welcome across all seven nights of its 5-10pm service, which makes turning up alone at 5pm on a Sunday an ordinary thing to do rather than a negotiation. Texas Monthly's restaurant guide, quoted on Juniper's own press wall, calls it 'an insider's dining room: comfortable, with counter seats facing the open kitchen and convivial tables flanked by soaring walls of concrete and glass'; The Infatuation, also quoted there, describes it as 'a place where you can dress up a little, sip great Italian wines, and enjoy some of the best pasta in town'. Sunday 5pm is the front of the room's arc, filling toward 7pm as the Aperitivo window closes into dinner service.",
+        "noise_level": "conversational",
+        "peak_times": [
+          "sun 18:00-19:30"
+        ]
+      },
+      "solo_friendly": {
+        "rating": 5,
+        "notes": "Nine-seat Chef's Counter facing the open kitchen, and 'Walk-ins welcome' stated on Juniper's own home page against a seven-night 5-10pm service. About as good as solo counter dining gets in East Austin. Caveat: the site does not say whether Aperitivo Hour is served at the Chef's Counter specifically."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "opentable",
+        "url": "https://www.opentable.com/r/juniper-reservations-austin?restref=166330&lang=en-US&ot_source=Restaurant%20website"
+      },
+      "website": "https://juniperaustin.com/",
+      "sources": [
+        {
+          "url": "https://juniperaustin.com/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Visit Find us on East Cesar Chavez. 2400 E. Cesar Chavez, Ste. 304 Austin, TX 78702. Hours Seven nights · 5 – 10 PM. Aperitivo Hour · Sunday – Thursday · 5 – 7 PM",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://juniperaustin.com/visit",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Visit Us. We look forward to welcoming you. Address 2400 E. Cesar Chavez, Ste. 304, Austin, TX 78702. Hours Open 7 days a week 5 PM – 10 PM. Parking Valet Parking Available Thursday through Saturday.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://juniperaustin.com/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "The Experience More than a meal. Twenty-foot timber ceilings, an open kitchen, a glassed courtyard, and a nine-seat Chef's Counter. ... Reservations Book your table. Seven nights a week, 5 – 10 PM. Walk-ins welcome.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://juniperaustin.com/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "scene",
+          "quote": "Since 2015, Juniper has brought the effortless luxury of Northern Italy to East Austin. Under twenty-foot timber ceilings, our kitchen crafts house-made pastas, wood-fired proteins, and seasonal dishes that honor both Italian heritage and the rich terroir of Texas. — Sterling Ridings, Executive Chef",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://juniperaustin.com/",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "Texas Monthly: 'For the last ten years, this subtly sophisticated spot has seemed an insider's dining room: comfortable, with counter seats facing the open kitchen and convivial tables flanked by soaring walls of concrete and glass.' Texas Monthly · Restaurant Guide. The Infatuation: 'A place where you can dress up a little, sip great Italian wines, and enjoy some of the best pasta in town.' Nicolai McCrary · Review, December 2024",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://juniperaustin.com/menus/beverage",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "menu",
+          "quote": "Beverages. Craft cocktails, curated wines, and Italian spirits. Spritz: Venetian Spritz 16 - Select Aperitivo, Prosecco, soda, olive. Primo Cobbler 17 - Primo Aperitivo, cassis, lemon, honey, Prosecco, soda. Cocktails: Juniper Martini 26. Carajillo Old Fashioned 17. Aviazione 17.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.austinites101.com/blog/post/juniper-austin-new-aperitivo-hour-italian-happy-hour/",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "menu",
+          "quote": "there will be an antipasti menu with dishes that aren't on the regular menu, plus deals",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "verified",
+      "verification_notes": "UPGRADED from 'likely'/tier S to 'verified'/tier A on 2026-08-15. juniperaustin.com was opened directly (home page, /visit, /menus, /menus/a-la-carte, /menus/beverage; copyright reads (c) 2026). The home page's Visit/Hours block states 'Hours Seven nights · 5 – 10 PM. Aperitivo Hour · Sunday – Thursday · 5 – 7 PM'. Both points the brief asked about are CONFIRMED: Sunday is genuinely included in the Aperitivo Hour run, and the window genuinely ends at 19:00, so it clears the 18:00 evening test. Friday and Saturday are genuinely excluded, so Sunday is the only qualifying day.\n\nRESOLVED from the previous record: the 'seven nights a week 5-10 PM' string is the restaurant's service and reservation window, confirmed separately on /visit ('Open 7 days a week 5 PM – 10 PM'), and is not the Aperitivo Hour. No conflict remains.\n\nNOTED, not a conflict: the dedicated /visit page lists ONLY the 5-10 PM service hours and does not mention Aperitivo Hour at all. That is an omission on a secondary page, not a contradiction of the home page, but it means the offer is stated in exactly one place on the site.\n\nSTILL UNRESOLVED, and these are downgrades from the previous record: (1) THE DEAL ITSELF IS NOT DOCUMENTED FIRST-PARTY. Juniper publishes exactly two menus, /menus/a-la-carte and /menus/beverage. Neither contains an Aperitivo Hour section, any Aperitivo Hour pricing, or the word 'aperitivo' outside two cocktail ingredient names ('Select Aperitivo', 'Primo Aperitivo'). The beverage menu shows full price only. So the 'dedicated antipasti menu not on the regular menu' and the reduced cocktail/wine pricing rest solely on one tier-C blog post; the previous record's '$2 off' figure is not supported by anything I read and has been removed. What Juniper itself asserts is the existence of the window and nothing about what it costs. (2) WHERE it is served is not stated. hh_area has been changed from the previous record's 'bar_and_lounge' to 'full_dining_room' because nothing on the live site describes a bar or a lounge at all - the room is described as ceilings, open kitchen, glassed courtyard and a nine-seat Chef's Counter. 'full_dining_room' is still an assumption from the absence of a stated restriction. (3) Whether Aperitivo Hour is served at the Chef's Counter specifically is unknown. (4) The nine-seat figure is the Chef's Counter, which is a kitchen counter rather than a drinks bar; there is no separate bar seat count.\n\nTERRITORY NOTE carried forward: 2400 E Cesar Chavez sits on the East Cesar Chavez / east-austin boundary; neighborhood kept as 'east-austin' to match the existing record.",
+      "anchor_similarity": 3,
+      "found_by": "v2"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Kalimotxo",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "COULD NOT REACH - this is 'never got to it', NOT 'tested and fails'. kalimotxoatx.com is completely unreachable from this session. Every request, on both the apex and www hosts, on every path tried (/, /happy-hour, /info, /menus, /reservations, /sunday-sessions), across roughly twenty attempts spread over about twenty-five minutes, returned HTTP 503 with the body 'upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure'. That is the egress gateway failing to open a connection to the origin - it is not a bot block, not a 403 policy denial (the host IS on docs/network-allowlist.txt), and not an empty JS shell. WebFetch on both https://kalimotxoatx.com/ and https://kalimotxoatx.com/happy-hour returned 503 as well. Note the earlier probe's report that /happy-hour 'returns 0 characters' was the same outage, not a JS-rendering problem.\n\nSecond, separate failure layer on that host, recorded for the next run: kalimotxoatx.com is the one host where the session proxy does TLS passthrough rather than re-terminating, so any request through HTTPS_PROXY dies at cert validation with 'unable to get local issuer certificate' (origin chain is Let's Encrypt YR2 / ISRG Root YR, absent from /root/.ccr/ca-bundle.crt) before it ever reaches HTTP. The workable path is a direct connection via the transparent intercept, which validates fine against the bundle and then returns the 503 above. Anyone retrying this venue should skip straight to the direct path.\n\nFIRST-PARTY ALTERNATIVES ALL TRIED AND ALL FAILED: instagram.com/kalimotxoatx/ and instagram.com/kalimotxo_atx/ return a 9-character JS shell to curl and 429 to WebFetch; resy.com/cities/austin-tx/venues/kalimotxo returns a 240-character browser-upgrade shell with no venue data; opentable.com/r/kalimotxo-austin returns 000 through the proxy and opentable.com/kalimotxo 404s; order.toasttab.com/online/arrive-austin-1813-e-6th-st and toasttab.com/local/order/arrive-austin-1813-e-6th-st both return 403 to curl and to WebFetch; sevenrooms.com/reservations/kalimotxo 404s; exploretock.com/kalimotxo returns 403. web.archive.org is not on the allowlist (403 to CONNECT); the archive.org availability API confirms a 2026-04-14 snapshot of /happy-hour exists but it cannot be fetched, and an archived capture would fail the validator's tier-A host check anyway. Sibling group host emmerandrye.com returns the identical 503, which suggests a hosting outage across the Emmer & Rye group rather than a closure of this venue.\n\nNO EVIDENCE OF DISCONTINUATION WAS FOUND. A domain-restricted search of kalimotxoatx.com run today still returns the same page title, 'Happy Hour | Kalimotxo - Every Day 4-6pm, All Day Sunday', plus the same $10 cocktails / half-off wine bottles / small-plate specials and the Sunday Sessions DJ sets from 3pm. So the existing tier-S record is not contradicted; it simply could not be raised to tier A, and its central claim - that a genuine all-day Sunday offer exists, which is the only thing keeping this venue in the guide, since the daily 4-6pm window ends at exactly 18:00 and fails - remains resting on a page TITLE string that nobody has opened.\n\nCOORDINATOR'S CALL: I am returning this as unverifiable_source rather than as a kill because I did not falsify it. Under the brief's own rules a tier-S source may still carry a venue at 'likely', so the existing record could legitimately be retained unchanged in the call-ahead section. My recommendation is to drop it: it is the only entry in the guide whose qualification hinges entirely on a fragment of an HTML <title> tag, the underlying page has now failed to open across two consecutive runs, and the daily window it does document fails the filter outright. If it is retained, its verification_notes must say that the all-day-Sunday claim has never been read in body text."
+    }
+  ]
+}

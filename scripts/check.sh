@@ -17,4 +17,8 @@ echo "== GUIDE.md in sync with venues.json? =="
 python3 scripts/generate_guide.py --check
 
 echo
+echo "== site/index.html in sync with venues.json? =="
+python3 scripts/build_page.py --check
+
+echo
 echo "All checks passed."

@@ -17,7 +17,17 @@ DAY_LABELS = {
     "mon": "Mon", "tue": "Tue", "wed": "Wed", "thu": "Thu",
     "fri": "Fri", "sat": "Sat", "sun": "Sun",
 }
+# Long forms, for prose and page furniture. Kept here rather than in the
+# renderer so a day name has exactly one spelling in the project.
+DAY_NAMES = {
+    "mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday",
+    "fri": "Friday", "sat": "Saturday", "sun": "Sunday",
+}
 DAY_ORDER = {day: i for i, day in enumerate(DAYS)}
+
+
+def weekend_days_in_order():
+    return sorted(WEEKEND_DAYS, key=DAY_ORDER.__getitem__)
 
 # The whole premise of this guide. Friday counts: a Friday evening happy hour is
 # the single most useful window there is.
@@ -113,6 +123,10 @@ WINDOW_SCOPES = ["bar", "bar_and_lounge", "patio", "full_room"]
 DRESS_CODES = ["casual", "smart_casual", "dressy", "jacket_suggested"]
 NOISE_LEVELS = ["quiet", "conversational", "lively", "loud"]
 RESERVATION_NEEDS = ["not_needed", "recommended", "required"]
+
+# The top of the solo-friendliness scale. Mirrors schema/venue.schema.json, and
+# exists so no renderer has to hardcode "/5".
+SOLO_RATING_MAX = 5
 
 VENUE_CATEGORIES = [
     "chef-driven",

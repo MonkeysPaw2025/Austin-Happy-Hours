@@ -1,21 +1,43 @@
 #!/usr/bin/env python3
-"""Merge research/raw/*.json into data/rejected.json and data/candidates.json.
+"""Merge research/raw*/*.json into data/venues.json and data/rejected.json.
 
 The research agents each own a district and write one raw file. This collapses
 them into the two published data files, deduplicating venues that more than one
 agent looked at.
 
+A re-run writes a **new generation directory** -- `research/raw2`, then `raw3`
+and so on -- rather than overwriting the last run's output, so what the previous
+run believed, and on what evidence, stays on disk. Generations are discovered by
+the trailing number, with a bare `raw` counting as generation 1.
+
 Merge precedence, when two agents disagree about the same venue:
-  - a substantive rejection reason beats `unverifiable_source`, because "we
-    established this closed" is real knowledge and "we could not reach it" is
-    the absence of knowledge.
+  - a **newer generation always wins outright**, whether it publishes or
+    rejects. This is the rule that makes a re-run mean anything: a venue killed
+    by an agent that opened the live page must not be resurrected by an older
+    record built from a search-index snippet. Older generations only fill in
+    venues the newer ones never ruled on.
+  - within one generation, a venue published by one agent beats a rejection by
+    another, because the usual rejection is "I could not reach it" and the
+    publishing agent evidently could.
+  - within one generation, a substantive rejection reason beats
+    `unverifiable_source`, because "we established this closed" is real
+    knowledge and "we could not reach it" is the absence of knowledge.
   - otherwise first writer wins, and the loser's note is appended.
+
+A generation may also list `"retracted": ["<venue name>", ...]`. Those names are
+dropped from the published output entirely rather than re-rejected, and older
+generations may not reintroduce them. That exists for rows which were never
+findings in the first place -- the first run recorded a coordination placeholder
+("assigned to another agent") as an out_of_scope_area rejection, which would
+otherwise render in the guide as a real venue dropped for a real reason.
+Retraction is deliberately narrow: it removes a row, and it cannot publish one.
 
     python3 scripts/merge_research.py
 """
 
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,9 +46,11 @@ import rules  # noqa: E402
 from validate import DAY_TOKEN_RE, TIME_TOKEN_RE  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW_DIR = os.path.join(ROOT, "research", "raw")
+RESEARCH_DIR = os.path.join(ROOT, "research")
 VENUES_PATH = os.path.join(ROOT, "data", "venues.json")
 REJECTED_PATH = os.path.join(ROOT, "data", "rejected.json")
+
+GENERATION_RE = re.compile(r"^raw(\d*)$")
 
 # "We could not reach the page" is the weakest possible reason: any agent that
 # actually established something about a venue should win over it.
@@ -110,10 +134,35 @@ def normalize_venue(venue, warnings):
     return venue
 
 
+def discover_generations(research_dir=None):
+    """[(name, path)] for research/raw, raw2, raw3 ... newest generation first."""
+    research_dir = research_dir or RESEARCH_DIR
+    found = []
+    for name in sorted(os.listdir(research_dir)):
+        match = GENERATION_RE.match(name)
+        path = os.path.join(research_dir, name)
+        if match and os.path.isdir(path):
+            found.append((int(match.group(1) or "1"), name, path))
+    found.sort(key=lambda entry: -entry[0])
+    return [(name, path) for _, name, path in found]
+
+
+def load_raw_files(path):
+    """Every raw JSON file in one generation directory, in filename order."""
+    raw_files = []
+    for filename in sorted(os.listdir(path)):
+        if not filename.endswith(".json"):
+            continue
+        with open(os.path.join(path, filename), encoding="utf-8") as handle:
+            raw_files.append((filename, json.load(handle)))
+    return raw_files
+
+
 def merge_venues(raw_files, warnings):
-    """Dedupe venues across agents. Files are processed in filename order, so
-    a0-coordinator wins ties; a later agent's sources are still unioned in,
-    because more evidence about the same room is strictly better."""
+    """Dedupe venues across the agents of one generation. Files are processed in
+    filename order, so a0-coordinator wins ties; a later agent's sources are
+    still unioned in, because more evidence about the same room is strictly
+    better."""
     venues = {}
     order = []
     for filename, payload in raw_files:
@@ -124,7 +173,7 @@ def merge_venues(raw_files, warnings):
             key = rules.slugify(name)
             venue = normalize_venue(dict(venue), warnings)
             venue["id"] = key
-            venue["found_by"] = filename.split("-")[0]
+            venue["found_by"] = filename.split("-")[0].split(".")[0]
 
             if key not in venues:
                 venues[key] = venue
@@ -138,25 +187,14 @@ def merge_venues(raw_files, warnings):
                     existing.setdefault("sources", []).append(source)
                     seen.add(source.get("url"))
 
-    return [venues[key] for key in order]
+    return venues, order
 
 
-def main():
+def merge_rejected(raw_files):
+    """Dedupe rejections across the agents of one generation."""
     merged = {}
     order = []
-    sources_seen = []
-    raw_files = []
-    warnings = []
-
-    for filename in sorted(os.listdir(RAW_DIR)):
-        if not filename.endswith(".json"):
-            continue
-        path = os.path.join(RAW_DIR, filename)
-        with open(path, encoding="utf-8") as handle:
-            payload = json.load(handle)
-        sources_seen.append(filename)
-        raw_files.append((filename, payload))
-
+    for filename, payload in raw_files:
         for entry in payload.get("rejected", []):
             name = (entry.get("name") or "").strip()
             if not name:
@@ -171,7 +209,7 @@ def main():
                 "neighborhood": normalize_neighborhood(entry.get("neighborhood")),
                 "rejection_reason": reason,
                 "note": (entry.get("note") or "").strip() or "No detail recorded.",
-                "found_by": filename.split("-")[0],
+                "found_by": filename.split("-")[0].split(".")[0],
             }
 
             if key not in merged:
@@ -188,12 +226,58 @@ def main():
             elif existing["note"] != record["note"]:
                 existing["note"] += "  (%s also: %s)" % (record["found_by"], record["note"])
 
-    venues = merge_venues(raw_files, warnings)
-    published = {v["id"] for v in venues}
-    # A venue that one agent published and another rejected is published: the
-    # rejection is almost always "I could not reach it", which the publishing
-    # agent evidently could.
-    rejected = [merged[key] for key in order if key not in published]
+    return merged, order
+
+
+def main():
+    warnings = []
+    sources_seen = []
+
+    published = {}
+    published_order = []
+    rejected_map = {}
+    rejected_order = []
+    # Every venue key a newer generation has already ruled on, either way. An
+    # older generation may not reopen a settled question -- it may only answer
+    # one nobody has answered yet.
+    decided = set()
+
+    generations = discover_generations()
+    if not generations:
+        print("No research/raw* directories found; nothing to merge.")
+        return 1
+
+    for generation, path in generations:
+        raw_files = load_raw_files(path)
+        sources_seen += ["%s/%s" % (generation, name) for name, _ in raw_files]
+
+        venues, venue_order = merge_venues(raw_files, warnings)
+        rejections, rejection_order = merge_rejected(raw_files)
+        retracted = {rules.slugify(name)
+                     for _, payload in raw_files
+                     for name in payload.get("retracted", [])}
+
+        for key in venue_order:
+            if key not in decided:
+                published[key] = venues[key]
+                published_order.append(key)
+
+        for key in rejection_order:
+            # Within a generation, publishing beats rejecting: the usual
+            # rejection is "I could not reach it", and someone evidently could.
+            if key not in decided and key not in venues:
+                rejected_map[key] = rejections[key]
+                rejected_order.append(key)
+
+        # A retraction removes a row; it never adds one. Marking it decided is
+        # what stops an older generation from putting it back.
+        for key in retracted - set(venue_order):
+            warnings.append("retracted %r (%s)" % (key, generation))
+
+        decided |= set(venue_order) | set(rejection_order) | retracted
+
+    venues = [published[key] for key in published_order]
+    rejected = [rejected_map[key] for key in rejected_order]
     rejected.sort(key=lambda e: (e["rejection_reason"], e["name"].lower()))
 
     with open(VENUES_PATH, encoding="utf-8") as handle:

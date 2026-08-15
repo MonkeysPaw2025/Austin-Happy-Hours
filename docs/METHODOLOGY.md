@@ -92,6 +92,14 @@ nobody opened. So it may carry a venue into the guide, and it may never make one
 `verified` — `scripts/validate.py` enforces that directly, and `scripts/selftest.py`
 asserts the enforcement.
 
+**The re-run tested that cap and it held.** Of the ten venues carried by tier S, five did
+not survive contact with their own live pages. Uchi is the cleanest case: the tier S
+snippet described a "Sake Social" that no longer appears anywhere on the site, while the
+current page carries a structured `happy hour / every day / 4pm - 6pm` block that fails
+the cutoff. A 50% failure rate is the right order of magnitude for evidence nobody opened,
+and it is the argument for keeping tier S visible in the data rather than letting it pass
+as ordinary sourcing.
+
 One research agent pushed back on this, correctly, and the pushback shaped the final
 rule. Plain search returns a synthesized answer written across a whole mixed result set,
 so a sentence in it cannot be attributed to any particular URL — labelling that
@@ -163,7 +171,7 @@ This is not only the defensible framing, it is the more useful one. "Fourteen co
 elbow to elbow, loud enough that talking to the person next to you costs nothing" tells you
 more about whether an evening will work than any claim about who is in the room.
 
-## What this run actually achieved, and where it stopped
+## What the first run achieved, and where it stopped
 
 Honest accounting, because the numbers are the point:
 
@@ -183,15 +191,88 @@ around: an absence of evidence quietly becoming a statement of fact.
 
 Two things ran out before the work did. Network access was never available, and the
 session's 200-call web search budget was exhausted while several districts still had
-untested candidates. Those candidates are in `data/rejected.json` under
-`unverifiable_source`, with notes distinguishing "we checked and it fails" from "we never
-got to it" — the two must not be confused on a re-run.
+untested candidates.
 
-Highest-value unfinished leads, roughly in order: Fairmont's Rules & Regs (its Thursday
-to Sunday days already clear the filter, but no times were recoverable), Péché (an
-all-night Sunday window, traceable only to aggregators so far), Jupiter Supper Club (a
-Friday and Saturday midnight-to-2am menu that may or may not be separable from a ticketed
-jazz set), J-Prime on Brazos, Soto on South Lamar, and Winebelly.
+## The re-run
+
+The second run had an egress allowlist and could open pages. Seven agents ran: three
+re-verifying the ten published venues, four closing out the untested candidates by
+district, plus a directory sweep. Re-verification agents were briefed to **falsify**,
+with a clean kill framed as a successful outcome, because the previous run's records are
+a hypothesis to test rather than a result to confirm.
+
+| | First run | Re-run |
+| --- | --- | --- |
+| Venues screened | 125 | 146 |
+| Published | 10 | 11 |
+| Confirmed by a directly-opened page | **0** | **8** |
+| Rejected with a substantive reason | 69 | 117 |
+| Rejected as unreachable or untested | 46 | 18 |
+
+**Five of the original ten died**, every one of them at exactly the point its
+`verification_notes` had flagged as unresolved — which is the strongest available
+evidence that recording doubts precisely is worth the effort. Uchi and Arriba Abajo
+failed on the 18:00 cutoff, The Driskill Bar and Otopia had discontinued the offer, and
+Kalimotxo could not be raised above a page-title fragment in two attempts.
+
+Three findings generalise beyond the venues involved:
+
+- **A renamed happy hour looks exactly like a discontinued one.** Geraldine's page no
+  longer contains the string "happy" anywhere; the offer had been renamed "Dinner Before
+  Dark" and moved into the hotel's events system, where it is confirmed daily 5:00–6:30pm
+  on two pages. An agent that stopped at the obvious page would have filed a false kill.
+  Absence of evidence on one page is not evidence of absence.
+- **The thirty-minute end time decides most entries.** Uchi (4–6pm), Soto (all three
+  weekend windows ending at 18:00), Rules & Regs (5–6pm), Olive & June, Bufalina and Dai
+  Due all failed on it. It is the single highest-yield thing to check first.
+- **Stale first-party text is worse than none.** Rules & Regs' "Thursday through Sunday"
+  — which would have qualified — traces to the hotel's own blog post stamped 2024-01-08,
+  contradicted by two live pages. First-party is a claim about *authorship*, not currency.
+
+### What the re-run could not fix
+
+The binding constraint moved from search budget to the allowlist. It was assembled from
+the first run's candidate set, so a venue that run never named has no entry and is
+unreachable by construction. The directory sweep found eleven in-scope candidates the
+first run never named — headed by Devil May Care on West 6th, whose Thursday-to-Saturday
+5–6:30pm window would qualify on two days — and **not one could be confirmed**, because
+none of their domains were listed. One district could open only two of its eight venues.
+
+Those hosts are now in `docs/network-allowlist.txt`. Closing that gap is the highest-value
+change available to a third run.
+
+Also unresolved: BarChi Sushi sits behind a Cloudflare interstitial that refused curl,
+browser-headed curl, WebFetch and its own `wp-json` endpoint, so a conflict the first run
+left open is still open. Wayback is closed as a fallback because snapshot bodies are
+served from `web.archive.org`, which was not allowlisted.
+
+Highest-value unfinished leads, roughly in order: Devil May Care, BarChi Sushi, Il Brutto
+(one fetch would settle it), Hotel San José's after-9pm courtyard window, The Dead
+Rabbit's Sunday late-night window, Bar Fino on Rainey, and Equipment Room at Hotel
+Magdalena.
+
+### Generations, and who gets to overrule whom
+
+Re-run output is written to a new directory — `research/raw2`, then `raw3` — rather than
+over the top of the last run, so what the previous run believed and on what evidence
+stays on disk. `scripts/merge_research.py` reads them newest-first, and **a newer
+generation wins outright, whether it publishes or rejects**. Without that rule a venue
+killed against its live page would be resurrected by the older snippet it was tested
+against, and the re-run could not correct anything.
+
+The coordinator's own adjudications go in a further generation rather than being edited
+into an agent's file, because rewriting agent output would destroy the record of what the
+agent found and why it decided otherwise. One venue was overturned that way. Il Brutto was
+published by its agent at `likely` on the strength of its own `/calendario` page reading
+"Sunday through Thursday from 5-7pm" — but that text was only ever seen as a search-index
+snippet, and Il Brutto's OpenTable page, which two of us opened and read, says
+"Sunday - Thursday 5-6pm". Three sources gave three different answers and the only one
+that would have published the venue was the one nobody could open, so it was rejected.
+
+Lenoir and Jeffrey's were deliberately *not* overturned on similar-looking conflicts. The
+difference is not confidence, it is tier: the sources contradicting them are editorial and
+listing text, which may never establish hours and so may raise doubt but not settle it.
+That is what `likely` and the "Call ahead first" section are for.
 
 ## Known limitations
 

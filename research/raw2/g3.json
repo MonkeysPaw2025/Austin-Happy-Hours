@@ -1,0 +1,231 @@
+{
+  "agent": "g3",
+  "scope": "East Austin (incl. holly / east-cesar-chavez / cherrywood / manor) - closing out the eight candidates the previous run left unscreened: Bufalina, Techo Mezcaleria & Agave Bar, Kemuri Tatsu-ya, Whisler's, Canje, Il Brutto, Intero, Dai Due. Plus a short sweep for any upscale East Austin room with a weekend-evening or late-night window the last run missed. Kalimotxo and Juniper deliberately not re-checked (owned by another agent).",
+  "notes": "NETWORK REALITY. The allowlist is narrower than this territory needs. Of the eight assigned venues only two have their own domain on it: bufalinapizza.com and kemuri-tatsuya.com, and both opened cleanly (tier A). The other six - whislersatx.com, canjeatx.com, ilbruttoaustin.com, interorestaurant.com (NOT interoatx.com, which does not exist), daidue.com and Techo's site - all return 000 to curl and EGRESS_BLOCKED to WebFetch. web.archive.org is blocked too (archive.org's availability API answers, but every snapshot body lives on web.archive.org), so the Wayback fallback is closed. Toast and Tock return 403 to both curl and WebFetch; Resy renders nothing without JS; Instagram is login-walled (0 occurrences of 'happy' in 600KB of markup) and Facebook serves a login screen. OpenTable is blocked to curl but WebFetch DOES render it - that is the one reservation-platform route that works, and it is what broke the Il Brutto question open.\n\nTHE ONE PUBLISHABLE FIND: Il Brutto, on Sunday. It is also the one judgment call the coordinator should look at directly. The venue's own /calendario page (titled 'Events + Happy Hour') is indexed as 'Sun-Thurs, 5-7p and Fri-Sat, 4-6p' - that reading was returned consistently across three separate searches, and under it Sunday 17:00-19:00 clears 18:00 and qualifies. But Il Brutto's own OpenTable page, which I opened and read directly, says 'Sunday - Thursday 5-6pm Friday - Saturday 4-5pm', under which NOTHING qualifies (Sunday would end at exactly 18:00). A third source (atxfyi) says 'daily 4:00pm to 6:00pm'; a fourth (do512's weekly listing) is titled 'Happy Hour 5-7pm: Half-Off Full Drink Menu'. Three of the four end at or before 18:00 by the clock but only one of them - the OpenTable one - is something I read directly, and per docs/METHODOLOGY.md an OpenTable listing is tier B and may not establish hours. I have published Il Brutto at confidence 'likely' with the conflict stated verbatim in verification_notes, because tier S first-party text does establish hours and the 'call ahead' section exists for exactly this. If the coordinator would rather be strict, the clean alternative is to move it to rejected as afternoon_only citing the OpenTable text - I would not argue. Anyone who later gets ilbruttoaustin.com/calendario to open should treat that page as decisive either way.\n\nTWO CALIBER KILLS, both deliberate. Whisler's and Techo are both rejected not_upscale rather than on hours, because in both cases the hours were unreachable but the caliber question answers itself and is not going to change. Whisler's: The Infatuation reviewed it and left it UNRATED, and their own explainer says 'We only rate spots where you can eat a full meal' - the food is a burger from the Golden Tiger pop-up on the patio. Techo: Time Out describes a small rooftop mezcal bar over Mi Madre's at 'price 2 of 4' with no kitchen at all ('If you find yourself waiting for a table, grab a taco downstairs') and $5-$7 drink specials. Both are good bars. Neither is a 'serious cocktail bar with real food'. Note that under the aggregator hours both would have PASSED the day/time filter (Techo Sun all day + Fri 5-7pm; Whisler's Fri 4-7pm), so these are not hours failures dressed up - they are caliber failures, and they are the reason no further work on their hours is warranted.\n\nBUFALINA IS SETTLED, and it fails. The previous run was right that a happy hour exists and right to be suspicious of the 6:00pm detail. I opened the site directly: 'Please note: we do not accept reservations during happy hour. The earliest reservation time is 6:00pm.' That sentence is a first-party CEILING - the happy hour cannot extend past 6:00pm or the reservation floor would collide with it. No page on the site publishes the range itself (/happy-hour and /menu are 404, /faq/ and /reservations/ render as 0 bytes of getbento JS, the E Cesar Chavez menu has no happy hour block at all - only the out-of-scope Burnet Rd menu even says the words), and aggregators converge on 4-5:30pm daily. 4-5:30 fails; 4-6 fails at exactly the cutoff. There is no version of this that qualifies, so it does not need another look.\n\nKEMURI IS A CLEAN TIER-A NEGATIVE. I opened the home page, /menu-1 (the complete food, cocktail, beer and sake menu), /location-hours, /story and /events. The string 'happy' does not appear anywhere on any of them. The last run's guess was right: no happy hour exists. This one is done and should not be re-queued.\n\nSWEEP RESULT: nothing further qualifies. atxfyi.com/east-austin-happy-hour-guide (allowlisted, opened directly) enumerates 28 East Austin happy hours, which is the most complete list of the territory I found. Cross-referencing it against data/rejected.json: every upscale room on it is already handled (Launderette, Suerte, Nixta, Salty Sow, Hillside Farmacy all afternoon_only; Hotel Vegas, Kinda Tropical, Revelry not_upscale; Jacoby's, De Nada out of scope). The entries with genuinely qualifying windows that the guide has never seen - Lou's (daily 9-10pm), Volstead Lounge (daily 5-7pm), The Cavalier (daily 3-7pm, to 10pm Sun), The Wheel, Haymaker, Sour Duck - are all casual neighborhood bars and none clears the caliber bar. The only new name worth recording is Colleen's Kitchen, whose 2:30-6:30pm daily window does clear 18:00, but it is at 1911 Aldrich St in Mueller (78723), outside central Austin, and is described as casual-elegant Southern; it is in rejected as out_of_scope_area. I did not pad this list.",
+  "venues": [
+    {
+      "id": "il-brutto",
+      "name": "Il Brutto",
+      "neighborhood": "east-austin",
+      "category": "chef-driven",
+      "address": {
+        "street": "1601 E 6th St",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78702"
+      },
+      "cuisine": [
+        "italian",
+        "handmade pasta",
+        "wood-fired pizza"
+      ],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {
+          "day": "sun",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "The only qualifying window in the week - the sole evening the happy hour reaches past 18:00, and it lands on a Sunday. Contested: Il Brutto's own OpenTable page gives Sunday as 5-6pm, under which this window would not qualify. See verification_notes."
+        },
+        {
+          "day": "mon",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "Weekday - recorded for completeness, does not qualify"
+        },
+        {
+          "day": "tue",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "Weekday - recorded for completeness, does not qualify"
+        },
+        {
+          "day": "wed",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "Weekday - recorded for completeness, does not qualify"
+        },
+        {
+          "day": "thu",
+          "start": "17:00",
+          "end": "19:00",
+          "scope": "full_room",
+          "notes": "Weekday - recorded for completeness, does not qualify. Notte Jazz runs Thursdays 7-9pm, after happy hour ends."
+        },
+        {
+          "day": "fri",
+          "start": "16:00",
+          "end": "18:00",
+          "scope": "full_room",
+          "notes": "Friday runs earlier because the kitchen opens at 4pm. Ends at exactly 18:00 and therefore does NOT qualify. OpenTable gives this as 4-5pm, which fails even harder."
+        },
+        {
+          "day": "sat",
+          "start": "16:00",
+          "end": "18:00",
+          "scope": "full_room",
+          "notes": "Ends at exactly 18:00 and therefore does NOT qualify. OpenTable gives this as 4-5pm."
+        }
+      ],
+      "hh_deal_summary": "Half off the entire drink list - every cocktail, every wine by the glass, every beer - across the whole restaurant, plus cut-price pizze and pasta if you take a seat at the bar. Sunday is the one evening it runs late enough to matter.",
+      "discounts": [
+        {
+          "category": "cocktails",
+          "detail": "50% off the full cocktail list, including the olive fat-washed gin martini and the amari selection",
+          "example_price": ""
+        },
+        {
+          "category": "wine",
+          "detail": "50% off wines by the glass from the Italian list",
+          "example_price": ""
+        },
+        {
+          "category": "beer",
+          "detail": "50% off beer",
+          "example_price": ""
+        },
+        {
+          "category": "food",
+          "detail": "Discounted pizze and pasta, bar seats only - quoted as $18 on the venue's own listing and as $15 in one search rendering",
+          "example_price": "$18"
+        }
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": {
+        "seats_estimate": null,
+        "walk_in_friendly": true,
+        "counter_dining": true,
+        "notes": "The Infatuation calls it a 'massive bar' and singles out the cocktails and amari behind it as the best reason to sit there; the food half of the happy hour is bar-only, so the bar is where the deal actually lives. I did not find a seat count from any source and have not guessed one."
+      },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": [
+          "date-night",
+          "dim-lighting",
+          "big-patio",
+          "italian",
+          "live-jazz"
+        ],
+        "crowd_profile": "The Infatuation (Nicolai McCrary, August 2023, rated 7.5) describes it as somewhere you go 'when you and your date can't decide between pizza and pasta, but still want an excuse to dress up and eat in a sleek dining room on the East Side' - 'a big restaurant that still manages to feel modern and intimate, probably due in part to a combination of dim lighting, dark wood and leather accents, and a staff that's fully clad in black uniforms', with 'a large patio built around a massive oak tree - and decked out in twinkling lights'. The room reads date-night rather than solo-counter. There is a private wine room and a covered patio in addition to the main dining room and the bar. Thursdays bring live jazz from 7-9pm, i.e. after happy hour.",
+        "noise_level": "lively",
+        "peak_times": [
+          "fri 19:00-21:00",
+          "sat 19:00-21:00",
+          "sun 17:00-19:00"
+        ]
+      },
+      "solo_friendly": {
+        "rating": 3,
+        "notes": "The bar is large, the discounted pizze and pasta are bar-only, and half-price drinks make a solo seat cheap - but this is a big date-night dining room, not a counter, and eating alone here reads as sitting at a bar rather than as the intended way to use the place. Fine for a drink and a pizza; not the Kitsu Nori experience."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "opentable",
+        "url": "https://www.opentable.com/r/il-brutto-austn"
+      },
+      "website": "https://www.ilbruttoaustin.com/",
+      "sources": [
+        {
+          "url": "https://www.ilbruttoaustin.com/calendario",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Happy hour: 1/2 off all cocktails, wine and beer Sunday through Thursday from 5-7pm and Friday-Saturday from 4-6pm; 50% off all alcoholic beverages, and $18 pizze + pasta at the bar during happy hour.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.opentable.com/r/il-brutto-austn",
+          "tier": "B",
+          "type": "listing",
+          "claim": "general",
+          "quote": "Happy Hour - 50% off alcohol / $18 Pizza + Pasta. Sunday - Thursday 5-6pm Friday - Saturday 4-5pm Enjoy 50% off all cocktails, wine and beer. Extra discounts on Pizza + Pasta when you dine at our bar.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://do512.com/events/weekly/mon/happy-hour-5-7pm-half-off-full-drink-menu",
+          "tier": "B",
+          "type": "listing",
+          "claim": "general",
+          "quote": "Happy Hour 5-7pm: Half-Off Full Drink Menu in Austin at Il Brutto",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://atxfyi.com/east-austin-happy-hour-guide",
+          "tier": "B",
+          "type": "listing",
+          "claim": "general",
+          "quote": "Il Brutto | \"daily 4:00pm to 6:00pm\"",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.theinfatuation.com/austin/reviews/il-brutto",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "It's a big restaurant that still manages to feel modern and intimate, probably due in part to a combination of dim lighting, dark wood and leather accents, and a staff that's fully clad in black uniforms. Add to that a large patio built around a massive oak tree - and decked out in twinkling lights - and you'll get the sense that this place was built for date night. ... it's the cocktails and amari behind the massive bar here that we get excited about, including an olive fat-washed gin martini, and enough vermouths, aperitifs, and digestifs to keep repeat visits interesting. Even better, show up during Happy Hour and you can grab just about anything off the drink menu for half price.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "READ THIS BEFORE GOING. What is unresolved is the end time on Sunday, and it decides whether this venue belongs in the guide at all. Two first-party-derived readings are in direct conflict and I could not open the venue's own page to settle it, because ilbruttoaustin.com is blocked by this run's egress proxy (000 to curl, EGRESS_BLOCKED to WebFetch) and web.archive.org is blocked too. (1) The venue's own 'Events + Happy Hour' page at /calendario is indexed as 'Sun-Thurs, 5-7p and Fri-Sat, 4-6p' - that phrasing, with the lowercase 'p' and the '$18 pizze + pasta' detail, came back consistently across three separate searches, and do512's weekly listing is titled 'Happy Hour 5-7pm'. Under this reading Sunday runs 17:00-19:00 and qualifies. (2) Il Brutto's own OpenTable page, which I DID open and read directly, says 'Sunday - Thursday 5-6pm Friday - Saturday 4-5pm'. Under this reading the Sunday window ends at exactly 18:00, fails the guide's evening test, and Il Brutto does not qualify at all. A third source (atxfyi) says 'daily 4:00pm to 6:00pm', a fourth pattern again. Nothing here is tier A. The entry rests on tier S, which caps it at 'likely' regardless, and the conflict above is the specific doubt. Call (512) 580-8779 and ask what time happy hour ends on Sunday before you plan an evening around it - if the answer is 6pm rather than 7pm, this venue should be dropped from the guide. Also unresolved and much less important: whether the bar food deal is $18 or $15, and whether Friday/Saturday start at 4pm (both readings agree they do, and both readings agree Fri/Sat fail).",
+      "anchor_similarity": 2,
+      "found_by": "g3"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Bufalina",
+      "neighborhood": "east-austin",
+      "rejection_reason": "afternoon_only",
+      "note": "TESTED AND FAILS - upgrade from the last run's unverifiable_source. bufalinapizza.com is on the allowlist and I opened it directly (tier A): the home page, /menus/ and /locations/ all render. The site confirms a happy hour exists and, crucially, bounds it: 'Please note: we do not accept reservations during happy hour. The earliest reservation time is 6:00pm.' That is a first-party ceiling - the happy hour cannot run past 6:00pm without colliding with the reservation floor. The site never publishes the range itself: /happy-hour and /menu are 404, /faq/ and /reservations/ return 0 bytes of unrendered getbento JS, and the 2215 E Cesar Chavez menu contains no happy hour block at all (the only page that even says the words is the out-of-scope Burnet Road / Bufalina Due menu: 'Menu for Burnet Rd. Location. Happy hour and pastas available for dine-in only'). Toast (order.toasttab.com/online/bufalina-2215-e-cesar-chavez-st) and Tock (exploretock.com/bufalina) both 403 to curl and to WebFetch; Instagram is login-walled (0 hits for 'happy' in 607KB of markup); the Wayback API reports no snapshot of a /happy-hour path. Aggregators (goldenbuzz, ultimatehappyhours, takeouttracker) converge on 4-5:30pm daily. Both candidate windows fail: 16:00-17:30 ends well before 18:00, and even the most generous reading consistent with the 6pm reservation floor, 16:00-18:00, ends at exactly 18:00, which the rules explicitly fail. There is no reading of this venue that qualifies, so it should not be re-queued. Genuinely a shame - James Beard semifinalist wine program, 500+ bottles, half-price pizza - but the window is an afternoon one."
+    },
+    {
+      "name": "Kemuri Tatsu-ya",
+      "neighborhood": "east-austin",
+      "rejection_reason": "no_weekend_hh",
+      "note": "TESTED AND FAILS, tier A negative - upgrade from the last run's unverifiable_source. kemuri-tatsuya.com is on the allowlist. I opened and read the full text of the home page, /menu-1 (the complete menu: food, cocktails, beer, sake), /location-hours, /story and /events. The string 'happy' does not occur on any of them. The correct paths are /menu-1 and /location-hours (the obvious /menu and /location-and-hours are 404s, which is probably what defeated the last run's site-scoped search). The location page publishes operating hours only: '2713 E. 2ND ST AUSTIN, TX 78702 / 5:00p - 10p | Monday - Thursday / 4:00p - 11p | Friday - Saturday / 4:00p - 10p | Sunday'. No happy hour exists here. This is the closest room in the territory to the Kitsu Nori anchor and it was worth the check, but the answer is a clean no - it does not need looking at again."
+    },
+    {
+      "name": "Techo Mezcaleria & Agave Bar",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "TESTED AND FAILS ON CALIBER, which makes the unresolved hours moot. Techo has no reachable first-party presence: it has no site on the allowlist (techoatx.com and techoaustin.com both 000), its Facebook page serves a login screen to both curl and WebFetch, Instagram is login-walled and Yelp 403s. So the aggregator claim (atxfyi, opened directly: 'Techo Mezcaleria & Agave Bar | \"tue - fri 5:00pm to 7:00pm. sun all day\"'), which would qualify on both Friday and Sunday, remains unconfirmed exactly as it was last run. But the caliber question is answerable and it settles the matter. Time Out's review (opened directly) describes a small rooftop bar above Mi Madre's at 'price 2 of 4': 'Techo is the only rooftop bar in the Cherrywood area and, though it's quite small, it packs a punch. Located above the iconic My Madres, the intimate bar heavily (but not exclusively) focuses on mezcal while also serving agave- and beer-based cocktails. ... If you find yourself waiting for a table, grab a taco downstairs.' There is no kitchen and no food program - food means walking down to the Tex-Mex restaurant below - and the happy hour pricing everyone reports is $5-$7 (micheladas, guava-agave margaritas, mezcal-ritas). That is a cheap drink special at a good neighborhood rooftop bar, not a 'serious cocktail bar with real food'. It fails the caliber bar whatever the hours turn out to be, so chasing the Sunday claim further is not worth another agent's budget."
+    },
+    {
+      "name": "Whisler's",
+      "neighborhood": "east-austin",
+      "rejection_reason": "not_upscale",
+      "note": "TESTED AND FAILS ON CALIBER. The last run flagged that the food program might be too thin; it is, and there is a citable line on it. The Infatuation reviewed Whisler's (Nicolai McCrary, April 2023) and left it UNRATED, and their own ratings explainer on that page says why: 'We only rate spots where you can eat a full meal. We won't rate a coffee shop, bar that only serves peanuts, or dessert shop.' Their description: 'It's no secret that the East Side gets busy on Friday and Saturday nights, but even the busiest bars in the area barely hold a candle to the crowds at Whisler's, home to some of the best cocktails east of I-35. Fortunately, with two full bars - plus a rooftop mezcaleria - Whisler's is equipped to handle whatever the city throws at it. It's built into an old warehouse that feels more like it belongs in Brooklyn than across from a hotel in East Austin. Grab an Old Fashioned, then make your way out to the massive patio where you can also grab an excellent burger from Golden Tiger.' Excellent cocktail bar; no kitchen of its own, food is a burger pop-up on the patio. It does not clear 'serious cocktail bar with real food'. Separately, the hours could not be established either: whislersatx.com is blocked by this run's egress proxy (000 to curl, EGRESS_BLOCKED to WebFetch) and the aggregators disagree three ways - atxfyi (opened directly) says 'mon - fri 4:00pm to 7:00pm. sat & sun 2:00pm to 5:00pm', totalhappyhour says 4:30-7pm Mon-Fri plus a 7-9pm daily drinks window, others say 4-7pm. The Friday 4-7pm and the daily 7-9pm claims would both qualify on days and time, so this is not an hours failure dressed up as a caliber one - it is a caliber call made honestly, and it is the reason the hours do not need chasing."
+    },
+    {
+      "name": "Canje",
+      "neighborhood": "east-austin",
+      "rejection_reason": "unverifiable_source",
+      "note": "COULD NOT REACH - but the search is now exhausted rather than merely unstarted, which is the change from last run. What I tried: canjeatx.com and www.canjeatx.com both return 000 to curl (not on the allowlist) and the domain is refused by WebFetch; Canje's Toast ordering page (toasttab.com/local/order/canjeatx/r-fc84906d-a7d6-4456-9ed2-b7ceed2e8609) 403s to both curl and WebFetch; its Resy page renders no text without JS and WebFetch confirms the body is empty; opentable.com/r/canje-austin returns 000 to curl; Instagram is login-walled. A domain-restricted search of canjeatx.com surfaces /reservations and /about but no happy hour page of any kind. The strongest negative evidence is indirect but real: atxfyi.com's East Austin happy hour guide, which I opened directly and which enumerates 28 East Austin happy hours in this exact territory, does not list Canje at all. One food blog (atasteofkoko) asserts deals - '$5 select appetizers, $2 off house cocktails & wines by the glass, $1 off all drafts' - with no days and no times attached, which is the same shape of evidence the last run found. So: a happy hour may exist, no source anywhere gives a schedule for it, and nothing first-party is reachable from this environment. Not published. Worth one more try only if a future run's allowlist includes canjeatx.com or Toast stops 403ing; otherwise this is a phone call, not a research task. Caliber is not the problem - chef-driven modern Caribbean, open to midnight Thu-Sat, it would be a good entry if the hours existed."
+    },
+    {
+      "name": "Intero",
+      "neighborhood": "east-austin",
+      "rejection_reason": "no_weekend_hh",
+      "note": "TESTED AND FAILS on days. First, a correction the last run should have had: Intero's domain is interorestaurant.com, not interoatx.com. It is not on the allowlist either way (000 to curl, refused by WebFetch), so no tier A. Every source that gives a schedule agrees on the same weekday-only pattern: atxfyi.com's East Austin guide, which I opened directly, lists 'Intero | \"tue, wed, & th 5:00pm to 6:30pm\"', and a search across listings independently returns 'happy hour is available Tuesday, Wednesday & Thursday from 5pm-6:30pm with $2 off all pizzas, small plates, craft cocktails & wines by the glass'. Tuesday through Thursday contains no Friday, Saturday or Sunday, so the venue fails the weekend test outright and the 18:30 end time never comes into play. The last run predicted this would be a clean weekday-only fail and it is. Address is 2612 E Cesar Chavez St (78702); caliber would have been fine - chef-driven farm-to-table Italian, handmade pasta - but the days are wrong and no plausible correction rescues it."
+    },
+    {
+      "name": "Dai Due",
+      "neighborhood": "east-austin",
+      "rejection_reason": "no_weekend_hh",
+      "note": "TESTED AND FAILS under every reading available. daidue.com is not on the allowlist (000 to curl, refused by WebFetch) and a domain-restricted search of daidue.com returns no happy hour page at all - only /hours-location, which gives dining hours (Sunday 10am-3pm and 5pm-10pm) and no happy hour. Two third-party schedules exist and they disagree about Sunday, but both fail: austinhappyhourlist gives 'Tuesday through Thursday 5pm-6:30pm', which is weekday-only and fails on days; and the guide the last run saw gives Tue-Thu plus Sunday 5PM-6PM, where the Sunday window ends at exactly 18:00 and fails the evening test by the rules' explicit wording. atxfyi.com's 28-venue East Austin happy hour guide, opened directly, does not list Dai Due at all, which is mild further evidence that no publicised happy hour is running. So the venue fails on days under the more recent reading and on time under the older one, and there is no third possibility on the table. Caliber was never the issue - James Beard-winning butcher shop and supper club at 2406 Manor Rd - but it does not belong in this guide. Kill it cleanly, as instructed."
+    },
+    {
+      "name": "Colleen's Kitchen",
+      "neighborhood": "east-austin",
+      "rejection_reason": "out_of_scope_area",
+      "note": "NEW - surfaced by the sweep, not on any previous list. atxfyi's East Austin happy hour guide gives 'Colleen's Kitchen | \"daily 2:30pm to 6:30pm\"', and a daily window ending at 18:30 would clear the evening test on Friday, Saturday and Sunday, so it was worth checking. It fails on geography: the address is 1911 Aldrich St, Ste 100, Austin, TX 78723, which is Mueller - outside the central Austin scope this guide draws, and materially further out than the Manor Rd / E 6th / E Cesar Chavez spine the rest of the East Austin entries sit on. Caliber is also marginal: it is described as casual-elegant Southern (shrimp and grits, fried green tomatoes, biscuits) rather than chef-driven or fine dining. Recorded so a future sweep does not spend budget rediscovering it."
+    }
+  ]
+}

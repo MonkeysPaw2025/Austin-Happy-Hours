@@ -11,6 +11,7 @@ tooling problem -- which is the whole point of running it first.
 import copy
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -19,6 +20,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rules      # noqa: E402
 import validate   # noqa: E402
 import generate_guide  # noqa: E402
+import merge_research  # noqa: E402
+import build_page  # noqa: E402
 
 TODAY = "2026-08-15"
 
@@ -122,6 +125,59 @@ def mutate(**changes):
     venue = copy.deepcopy(VALID_VENUE)
     venue.update(changes)
     return venue
+
+
+def run_merge(generations):
+    """Run the merge over a synthetic set of generation directories.
+
+    `generations` maps a directory name ("raw", "raw2") to a mapping of raw
+    filename to payload. Returns (venues, rejected) as the merge would have
+    written them. Nothing in the real repo is touched.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        research = os.path.join(tmp, "research")
+        for generation, files in generations.items():
+            directory = os.path.join(research, generation)
+            os.makedirs(directory)
+            for filename, payload in files.items():
+                with open(os.path.join(directory, filename), "w", encoding="utf-8") as handle:
+                    json.dump(payload, handle)
+
+        data = os.path.join(tmp, "data")
+        os.makedirs(data)
+        venues_path = os.path.join(data, "venues.json")
+        rejected_path = os.path.join(data, "rejected.json")
+        with open(venues_path, "w", encoding="utf-8") as handle:
+            json.dump({"schema_version": rules.SCHEMA_VERSION, "venues": []}, handle)
+        with open(rejected_path, "w", encoding="utf-8") as handle:
+            json.dump({"rejected": []}, handle)
+
+        saved = (merge_research.RESEARCH_DIR, merge_research.VENUES_PATH,
+                 merge_research.REJECTED_PATH)
+        merge_research.RESEARCH_DIR = research
+        merge_research.VENUES_PATH = venues_path
+        merge_research.REJECTED_PATH = rejected_path
+        try:
+            stdout = sys.stdout
+            sys.stdout = open(os.devnull, "w", encoding="utf-8")
+            try:
+                merge_research.main()
+            finally:
+                sys.stdout.close()
+                sys.stdout = stdout
+            with open(venues_path, encoding="utf-8") as handle:
+                venues = json.load(handle)["venues"]
+            with open(rejected_path, encoding="utf-8") as handle:
+                rejected = json.load(handle)["rejected"]
+        finally:
+            (merge_research.RESEARCH_DIR, merge_research.VENUES_PATH,
+             merge_research.REJECTED_PATH) = saved
+    return venues, rejected
+
+
+def drop(name, reason="no_weekend_hh", note="Tested against the live page; no weekend window."):
+    return {"name": name, "neighborhood": "south-lamar",
+            "rejection_reason": reason, "note": note}
 
 
 def main():
@@ -235,6 +291,109 @@ def main():
             {"day": "sat", "start": "25:00", "end": "19:00", "scope": "bar", "notes": ""},
         ]),
         "24-hour HH:MM")
+
+    print("\n-- merge generation precedence --")
+    # The rule a re-run depends on: a venue killed by an agent that opened the
+    # live page must not be resurrected by the older record it was testing.
+    venues, rejected = run_merge({
+        "raw": {"a1.json": {"venues": [copy.deepcopy(VALID_VENUE)]}},
+        "raw2": {"v1.json": {"rejected": [drop("Example Bar", "hh_discontinued",
+                                               "Live page no longer lists a happy hour.")]}},
+    })
+    expect("a newer generation's rejection unpublishes an older venue",
+           not venues and [e["name"] for e in rejected] == ["Example Bar"])
+    expect("and it keeps the newer reason, not the older silence",
+           rejected and rejected[0]["rejection_reason"] == "hh_discontinued")
+
+    older = mutate(sources=[dict(VALID_VENUE["sources"][0], tier="S")],
+                   confidence="likely", verification_notes="Snippet only.")
+    venues, _ = run_merge({
+        "raw": {"a1.json": {"venues": [older]}},
+        "raw2": {"v1.json": {"venues": [copy.deepcopy(VALID_VENUE)]}},
+    })
+    expect("a newer generation's record replaces the older one wholesale",
+           len(venues) == 1 and venues[0]["confidence"] == "verified"
+           and venues[0]["found_by"] == "v1")
+
+    venues, rejected = run_merge({
+        "raw": {"a1.json": {"rejected": [drop("Old Kill", "permanently_closed", "Closed in 2024.")]}},
+        "raw2": {"v1.json": {"venues": [copy.deepcopy(VALID_VENUE)]}},
+    })
+    expect("an older rejection survives when nothing newer reopens it",
+           [e["name"] for e in rejected] == ["Old Kill"] and len(venues) == 1)
+
+    venues, rejected = run_merge({
+        "raw2": {
+            "g1.json": {"rejected": [drop("Example Bar", "unverifiable_source",
+                                          "Could not reach the site.")]},
+            "v1.json": {"venues": [copy.deepcopy(VALID_VENUE)]},
+        },
+    })
+    expect("within one generation, publishing still beats 'could not reach it'",
+           len(venues) == 1 and not rejected)
+
+    # Retraction is for rows that were never findings -- the first run filed a
+    # coordination placeholder as an out_of_scope_area rejection.
+    venues, rejected = run_merge({
+        "raw": {"a1.json": {"rejected": [drop("Placeholder Row", "out_of_scope_area",
+                                              "Assigned to another agent.")]}},
+        "raw2": {"c0.json": {"retracted": ["Placeholder Row"]}},
+    })
+    expect("a newer generation can retract a row entirely", not rejected and not venues)
+
+    venues, rejected = run_merge({
+        "raw2": {"c0.json": {"retracted": ["Example Bar"],
+                             "venues": [copy.deepcopy(VALID_VENUE)]}},
+    })
+    expect("retraction never publishes, and loses to a venue in its own generation",
+           len(venues) == 1 and not rejected)
+
+    print("\n-- the page's claim about its own evidence --")
+    # The web page shipped "None of this is confirmed yet" over eight confirmed
+    # venues. These pin the banner to the data so it cannot happen again.
+    def page(venues, rejected=None):
+        payload = {"schema_version": rules.SCHEMA_VERSION, "anchor_venue": "Example Bar",
+                   "venues": venues}
+        return build_page.build_html(payload, rejected if rejected is not None else [])
+
+    tier_a = copy.deepcopy(VALID_VENUE)
+    tier_s = mutate(
+        id="second-bar", name="Second Bar",
+        sources=[dict(VALID_VENUE["sources"][0], tier="S",
+                      url="https://secondbar.com/happy-hour")],
+        website="https://secondbar.com",
+        confidence="likely", verification_notes="Search-index snippet only.")
+    likely_a = mutate(
+        id="third-bar", name="Third Bar", website="https://thirdbar.com",
+        sources=[dict(VALID_VENUE["sources"][0], tier="A",
+                      url="https://thirdbar.com/happy-hour")],
+        confidence="likely", verification_notes="Opened, but the start time conflicts.")
+
+    expect("all-verified data says so",
+           'class="state all"' in page([tier_a]))
+    expect("mixed data reports the split, not a blanket claim",
+           'class="state mixed"' in page([tier_a, tier_s]))
+    expect("nothing-verified data falls back to the caveat",
+           'class="state none"' in page([tier_s]))
+    expect("a tier-S-only run may say no page could be opened",
+           "No restaurant website could be opened" in page([tier_s]))
+    expect("but a run holding tier A evidence may NOT say that",
+           "No restaurant website could be opened" not in page([likely_a]))
+    def text(html):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html))
+
+    expect("counts agree with the verb when exactly one venue is confirmed",
+           "1 of these 2 is confirmed" in text(page([tier_a, tier_s])))
+    second_verified = mutate(
+        id="fourth-bar", name="Fourth Bar", website="https://fourthbar.com",
+        sources=[dict(VALID_VENUE["sources"][0], url="https://fourthbar.com/happy-hour")])
+    expect("and when more than one is",
+           "2 of these 3 are confirmed" in text(page([tier_a, second_verified, tier_s])))
+    expect("an empty rejected list does not crash the build",
+           "What got dropped" not in page([tier_a], rejected=[]))
+    expect("every published venue is badged with its confidence",
+           page([tier_a, tier_s]).count("badge conf") == 1
+           and page([tier_a, tier_s]).count("badge call") == 1)
 
     print("\n-- duplicate detection --")
     CHECKS_BEFORE = CHECKS

@@ -1,33 +1,36 @@
 <title>After Six Austin</title>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="11 upscale Austin happy hours still running on a Friday, Saturday or Sunday evening - 8 confirmed against a page we opened, 3 to call ahead.">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 /* Light palette is the complete set; dark redefines only these tokens, in both
    the un-stamped prefers-color-scheme state and the explicitly stamped one. */
 :root{
   --ground:#EFF0F5; --card:#FFFFFF; --raised:#E4E6EF;
-  --ink:#161A28; --muted:#5D6480; --faint:#8E94AC;
-  --line:#D5D8E4; --gold:#8A6516; --gold-soft:#EFE2C4;
+  --ink:#161A28; --muted:#5D6480; --faint:#646B89;
+  --line:#D5D8E4; --line-strong:#80869E; --gold:#8A6516; --gold-soft:#EFE2C4;
   --late:#5B3FA8; --late-soft:#E7E0F7; --flag:#9A4A32; --flag-soft:#F6E3DD;
   --shadow:0 1px 2px rgba(22,26,40,.06),0 4px 14px rgba(22,26,40,.05);
+  --stick:9rem;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --ground:#0C0F1A; --card:#151A2B; --raised:#1F2539;
-    --ink:#E9EBF3; --muted:#9AA1BC; --faint:#6C7391;
-    --line:#272D44; --gold:#D9A94B; --gold-soft:#3A2E12;
+    --ink:#E9EBF3; --muted:#9AA1BC; --faint:#949BB8;
+    --line:#272D44; --line-strong:#666E90; --gold:#D9A94B; --gold-soft:#3A2E12;
     --late:#B49CF5; --late-soft:#291F46; --flag:#E29277; --flag-soft:#3A211A;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
   }
 }
 :root[data-theme="dark"]{
   --ground:#0C0F1A; --card:#151A2B; --raised:#1F2539;
-  --ink:#E9EBF3; --muted:#9AA1BC; --faint:#6C7391;
-  --line:#272D44; --gold:#D9A94B; --gold-soft:#3A2E12;
+  --ink:#E9EBF3; --muted:#9AA1BC; --faint:#949BB8;
+  --line:#272D44; --line-strong:#666E90; --gold:#D9A94B; --gold-soft:#3A2E12;
   --late:#B49CF5; --late-soft:#291F46; --flag:#E29277; --flag-soft:#3A211A;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
 }
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
 body{
   margin:0; background:var(--ground); color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -44,11 +47,16 @@ header{padding:2.5rem 0 1.25rem}
 .count{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
 
-/* The one loud thing on the page: nothing here is confirmed. */
-.flag{background:var(--flag-soft);border:1px solid var(--flag);
-  border-radius:.6rem;padding:.9rem 1rem;margin:1.5rem 0 0;font-size:.92rem}
-.flag strong{color:var(--flag)}
-.flag p{margin:.4rem 0 0;color:var(--ink)}
+/* The run-level evidence banner. The alarm palette is reserved for genuine
+   doubt: the caveat state and the unresolved note on a call-ahead card. */
+.state{border-radius:.6rem;padding:.9rem 1rem;margin:1.5rem 0 0;font-size:.92rem;
+  border:1px solid var(--line)}
+.state p{margin:.4rem 0 0;color:var(--ink)}
+.state.mixed{background:var(--gold-soft);border-color:var(--gold)}
+.state.mixed strong{color:var(--ink)}
+.state.none{background:var(--flag-soft);border-color:var(--flag)}
+.state.none strong{color:var(--flag)}
+.state.all{background:var(--raised);border-color:var(--line)}
 
 .filters{position:sticky;top:0;z-index:5;background:var(--ground);
   padding:.9rem 0 .7rem;margin:1.6rem 0 0;border-bottom:1px solid var(--line)}
@@ -57,20 +65,27 @@ header{padding:2.5rem 0 1.25rem}
 .flabel{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--faint);font-weight:600;margin-right:.15rem;min-width:4.2rem}
 .chip{font:inherit;font-size:.83rem;padding:.3rem .7rem;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border:1px solid var(--line-strong);background:var(--card);color:var(--muted);
   cursor:pointer;transition:background .12s,color .12s,border-color .12s}
 .chip:hover{border-color:var(--gold);color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--ground);
   border-color:var(--ink)}
 .chip.late[aria-pressed="true"]{background:var(--late);border-color:var(--late);
   color:var(--card)}
-.chip:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chip:focus-visible,a:focus-visible,summary:focus-visible{
+  outline:2px solid var(--gold);outline-offset:2px}
 
 .tally{font-size:.8rem;color:var(--faint);margin:.9rem 0 0;
   font-variant-numeric:tabular-nums}
+.group{margin:1.6rem 0 0}
+.group[hidden]{display:none}
+.ghead{margin:0 0 .2rem}
+.gtitle{font-size:1.05rem;letter-spacing:.01em}
+.gsub{font-size:.8rem;color:var(--muted);margin:.15rem 0 0;max-width:34rem}
+.gempty{font-size:.8rem;color:var(--faint);margin:.7rem 0 0;font-style:italic}
 .cards{display:flex;flex-direction:column;gap:1rem;margin:1rem 0 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:.75rem;
-  padding:1.1rem;box-shadow:var(--shadow)}
+  padding:1.1rem;box-shadow:var(--shadow);scroll-margin-top:var(--stick)}
 .card[hidden]{display:none}
 .chead{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem}
 .cname{font-family:ui-serif,Georgia,"Times New Roman",serif;font-size:1.3rem;
@@ -82,44 +97,66 @@ header{padding:2.5rem 0 1.25rem}
   text-transform:uppercase;font-weight:700;padding:.15rem .45rem;
   border-radius:.3rem;background:var(--late-soft);color:var(--late);
   margin-left:.4rem;vertical-align:.08em}
+/* Both confidences are badged. Badging only the doubtful ones would make
+   absence-of-warning the signal for confirmed, which is the inference this
+   whole guide is built to avoid. */
+.badge.conf{background:transparent;color:var(--muted);
+  border:1px solid var(--line-strong)}
+.badge.call{background:var(--flag);color:var(--card)}
 
 /* The time axis: 4pm to midnight, so you see at a glance which rooms are
-   early-evening and which are genuinely late. */
+   early-evening and which are genuinely late. The day sits in its own gutter
+   column rather than on top of the bar, where an early window would bury it. */
 .axis{margin:1rem 0 .2rem}
 .ticks{position:relative;height:1rem;font-family:ui-monospace,Menlo,monospace;
-  font-size:.62rem;color:var(--faint)}
+  font-size:.62rem;color:var(--faint);margin-left:2.6rem}
 .tick{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.track{position:relative;height:1.55rem;margin:.1rem 0;
-  background:var(--raised);border-radius:.28rem;overflow:hidden}
+.track{display:grid;grid-template-columns:2.6rem 1fr;align-items:center;
+  margin:.1rem 0}
 .track+.track{margin-top:.28rem}
+.rail{position:relative;height:1.55rem;background:var(--raised);
+  border-radius:.28rem;overflow:hidden}
 .bar{position:absolute;top:0;bottom:0;background:var(--gold);
-  border-radius:.28rem;display:flex;align-items:center;justify-content:center}
+  border-radius:.28rem;display:flex;align-items:center;justify-content:center;
+  overflow:hidden}
 .bar.islate{background:var(--late)}
-.daytag{position:absolute;left:.4rem;top:0;bottom:0;display:flex;
-  align-items:center;font-family:ui-monospace,Menlo,monospace;font-size:.66rem;
-  font-weight:700;color:var(--faint);letter-spacing:.06em;z-index:1}
+.bar.spills{border-top-right-radius:0;border-bottom-right-radius:0}
+.daytag{font-family:ui-monospace,Menlo,monospace;font-size:.66rem;
+  font-weight:700;color:var(--muted);letter-spacing:.06em}
 .wlabel{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:600;
-  color:var(--card);white-space:nowrap;padding:0 .3rem}
+  color:var(--card);white-space:nowrap;padding:0 .3rem;
+  min-width:0;overflow:hidden;text-overflow:ellipsis}
 .axisnote{font-size:.68rem;color:var(--faint);margin:.35rem 0 0;
   font-family:ui-monospace,Menlo,monospace}
+@media (max-width:34rem){.wlabel{display:none}}
 
 .summary{margin:.9rem 0 0;font-size:.95rem}
+/* A call-ahead card states its doubt above the fold, never behind a click:
+   people read cards and skip disclosures. */
+.doubt{background:var(--flag-soft);border-left:3px solid var(--flag);
+  padding:.55rem .7rem;border-radius:.25rem;margin:.75rem 0 0;font-size:.86rem}
+.doubt>p{margin:0}
+.doubt details{margin:.4rem 0 0;border:0;padding:0}
+.doubt summary{font-size:.78rem}
 .facts{display:flex;flex-wrap:wrap;gap:.3rem;margin:.75rem 0 0;padding:0;list-style:none}
 .facts li{font-size:.74rem;color:var(--muted);background:var(--raised);
   padding:.16rem .5rem;border-radius:.3rem}
 .solo{margin:.75rem 0 0;font-size:.84rem;color:var(--muted)}
 .solo b{color:var(--gold);font-family:ui-monospace,Menlo,monospace}
 details{margin:.8rem 0 0;border-top:1px solid var(--line);padding-top:.7rem}
-summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:600}
+summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:600;
+  scroll-margin-top:var(--stick)}
 summary::marker{color:var(--faint)}
 details p{font-size:.86rem;color:var(--muted);margin:.6rem 0 0}
-.unres{background:var(--flag-soft);border-left:3px solid var(--flag);
+.vnote{background:var(--raised);border-left:3px solid var(--line-strong);
   padding:.55rem .7rem;border-radius:.25rem}
 .links{margin:.7rem 0 0;font-size:.76rem;color:var(--faint);
   display:flex;flex-wrap:wrap;gap:.5rem}
+.links a{scroll-margin-top:var(--stick)}
 a{color:var(--gold)}
 .empty{text-align:center;color:var(--muted);padding:2.5rem 1rem;
   border:1px dashed var(--line);border-radius:.75rem;margin-top:1rem}
+.empty[hidden]{display:none}
 footer{margin:3rem 0 0;padding-top:1.4rem;border-top:1px solid var(--line);
   font-size:.8rem;color:var(--faint)}
 footer h2{font-size:1rem;margin:0 0 .5rem;color:var(--ink)}
@@ -128,282 +165,352 @@ footer p{margin:.5rem 0 0}
   padding:0;list-style:none}
 .dropped li{break-inside:avoid;margin:0 0 .18rem}
 @media (max-width:30rem){.dropped{columns:1}.flabel{min-width:100%}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;
+  animation-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-<div class="wrap">
+<div class="wrap" lang="en">
 <header>
   <p class="eyebrow">Friday &middot; Saturday &middot; Sunday</p>
   <h1>Happy hours still running after six</h1>
   <p class="lede">Most Austin happy hours are Monday to Thursday and finished by 6pm.
-  These <span class="count">10</span> are upscale rooms whose window is still open on a
-  weekend evening &mdash; screened out of <span class="count">115</span> venues.</p>
-  <div class="flag">
-    <strong>None of this is confirmed yet.</strong>
-    <p>No restaurant website could be opened directly during this research, so every
-    entry is each venue&rsquo;s own published wording as returned by a search index &mdash;
-    real, but of unknown age. Phone the bar before you make the trip. Each card says
-    exactly what is unresolved about it.</p>
+  These <span class="count">11</span> are upscale rooms whose window is still open on a
+  weekend evening &mdash; screened out of <span class="count">146</span> venues.</p>
+  <div class="state mixed">
+    <strong><span class="count">8</span> of these <span class="count">11</span> are confirmed.</strong>
+    <p>Their hours were read off a page we opened ourselves and stored with the wording
+    they came from. The other <span class="count">3</span> are marked
+    <em>call ahead</em>: they look right, but something could not be pinned down, and each
+    one says on its card exactly what.</p>
   </div>
 </header>
 
 <div class="filters">
-  <div class="filterrow"><span class="flabel">Night</span><button class="chip" type="button" aria-pressed="false" data-kind="day" data-value="fri">Fri</button><button class="chip" type="button" aria-pressed="false" data-kind="day" data-value="sat">Sat</button><button class="chip" type="button" aria-pressed="false" data-kind="day" data-value="sun">Sun</button>
+  <div class="filterrow" role="group" aria-labelledby="f-night">
+    <span class="flabel" id="f-night">Night</span><button class="chip" type="button" aria-pressed="false" data-kind="day" data-value="fri">Fri</button><button class="chip" type="button" aria-pressed="false" data-kind="day" data-value="sat">Sat</button><button class="chip" type="button" aria-pressed="false" data-kind="day" data-value="sun">Sun</button></div>
+  <div class="filterrow" role="group" aria-labelledby="f-area">
+    <span class="flabel" id="f-area">Area</span><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="south-lamar">South Lamar &amp; Zilker</button><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="downtown">Downtown</button><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="rainey">Rainey &amp; East Cesar Chavez</button><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="south-congress">South Congress &amp; Bouldin</button><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="clarksville-west">Clarksville &amp; West Sixth</button><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="east-austin">East Austin</button></div>
+  <div class="filterrow" role="group" aria-labelledby="f-when">
+    <span class="flabel" id="f-when">When</span>
     <button class="chip late" type="button" aria-pressed="false" data-kind="late"
       data-value="1">Late only (9pm+)</button></div>
-  <div class="filterrow"><span class="flabel">Area</span><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="south-lamar">South Lamar &amp; Zilker</button><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="downtown">Downtown</button><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="rainey">Rainey &amp; East Cesar Chavez</button><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="clarksville-west">Clarksville &amp; West Sixth</button><button class="chip" type="button" aria-pressed="false" data-kind="hood" data-value="east-austin">East Austin</button></div>
 </div>
-<p class="tally" id="tally"></p>
+<noscript><style>.filters{display:none}.tally{display:none}</style></noscript>
+<p class="tally" id="tally" role="status" aria-live="polite" aria-atomic="true">Showing all 11 venues</p>
 
-<main class="cards">
-<article class="card" data-days="fri sat sun" data-hood="south-lamar" data-late="1">
+<main><section class="group" id="confirmed"><div class="ghead"><h2 class="gtitle">Confirmed</h2><p class="gsub">Hours read off a page we opened ourselves, quoted in the data.</p></div><p class="gempty" hidden>Nothing in this group matches those filters.</p><div class="cards">
+<article class="card" id="kitsu-nori" aria-labelledby="v-kitsu-nori" data-days="fri sat sun"
+  data-hood="south-lamar" data-late="1">
   <div class="chead">
     <div>
-      <div class="cname">Kitsu Nori<span class="badge">late</span></div>
-      <p class="meta">South Lamar &amp; Zilker &middot; sushi, handrolls, modern japanese &middot; 2310 S Lamar Blvd, Suite 102</p>
+      <h3 class="cname" id="v-kitsu-nori">Kitsu Nori<span class="badge conf">Confirmed</span><span class="badge">late</span></h3>
+      <p class="meta">South Lamar &amp; Zilker &middot; sushi, handrolls, modern japanese &middot; 2310 S Lamar Blvd, Suite 200</p>
     </div>
     <span class="price">$$$</span>
   </div>
   <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Fri</span><div class="bar islate" style="left:75.0%;width:12.5%"></div></div><p class="axisnote">Fri 10pm-11pm</p><div class="track"><span class="daytag">Sat</span><div class="bar islate" style="left:75.0%;width:12.5%"></div></div><p class="axisnote">Sat 10pm-11pm</p><div class="track"><span class="daytag">Sun</span><div class="bar islate" style="left:62.5%;width:12.5%"></div></div><p class="axisnote">Sun 9pm-10pm</p>
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Fri</span><div class="rail"><span class="bar islate" style="left:75.0%;width:12.5%"><span class="wlabel">10pm-11pm</span></span></div></div><div class="track"><span class="daytag">Sat</span><div class="rail"><span class="bar islate" style="left:75.0%;width:12.5%"><span class="wlabel">10pm-11pm</span></span></div></div><div class="track"><span class="daytag">Sun</span><div class="rail"><span class="bar islate" style="left:62.5%;width:12.5%"><span class="wlabel">9pm-10pm</span></span></div></div>
+    <p class="axisnote">Fri 10pm-11pm · late; Sat 10pm-11pm · late; Sun 9pm-10pm · late</p>
   </div>
-  <p class="summary">Half-price handrolls and crudos at the counter, late - a post-9pm window that runs Friday, Saturday and Sunday.</p>
+  <p class="summary">Half off handrolls and crudos at the counter, twice a day. The late window - Tuna After Dark - is the one that matters here: 9-10pm Sunday through Thursday, and 10-11pm on Friday and Saturday, which is the last hour the room is open.</p>
+  
   <ul class="facts"><li>14 bar seats</li><li>walk-ins fine</li><li>Smart casual</li><li>Bar &amp; lounge</li><li>Conversational</li></ul>
-  <p class="solo">Solo at the bar <b>5/5</b> &mdash; Counter dining is the default here, and the late window is served at the counter. The single easiest room on this list to walk into alone.</p>
+  <p class="solo">Solo at the bar <b>5/5</b> &mdash; Counter dining is the default and the late window is served at the counter. The venue's own Visit page leads with 'walk-in handroll counter'. The easiest room on this list to walk into alone.</p>
   <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>About thirty seats in total: a fourteen-seat sushi counter, a sixteen-seat dining room and a patio. The room is built around kintsugi - natural wood, dark tones and deep indigo, with live-edge tables whose cracks are filled with gold epoxy - under warm, moody, minimal lighting. The sushi bar is centre stage with sightlines to it from nearly every seat, which is what makes eating alone at the counter read as the normal thing to do rather than the consolation prize.</p>
-    <ul class="facts"><li>50% off handrolls and crudos</li><li>red and white by the glass ($7)</li><li>house cocktails ($10)</li><li>miso soup $2, edamame $2, sunomono $5 (Tuna Time window) ($2)</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> The exact Friday and Saturday times are the least certain thing in this record. Three independent searches of the venue's own site and Instagram agree that a late 'Tuna After Dark' window exists and runs on weekend days, but they disagree on its hours: one rendering gives 10-11pm on Fri/Sat, another gives 9-10pm every day, a third gives 10pm-midnight. What carries this entry is the convergence, not any single quote - every variant starts at or after 9pm, so the venue qualifies under all of them and only the precise end time is open. No page could be opened directly, because this environment blocked all outbound HTTPS except GitHub. Ring the counter and ask what time Tuna After Dark starts on the night you are going. The 4-5:30pm Tuna Time does not qualify and is recorded only for completeness.</p>
-    <div class="links"><a href="https://kitsunori.com/">Website</a><a href="https://kitsunori.com/">hours</a><a href="https://www.theinfatuation.com/austin/reviews/kitsu-nori">scene</a><a href="https://kitsunori.com/page/happy-hour-menu">hours</a><a href="https://www.instagram.com/p/DZsjzxNnCfD/">general</a><a href="https://communityimpact.com/austin/south-central-austin/dining/2025/12/11/kitsu-nori-to-bring-handrolls-and-sushi-to-south-lamar-in-austin/">scene</a>
-      <span>checked 2026-08-15</span></div>
+    <summary>Kitsu Nori &mdash; the room, and how the hours were checked</summary>
+    <p>A small room built around a sushi counter that is deliberately centre stage - the venue's own Visit page calls it a 'walk-in handroll counter' with a patio, open seven days. The Infatuation (April 2026, rated 8.2) describes it as 'a small space' with 'a dramatic sushi bar center stage', and notes that 'no matter where you sit, you'll get a great view of the headliners'. That sightline is the thing that makes eating alone at the counter read as the normal move rather than the consolation prize. Kintsugi is the design motif: natural wood, dark tones and deep indigo under warm, minimal lighting. Roughly thirty seats in total across the counter, the dining room and the patio.</p>
+    <ul class="facts"><li>50% off handrolls, excluding A5, caviar, lobster and uni handrolls</li><li>50% off crudos - tuna, salmon and yellowtail</li><li>50% off frozens; house cocktails ($10)</li><li>red and white by the glass ($7)</li><li>miso soup $2, sunomono $5 ($2)</li></ul>
+    <p class="vnote"><strong>How this was checked:</strong> Upgraded from 'likely'. The previous record could not open any page and rested on three conflicting search renderings of the Tuna After Dark end time. That is now resolved: kitsunori.com/happy-hour and kitsunori.com/menu were both fetched and read this session and carry identical wording - 'Tuna After Dark Sun to Thu 9 to 10 PM · Fri and Sat 10 to 11 PM' - and the home page agrees. The published Fri/Sat 10-11pm and Sun 9-10pm windows are correct as recorded. The weekly hours table at /contact corroborates it structurally: Fri and Sat close at 11 PM while Sun-Thu close at 10 PM, exactly matching the shape of the late window. One unresolved cosmetic discrepancy, recorded rather than hidden: the site's 'today' widget showed 'Open today 11:00 AM to 10:00 PM' on Saturday 2026-08-15, which contradicts the Saturday 4 PM-11 PM row in the weekly table printed on the same page. I read the widget as buggy - it renders identically on every page - but if it is right and the room really closes at 10 on Saturdays, the Saturday 10-11pm window could not run. Friday and Sunday are unaffected either way, so the venue qualifies regardless. Address corrected to Suite 200 per the venue's own Visit page; the previously published Suite 102 and The Infatuation's Suite 101 are both unsupported. The 4-5:30pm Tuna Time is recorded for completeness and does not qualify.</p>
+    <div class="links"><a href="https://kitsunori.com/">kitsunori.com (hours)</a><a href="https://kitsunori.com/happy-hour">kitsunori.com/happy-hour (hours)</a><a href="https://kitsunori.com/menu">kitsunori.com/menu (hours)</a><a href="https://kitsunori.com/contact">kitsunori.com/contact (general)</a><a href="https://www.theinfatuation.com/austin/reviews/kitsu-nori">theinfatuation.com/austin/reviews/kitsu… (scene)</a><a href="https://communityimpact.com/austin/south-central-austin/dining/2025/12/11/kitsu-nori-to-bring-handrolls-and-sushi-to-south-lamar-in-austin/">communityimpact.com/austin/south-central… (scene)</a><span>checked 2026-08-15</span></div>
   </details>
 </article>
-<article class="card" data-days="fri sat sun" data-hood="downtown" data-late="0">
+<article class="card" id="deans-italian-steakhouse" aria-labelledby="v-deans-italian-steakhouse" data-days="fri sat sun"
+  data-hood="downtown" data-late="0">
   <div class="chead">
     <div>
-      <div class="cname">Arriba Abajo</div>
-      <p class="meta">Downtown &middot; oaxacan, mexican, cocktails &middot; 506 San Jacinto Blvd, 4th Floor</p>
+      <h3 class="cname" id="v-deans-italian-steakhouse">Dean's Italian Steakhouse<span class="badge conf">Confirmed</span></h3>
+      <p class="meta">Downtown &middot; italian, steakhouse, handmade pasta &middot; 110 E 2nd St</p>
     </div>
-    <span class="price">$$$</span>
+    <span class="price">$$$$</span>
   </div>
   <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Fri</span><div class="bar" style="left:37.5%;width:25.0%"><span class="wlabel">7pm-9pm</span></div></div><div class="track"><span class="daytag">Sat</span><div class="bar" style="left:37.5%;width:25.0%"><span class="wlabel">7pm-9pm</span></div></div><div class="track"><span class="daytag">Sun</span><div class="bar" style="left:37.5%;width:25.0%"><span class="wlabel">7pm-9pm</span></div></div>
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Fri</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div><div class="track"><span class="daytag">Sat</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div><div class="track"><span class="daytag">Sun</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div>
+    <p class="axisnote">Fri 5pm-6:30pm; Sat 5pm-6:30pm; Sun 5pm-6:30pm</p>
   </div>
-  <p class="summary">A daily 7-9pm reverse happy hour on the outdoor patio bar of the Thompson's fourth-floor Oaxacan rooftop cantina, which is what carries this venue through the weekend.</p>
-  <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Patio</li><li>Lively</li></ul>
-  <p class="solo">Solo at the bar <b>4/5</b> &mdash; The deal is at the patio bar itself rather than at tables, which favors walking up alone. Bar seat count and whether food is served at the patio counter were not confirmed.</p>
+  <p class="summary">$8 wines, $9 cocktails and $10 plates on The Veranda, every day 5-6:30pm - one of the very few downtown steakhouse happy hours that runs on Saturday and Sunday and does not stop at 6.</p>
+  
+  <ul class="facts"><li>walk-ins fine</li><li>Dressy</li><li>Patio</li><li>Conversational</li></ul>
+  <p class="solo">Solo at the bar <b>4/5</b> &mdash; An explicitly walk-in-friendly bar within a room that otherwise runs on reservations, with the full menu available on request - which makes turning up alone at 5pm a normal use of the space. The bar seat count is not published.</p>
   <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>A fourth-floor rooftop cantina at the Thompson, split between an indoor main dining room and an outdoor patio bar — the reverse happy hour lives entirely on the patio, so the qualifying window is an outdoor one and weather-dependent. Live music runs Fridays 8-11pm and Saturdays 8-11pm, which overlaps the tail of the 7-9pm window and pushes the volume up as it goes. Earlier in the window is the quieter half.</p>
-    <ul class="facts"><li>Reverse happy hour pricing at the outdoor patio bar, 7-9pm daily; specific items and prices were not recoverable</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> Tier S only — arribaabajoatx.com/menu/happy-hour/ could not be opened directly (egress 403), so page currency is unconfirmed. Call ahead. Important caveat specific to this entry: the search that produced the hours string was NOT domain-restricted, and the result set mixed the venue's own happy hour page with a CBS Austin piece and a local blog, so I cannot fully guarantee the 'daily reverse happy hour from 7-9 p.m.' clause originated from the venue page rather than from press coverage. That clause is the entire basis for this venue qualifying, so it is the single highest-value thing to re-confirm. Also unresolved: the seed lead claimed a Sun-Thu 3-6pm HH and a separate claim that it 'goes to 10pm on Sundays and Mondays' — neither matches what surfaced here, and Sunday closing time was never established. Bar seat count unverified.</p>
-    <div class="links"><a href="https://www.arribaabajoatx.com/">Website</a><a href="https://www.arribaabajoatx.com/menu/happy-hour/">hours</a><a href="https://www.arribaabajoatx.com/location/arriba-abajo/">hours</a><a href="https://www.arribaabajoatx.com/">scene</a>
-      <span>checked 2026-08-15</span></div>
+    <summary>Dean's Italian Steakhouse &mdash; the room, and how the hours were checked</summary>
+    <p>The happy hour is not in the main dining room - it lives on The Veranda, which the restaurant describes as 'an intimate corner spot with an ivy-laced bar serving drinks and generous happy hour specials', an adjoining space on the Brazos side with patio seating and views of the Tau Ceti mural. It takes reservations from 5pm but states that 'Walk-in guests are always welcome', and Dean's full dinner menu is served there on request, so it functions as a small standalone bar rather than an overflow area. The main room behind it is a formal Italian steakhouse; the Veranda is the informal front of it.</p>
+    <ul class="facts"><li>wines by the glass ($8)</li><li>cocktails ($9)</li><li>plates ($10)</li></ul>
+    <p class="vnote"><strong>How this was checked:</strong> Fetched directly from the venue's own domain. The /menus/happy-hour page the last run identified is a JavaScript menu shell and renders no times at all - the actual schedule is published on /the-veranda, which states 'Daily: 5 - 6:30 pm' and explicitly notes the happy hour was expanded to every day of the week. 17:00-18:30 clears the 18:00 cutoff by thirty minutes, so Friday, Saturday and Sunday all qualify. The aggregator claim of a late-night 11pm-2am window is refuted by the venue's own footer, which closes at 11pm Friday and Saturday and 10pm otherwise. The one thing not stated anywhere first-party is whether the $8/$9/$10 pricing covers the whole Veranda list or a selected happy hour list; the menu PDF behind 'View Happy Hour Menu' did not render.</p>
+    <div class="links"><a href="https://www.deanssteakhouseaustin.com/">deanssteakhouseaustin.com (website)</a><a href="https://www.deanssteakhouseaustin.com/the-veranda">deanssteakhouseaustin.com/the-veranda (hours)</a><a href="https://www.deanssteakhouseaustin.com/menus/happy-hour">deanssteakhouseaustin.com/menus/happy-hour (hours)</a><span>checked 2026-08-15</span></div>
   </details>
 </article>
-<article class="card" data-days="fri sat sun" data-hood="rainey" data-late="0">
+<article class="card" id="geraldines" aria-labelledby="v-geraldines" data-days="fri sat sun"
+  data-hood="rainey" data-late="0">
   <div class="chead">
     <div>
-      <div class="cname">Geraldine's</div>
+      <h3 class="cname" id="v-geraldines">Geraldine's<span class="badge conf">Confirmed</span></h3>
       <p class="meta">Rainey &amp; East Cesar Chavez &middot; modern mexican, southern, cocktails &middot; 605 Davis St</p>
     </div>
     <span class="price">$$$</span>
   </div>
   <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Fri</span><div class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></div></div><div class="track"><span class="daytag">Sat</span><div class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></div></div><div class="track"><span class="daytag">Sun</span><div class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></div></div>
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Fri</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div><div class="track"><span class="daytag">Sat</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div><div class="track"><span class="daytag">Sun</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div>
+    <p class="axisnote">Fri 5pm-6:30pm; Sat 5pm-6:30pm; Sun 5pm-6:30pm</p>
   </div>
-  <p class="summary">Daily 5:00-6:30pm happy hour at the Hotel Van Zandt restaurant pairing $6 martini flights with a rotating three-course pre-fixe.</p>
-  <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Bar &amp; lounge</li><li>Lively</li></ul>
-  <p class="solo">Solo at the bar <b>4/5</b> &mdash; Hotel restaurant with a bar and an in-room stage; sitting alone is normal, and the 5:00pm start means you can be seated before the dinner rush. Counter dining is assumed from the bar's presence but was not confirmed on the venue page.</p>
+  <p class="summary">'Dinner Before Dark', Geraldine's daily 5:00-6:30pm happy hour, is a rotating three-course prix fixe at $39.99 alongside $6 martini flights; the hotel's own write-up adds half off all wine by the glass, all draft beer and select cocktails, plus select Primeros at happy-hour pricing.</p>
+  
+  <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Whole room</li><li>Lively</li></ul>
+  <p class="solo">Solo at the bar <b>3/5</b> &mdash; Downgraded from the previous record's 4. Sitting alone in a hotel restaurant with a stage is unremarkable, and the 5:00pm start puts you in before both the dinner rush and the 9:00pm music set. But the happy hour offer itself is a seated three-course prix fixe, which is a less natural solo format than a bar-snack menu, and no source read on this pass confirms a bar counter you can eat the prix fixe at. Counter dining is assumed from the bar's presence, not confirmed.</p>
   <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>A large hotel restaurant built around a live-music stage rather than around its bar, so the room's volume is set by whoever is playing. The venue's own copy describes it as a mix of live music and modern Mexican cuisine with southern influence. Because music is the organizing feature, the bar is a place you can sit alone without it reading as odd, but it is not a quiet counter — expect to be spoken over once a set starts.</p>
-    <ul class="facts"><li>Martini flights ($6)</li><li>Rotating 3-course pre-fixe menu</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> Tier S only — hotelvanzandt.com and geraldinesaustin.com could not be opened directly (egress proxy returned 403 to CONNECT), so the happy hour page content was obtained through a domain-restricted search index and its currency is unconfirmed. Call ahead. Two further unresolved points: (a) a competing secondary listing claimed 'Mon-Fri 5:00-6:00pm', which would kill both the weekend days and the 6:30pm end time — the venue-page text above is the better source but the conflict was never resolved by opening the page; (b) the 3-course pre-fixe may be a fixed dinner offer rather than a discount, so the $6 martini flights are the only clearly discounted item. Bar seat count unverified.</p>
-    <div class="links"><a href="https://www.hotelvanzandt.com/geraldines/">Website</a><a href="https://www.hotelvanzandt.com/geraldines/">hours</a><a href="https://www.hotelvanzandt.com/geraldines/">scene</a>
-      <span>checked 2026-08-15</span></div>
+    <summary>Geraldine's &mdash; the room, and how the hours were checked</summary>
+    <p>A fourth-floor hotel dining room at Hotel Van Zandt looking out over Rainey Street, organised around an in-house stage rather than around its bar - Hotel Van Zandt's own write-up describes designer Mark Zeff's brief as 'elegant cowboy with a sense of humour', and the room scales from a 15-person private dinner to a 200-guest buyout. Volume is set by the calendar, not by the crowd: evening performance sets run 9:00pm to 10:30pm Thursday through Sunday and brunch sets 11:00am to 1:00pm, which means the 5:00-6:30pm happy hour window sits in the quiet gap before the stage starts and is the calmest hour of the day here. The offer is built as a seated three-course dinner rather than a bar-snack menu, so it reads as early dining at a table more than as perching at the bar; the hotel's copy is explicit that it is not a reduced-portion format ('no smaller portions, no limited options'). Agave anchors the bar, with tequila and mezcal leading the cocktail list.</p>
+    <ul class="facts"><li>Martini flights, named on both the event page and the calendar listing ($6)</li><li>Rotating three-course prix fixe menu (soup or salad, meat or vegetable entree, dessert), with vegetarian options built into every course ($39.99)</li><li>All wine by the glass half off during the window, per the hotel's Geraldine's feature page. Not repeated on the event page.</li><li>All draft beer half off during the window, per the hotel's Geraldine's feature page. Not repeated on the event page.</li><li>Select Primeros (first courses from the Heritage Flavors Reborn menu) at happy-hour pricing, per the hotel's Geraldine's feature page</li></ul>
+    <p class="vnote"><strong>How this was checked:</strong> UPGRADED from 'likely'/tier S to 'verified'/tier A on 2026-08-15. Three of the hotel's own pages were opened directly. The dedicated event page states 'Available daily from 5:00 p.m. to 6:30 p.m.'; the Geraldine's calendar independently lists 'Dinner Before Dark Happy Hour 5:00pm - 6:30pm' on every dated row of August 2026, Fridays, Saturdays and Sundays included. The 18:30 end time asked about in the brief is CONFIRMED EXACTLY on two separate first-party pages, so the window clears the 18:00 evening test.
+
+RESOLVED from the previous record: the competing secondary listing claiming 'Mon-Fri 5:00-6:00pm' is wrong on both points -- the calendar shows the offer running Saturdays and Sundays, and the end time is 6:30pm on the venue's own event page. That conflict is closed.
+
+RESOLVED but worth recording: the happy hour has been RENAMED and MOVED since the previous run. The restaurant's own landing page (hotelvanzandt.com/geraldines/) no longer contains the word 'happy' anywhere in 96KB of server-rendered HTML, and its Hours block lists only Dinner, Breakfast and Brunch. Read alone that page would have justified an hh_discontinued kill. The offer is alive under the name 'Dinner Before Dark Happy Hour' in the hotel's events system. Anyone re-checking this venue must look at /geraldines/calendar/ and /events/dinner-before-dark-happy-hour/, not just the restaurant page.
+
+STILL UNRESOLVED: (1) No first-party page states WHERE the offer is served. hh_area 'full_dining_room' is an assumption from the format (a seated three-course prix fixe, described as an 'early dining experience') and from the absence of any stated area restriction; the previous record's 'bar_and_lounge' was equally an assumption. It could in practice be dining-room-only with no bar service, or bar-inclusive. (2) The half-off wine-by-the-glass, half-off draft beer and half-off select cocktails come from the hotel's own long-form feature page, which is marketing copy and is NOT repeated on the event page or the calendar listing -- those two name only the $39.99 prix fixe and the $6 martini flights. Treat the drink discounts beyond the martini flight as unconfirmed. (3) Whether a guest can order the $6 martini flight without buying the $39.99 prix fixe is not stated anywhere. (4) Bar seat count is unknown; no source read describes the counter. (5) Reservation platform: the pages point to both OpenTable and Tablz (app.tablz.com/geraldines); the OpenTable URL was NOT opened on this pass (curl returned 000) and is carried over from the previous record unverified.</p>
+    <div class="links"><a href="https://www.hotelvanzandt.com/geraldines/">hotelvanzandt.com/geraldines (scene)</a><a href="https://www.hotelvanzandt.com/events/dinner-before-dark-happy-hour/">hotelvanzandt.com/events/dinner-before… (hours)</a><a href="https://www.hotelvanzandt.com/geraldines/calendar/">hotelvanzandt.com/geraldines/calendar (hours)</a><a href="https://www.hotelvanzandt.com/stories/how-geraldines-is-setting-the-bar-for-austins-culinary-future/">hotelvanzandt.com/stories/how-geraldin… (menu)</a><span>checked 2026-08-15</span></div>
   </details>
 </article>
-<article class="card" data-days="fri sat sun" data-hood="south-lamar" data-late="0">
+<article class="card" id="brass-poppy" aria-labelledby="v-brass-poppy" data-days="fri sat"
+  data-hood="rainey" data-late="1">
   <div class="chead">
     <div>
-      <div class="cname">Uchi</div>
-      <p class="meta">South Lamar &amp; Zilker &middot; sushi, modern japanese &middot; 801 S Lamar Blvd</p>
+      <h3 class="cname" id="v-brass-poppy">Brass Poppy<span class="badge conf">Confirmed</span><span class="badge">late</span></h3>
+      <p class="meta">Rainey &amp; East Cesar Chavez &middot; cocktails, small plates, global bar bites &middot; 605 Davis Street (Hotel Van Zandt lobby)</p>
+    </div>
+    <span class="price">$$$</span>
+  </div>
+  <div class="axis">
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Fri</span><div class="rail"><span class="bar islate" style="left:62.5%;width:25.0%"><span class="wlabel">9pm-11pm</span></span></div></div><div class="track"><span class="daytag">Sat</span><div class="rail"><span class="bar islate" style="left:62.5%;width:25.0%"><span class="wlabel">9pm-11pm</span></span></div></div>
+    <p class="axisnote">Fri 9pm-11pm · late; Sat 9pm-11pm · late</p>
+  </div>
+  <p class="summary">Bloom + Beats: a Friday and Saturday 9-11pm late-night happy hour with $8 signature cocktails, $10 glasses of Moet &amp; Chandon and half off the entire food menu, with a resident DJ. No cover and no reservation needed.</p>
+  
+  <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Bar &amp; lounge</li><li>Lively</li></ul>
+  <p class="solo">Solo at the bar <b>4/5</b> &mdash; Bar seating at a lobby lounge with no cover and no reservation required, which makes walking in alone unremarkable. The DJ nights are the trade-off: the room is at its liveliest exactly during the qualifying window, so it is easy to be alone but harder to have a quiet conversation.</p>
+  <details>
+    <summary>Brass Poppy &mdash; the room, and how the hours were checked</summary>
+    <p>A lobby-level lounge inside Hotel Van Zandt rather than a separate restaurant: metalwork bar with stools plus cozy lounge seating, soft amber light and a playlist that runs the room. Community Impact and CultureMap describe it as part of a MARKZEFF lobby renovation built around brass detail and poppy motifs, with 70s, 80s and 90s inspired drinks overseen by lead bartender Curtis Janto, formerly of the Roosevelt Room and Equipment Room, and global bites from executive chef Sergio Ledesma. The bar's own copy says 'whether you're in denim or dressed to the nines, you'll feel entirely at ease'. On Friday and Saturday the 9pm window runs with a resident DJ, so expect it to be louder and busier than the same room at 6pm; it sits between the hotel's lobby traffic and the Rainey Street bar crawl, and the copy explicitly pitches it as either a pre-Rainey stop or a place to extend the evening.</p>
+    <ul class="facts"><li>signature cocktails ($8)</li><li>glasses of Moet &amp; Chandon champagne ($10)</li><li>50% off the entire food menu</li></ul>
+    <p class="vnote"><strong>How this was checked:</strong> Opened directly. https://www.hotelvanzandt.com/events/bloom-beats/ states the window in one unambiguous sentence - 'every Friday and Saturday from 9:00-11:00 p.m.' - and the hotel's own event calendar carries the same event under a 'Happy Hour' category tag, so two first-party pages on the venue's own host agree. The bar's operating hours (Fri to 1AM, Sat 3PM-1AM) accommodate a 9-11pm window with no conflict. Two caveats worth stating rather than hiding: the calendar listing renders the time as '9:00pm - 9:00pm', which is a CMS artefact of a same-field start/end, and the narrative page is the authority for the 11pm end; and Bloom + Beats is presented as a recurring named event with a resident DJ, so if the DJ residency ends the happy hour may end with it - but there is no cover, no ticket and no reservation, which is what separates it from the ticketed Chef &amp; Friends dinners on the same calendar and makes it a real happy hour rather than an event. Bar seat count could not be established from any source and is left null.</p>
+    <div class="links"><a href="https://www.hotelvanzandt.com/dine/brass-poppy/">hotelvanzandt.com/dine/brass-poppy (general)</a><a href="https://www.hotelvanzandt.com/events/bloom-beats/">hotelvanzandt.com/events/bloom-beats (hours)</a><a href="https://www.hotelvanzandt.com/event-calendar/">hotelvanzandt.com/event-calendar (general)</a><a href="https://communityimpact.com/austin/south-central-austin/dining/2024/09/13/brass-poppy-cocktail-lounge-opens-at-hotel-van-zandt-in-downtown-austin/">communityimpact.com/austin/south-central… (scene)</a><a href="https://austin.culturemap.com/news/restaurants-bars/hotel-van-zandt-brass-poppy/">austin.culturemap.com/news/restaurants-bar… (scene)</a><span>checked 2026-08-15</span></div>
+  </details>
+</article>
+<article class="card" id="peche" aria-labelledby="v-peche" data-days="fri sun"
+  data-hood="downtown" data-late="0">
+  <div class="chead">
+    <div>
+      <h3 class="cname" id="v-peche">Péché<span class="badge conf">Confirmed</span></h3>
+      <p class="meta">Downtown &middot; french, absinthe, pre-prohibition cocktails &middot; 208 W 4th St</p>
+    </div>
+    <span class="price">$$$</span>
+  </div>
+  <div class="axis">
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Fri</span><div class="rail"><span class="bar" style="left:0.0%;width:37.5%"><span class="wlabel">4pm-7pm</span></span></div></div><div class="track"><span class="daytag">Sun</span><div class="rail"><span class="bar" style="left:12.5%;width:68.75%"><span class="wlabel">5pm-10:30pm</span></span></div></div>
+    <p class="axisnote">Fri 4pm-7pm; Sun 5pm-10:30pm</p>
+  </div>
+  <p class="summary">Half off select food and $6 cocktails from an absinthe and pre-Prohibition bar - 4-7pm on Friday, and all night on Sunday.</p>
+  
+  <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Bar &amp; lounge</li><li>Lively</li></ul>
+  <p class="solo">Solo at the bar <b>4/5</b> &mdash; A bar-led room with an explicitly educational bar service style; the Sunday all-night window in particular is the kind of thing you can walk into alone late. Bar seat count is unknown, so this rating rests on the service posture rather than on a counted counter.</p>
+  <details>
+    <summary>Péché &mdash; the room, and how the hours were checked</summary>
+    <p>A Warehouse District bar room where the cocktail programme, not the dining room, is the point - the venue describes itself as 'Austin's first absinthe bar', built around pre-Prohibition recipes and a curated wine list, with a French kitchen under executive chef John Lichtenberger running alongside it. In its own words, 'Our bartenders welcome and encourage questions, as we aim to not only provide patrons with quality libations, but to educate them as well', which is the clearest signal available that sitting at the bar and asking what you are drinking is the expected behaviour rather than an imposition. Physical room detail - seat counts, layout, sightlines - could not be established from any first-party page and is deliberately not asserted here.</p>
+    <ul class="facts"><li>1/2 off select food</li><li>cocktails ($6)</li></ul>
+    <p class="vnote"><strong>How this was checked:</strong> Two separate pages on the venue's own domain were fetched directly and read in full, and they agree: the happy hour announcement page and the hours-and-location page both give 'all night' Sunday and Monday plus 4-7pm Tuesday through Friday. Friday's 16:00-19:00 window is stated exactly and clears the 18:00 cutoff on its own, so the venue's place in the guide does not depend on any inference. The one derived figure is Sunday's window: the venue says 'all night' without naming times, so 17:00-22:30 is taken from the Sunday service hours printed in the adjacent block on the same page. If Sunday food service runs later than the posted 10:30pm, the window is longer, not shorter. Two things to flag for readers. First, there is NO Saturday happy hour - the schedule runs Tuesday through Friday plus Sunday and Monday, and any listing that describes this as a weekend happy hour is wrong. Second, the page does not say whether the deal is bar-only or house-wide; bar_and_lounge is the conservative reading and is not stated by the venue.</p>
+    <div class="links"><a href="https://www.pecheaustin.com/">pecheaustin.com (website)</a><a href="https://www.pecheaustin.com/news-item/happy-hour/">pecheaustin.com/news-item/happy-hour (hours)</a><a href="https://www.pecheaustin.com/location/peche/">pecheaustin.com/location/peche (hours)</a><a href="https://www.pecheaustin.com/about/">pecheaustin.com/about (scene)</a><span>checked 2026-08-15</span></div>
+  </details>
+</article>
+<article class="card" id="aris" aria-labelledby="v-aris" data-days="fri sat"
+  data-hood="clarksville-west" data-late="0">
+  <div class="chead">
+    <div>
+      <h3 class="cname" id="v-aris">Aris<span class="badge conf">Confirmed</span></h3>
+      <p class="meta">Clarksville &amp; West Sixth &middot; mediterranean, steakhouse &middot; 1111 W 6th St, Bldg. A, Ste. 150</p>
     </div>
     <span class="price">$$$$</span>
   </div>
   <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Fri</span><div class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></div></div><div class="track"><span class="daytag">Sat</span><div class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></div></div><div class="track"><span class="daytag">Sun</span><div class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></div></div>
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Fri</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div><div class="track"><span class="daytag">Sat</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div>
+    <p class="axisnote">Fri 5pm-6:30pm; Sat 5pm-6:30pm</p>
   </div>
-  <p class="summary">Sake Social runs every single day, 5-6:30pm, at one of the best sushi counters in the country.</p>
-  <ul class="facts"><li>20 bar seats</li><li>walk-ins fine</li><li>Smart casual</li><li>Bar &amp; lounge</li><li>Lively</li></ul>
-  <p class="solo">Solo at the bar <b>4/5</b> &mdash; Walk-ins go to the bar and lounge, and counter dining is normal. Arrive at 5 sharp - the seats go quickly and there is no queueing system.</p>
-  <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>The Austin flagship, in a converted bungalow on South Lamar. The bar and lounge take walk-ins while the dining room runs on reservations, which is precisely why the 5-6:30pm window works: it is the one time the hardest table in the neighbourhood is accessible without a booking. Expect the room to be full and moving from the moment it opens.</p>
-    <ul class="facts"><li>discounted pours during Sake Social</li><li>reduced-price nigiri and hand rolls</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> Hours come from Uchi's own Facebook page as rendered by search; the page could not be opened directly because this environment blocked all outbound HTTPS except GitHub, so the age of that post is unknown. Two competing versions circulate elsewhere - a 4:00-6:00pm variant and an 'all night Sunday' variant - and neither is supported by anything first-party. The 5-6:30pm version is the only one traceable to Uchi itself. If the 4-6pm version turns out to be current, Uchi drops off this list entirely, so call first.</p>
-    <div class="links"><a href="https://uchi.uchirestaurants.com/location/sushi-austin/">Website</a><a href="https://www.facebook.com/uchiaustin/">hours</a><a href="https://uchi.uchirestaurants.com/location/sushi-austin/">hours</a><a href="https://www.facebook.com/uchiaustin">hours</a><a href="https://do512.com/events/weekly/tue/sake-social-hour">general</a>
-      <span>checked 2026-08-15</span></div>
-  </details>
-</article>
-<article class="card" data-days="fri sat sun" data-hood="clarksville-west" data-late="0">
-  <div class="chead">
-    <div>
-      <div class="cname">Aris</div>
-      <p class="meta">Clarksville &amp; West Sixth &middot; mediterranean, steakhouse &middot; 1111 W 6th St</p>
-    </div>
-    <span class="price">$$$</span>
-  </div>
-  <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Fri</span><div class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></div></div><div class="track"><span class="daytag">Sat</span><div class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></div></div><div class="track"><span class="daytag">Sun</span><div class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></div></div>
-  </div>
-  <p class="summary">Daily 5-6:30pm: half-price signature cocktails and $10 wines by the glass, served at the bar, in the dining room and on the patio.</p>
+  <p class="summary">5-6:30pm, the first ninety minutes the doors are open, with cocktail specials, wines by the glass and a short list of featured plates - the burger, the octopus skewer, the tenderloin skewer. Taken at the bar, in the dining room or on the patio, not penned into the bar.</p>
+  
   <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Whole room</li><li>Lively</li></ul>
-  <p class="solo">Solo at the bar <b>3/5</b> &mdash; Bar seating exists and walk-ins are reported fine, but seat count and how normal solo dining is here were not established.</p>
+  <p class="solo">Solo at the bar <b>3/5</b> &mdash; A large wraparound bar that takes happy hour on a first come, first served basis, so a solo stool is workable - but this is a dining-room steakhouse rather than a counter, and the room reads as couples and expense accounts. Seat count not published.</p>
   <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>A chef-driven Mediterranean steakhouse on the West Sixth strip. The happy hour is unusually generous in scope - reported as running in the bar, the dining room and on the patio rather than being penned into the bar - which makes it easier to sit somewhere comfortable rather than fighting for a stool. Detailed room notes were not obtainable in this research pass.</p>
-    <ul class="facts"><li>50% off signature cocktails</li><li>select wines by the glass ($10)</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> Second-hand: this schedule was obtained by research agent A6 through a search restricted to arisrestaurant.us, and relayed rather than read by the coordinator. The site itself could not be opened because this environment blocked all outbound HTTPS except GitHub. One competing aggregator claim gives 4:30-6:00pm, which would end exactly at the cutoff and disqualify the venue entirely - that conflict is unresolved and it is the difference between this being on the list and off it. Call before going.</p>
-    <div class="links"><a href="https://www.arisrestaurant.us/">Website</a><a href="https://www.arisrestaurant.us/">hours</a><a href="https://arisrestaurant.us/menu/">hours</a><a href="https://arisrestaurant.us/">general</a>
-      <span>checked 2026-08-15</span></div>
+    <summary>Aris &mdash; the room, and how the hours were checked</summary>
+    <p>A modern Mediterranean steakhouse from Sof Hospitality, in a glass building on the West Sixth end of Clarksville. The venue's own copy describes 'sleek interiors, open kitchen views, and a lively bar'. The Infatuation (March 2025, rated 8.0) is more specific about the layout: a dry-aging room near the entrance sits as 'an anchor between the large wraparound bar and the dimly lit dining room', and characterises the crowd there as 'couples on third dates and businesspeople in suits'. The happy hour is unusually generous in scope for a room like this - the site states it is available at the bar (first come, first served), in the dining room and on the patio - so you are not fighting for a stool to get it. Bar seat count is not published.</p>
+    <ul class="facts"><li>cocktail specials (the site names no percentage or price)</li><li>wines by the glass (the site names no price)</li><li>featured menu items - burger, octopus skewer, tenderloin skewer</li></ul>
+    <p class="vnote"><strong>How this was checked:</strong> Upgraded from 'likely', with a correction that changes the record. The previous entry was second-hand relay through a domain-restricted search and was flagged as the weakest in the set; arisrestaurant.us/menu/ has now been opened and read directly and gives 'Happy Hour is offered daily from 5:00–6:30 p.m.'. That settles the unresolved 4:30-6:00pm aggregator conflict in the old notes against the aggregator - the window runs to 6:30pm and does clear the 18:00 cutoff. The correction: the previously published Sunday window does not exist. Both /contact-us/ and /our-story/ state 'Closed on Sunday'. The site's word 'daily' therefore means daily-that-it-is-open, and the qualifying days are Friday and Saturday only. That internal inconsistency on the site is the one thing left open, and it does not touch Fri or Sat, when the room is open 5pm-11pm. Also corrected: the old record's '50% off signature cocktails' and '$10 select wines by the glass' are not on the live page, which names no percentage and no price - those figures have been dropped rather than carried forward. Note the home page itself carries no happy hour text at all; the detail lives only on /menu/. The dinner menu PDF (uploaded 2026-02) is a scanned image with no extractable text.</p>
+    <div class="links"><a href="https://www.arisrestaurant.us/">arisrestaurant.us (website)</a><a href="https://arisrestaurant.us/menu/">arisrestaurant.us/menu (hours)</a><a href="https://arisrestaurant.us/contact-us/">arisrestaurant.us/contact-us (hours)</a><a href="https://arisrestaurant.us/our-story/">arisrestaurant.us/our-story (general)</a><a href="https://www.theinfatuation.com/austin/reviews/aris">theinfatuation.com/austin/reviews/aris (scene)</a><span>checked 2026-08-15</span></div>
   </details>
 </article>
-<article class="card" data-days="sun" data-hood="east-austin" data-late="0">
+<article class="card" id="juniper" aria-labelledby="v-juniper" data-days="sun"
+  data-hood="east-austin" data-late="0">
   <div class="chead">
     <div>
-      <div class="cname">Juniper</div>
-      <p class="meta">East Austin &middot; italian, contemporary-italian, pasta &middot; 2400 E Cesar Chavez St, Ste 304</p>
+      <h3 class="cname" id="v-juniper">Juniper<span class="badge conf">Confirmed</span></h3>
+      <p class="meta">East Austin &middot; italian, northern-italian, pasta &middot; 2400 E Cesar Chavez St, Ste 304</p>
     </div>
     <span class="price">$$$</span>
   </div>
   <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Sun</span><div class="bar" style="left:12.5%;width:25.0%"><span class="wlabel">5pm-7pm</span></div></div>
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Sun</span><div class="rail"><span class="bar" style="left:12.5%;width:25.0%"><span class="wlabel">5pm-7pm</span></span></div></div>
+    <p class="axisnote">Sun 5pm-7pm</p>
   </div>
-  <p class="summary">Aperitivo Hour, Sunday through Thursday 5-7pm, pairs a dedicated antipasti menu that does not appear on the regular menu with reduced pricing on cocktails and wine.</p>
-  <ul class="facts"><li>9 bar seats</li><li>walk-ins fine</li><li>Smart casual</li><li>Bar &amp; lounge</li><li>Conversational</li></ul>
-  <p class="solo">Solo at the bar <b>5/5</b> &mdash; Nine-seat Chef's Counter facing the open kitchen, walk-ins welcomed by the restaurant's own Visit page, and a small-plate antipasti format during Aperitivo Hour - about as good as solo counter dining gets in East Austin.</p>
+  <p class="summary">Aperitivo Hour runs Sunday through Thursday, 5-7pm, at this Northern Italian dining room; Sunday is the one weekend night it covers. Juniper's own site states the window but publishes no Aperitivo menu or prices - the reported antipasti menu and drink discounts come from a single editorial write-up.</p>
+  
+  <ul class="facts"><li>9 bar seats</li><li>walk-ins fine</li><li>Smart casual</li><li>Whole room</li><li>Conversational</li></ul>
+  <p class="solo">Solo at the bar <b>5/5</b> &mdash; Nine-seat Chef's Counter facing the open kitchen, and 'Walk-ins welcome' stated on Juniper's own home page against a seven-night 5-10pm service. About as good as solo counter dining gets in East Austin. Caveat: the site does not say whether Aperitivo Hour is served at the Chef's Counter specifically.</p>
   <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>A tall, architectural room - the restaurant describes twenty-foot timber ceilings - with a nine-seat Chef's Counter looking straight into the open kitchen, plus a separate bar and lounge area where the Aperitivo Hour lives. Lighting is warm and low against the height of the space, and the room is dressed-up enough that it reads as fine dining rather than a neighborhood trattoria, though not jacket territory. The counter format and the antipasti-sized Aperitivo menu make solo counter dining a normal, unremarkable way to use the room; walk-ins are explicitly welcomed. Sunday at 5pm is the quiet end of the room's arc, filling toward 7pm as the Aperitivo window closes and dinner service takes over.</p>
-    <ul class="facts"><li>Dedicated antipasti menu available only during Aperitivo Hour, with dishes not on the regular a la carte menu</li><li>Reduced pricing on cocktails during Aperitivo Hour ($2 off)</li><li>Reduced pricing on wine by the glass during Aperitivo Hour ($2 off)</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> Hours read from search-index snippets of juniperaustin.com (home page and /visit) - WebFetch is blocked environment-wide, so the pages could not be opened directly to confirm currency. The seed lead's competing claim of 'seven nights a week 5-10 PM' IS RESOLVED: that string is the restaurant's reservation/service window from the /visit page, not the Aperitivo Hour; Aperitivo Hour is separately and consistently stated as Sunday-Thursday 5-7pm, so Friday and Saturday do not qualify. Unresolved: the exact discount amounts ($2 off cocktails and wine comes from an editorial source, tier C, not from Juniper's own site), and whether Aperitivo Hour is bar/lounge-only or also served at tables - 'bar_and_lounge' is an inference from the aperitivo format and the restaurant's recent lounge build-out. TERRITORY NOTE: 2400 E Cesar Chavez is technically the East Cesar Chavez agent's territory; included per instruction, expect a merge duplicate.</p>
-    <div class="links"><a href="https://juniperaustin.com/">Website</a><a href="https://juniperaustin.com/">hours</a><a href="https://juniperaustin.com/visit">general</a><a href="https://juniperaustin.com/visit">scene</a><a href="https://juniperaustin.com/">scene</a><a href="https://www.austinites101.com/blog/post/juniper-austin-new-aperitivo-hour-italian-happy-hour/">menu</a>
-      <span>checked 2026-08-15</span></div>
+    <summary>Juniper &mdash; the room, and how the hours were checked</summary>
+    <p>A tall, hard-surfaced room - Juniper's own copy names 'Twenty-foot timber ceilings, an open kitchen, a glassed courtyard, and a nine-seat Chef's Counter' - serving Northern Italian food on East Cesar Chavez since 2015. The nine counter seats face straight into the kitchen, and the restaurant states walk-ins are welcome across all seven nights of its 5-10pm service, which makes turning up alone at 5pm on a Sunday an ordinary thing to do rather than a negotiation. Texas Monthly's restaurant guide, quoted on Juniper's own press wall, calls it 'an insider's dining room: comfortable, with counter seats facing the open kitchen and convivial tables flanked by soaring walls of concrete and glass'; The Infatuation, also quoted there, describes it as 'a place where you can dress up a little, sip great Italian wines, and enjoy some of the best pasta in town'. Sunday 5pm is the front of the room's arc, filling toward 7pm as the Aperitivo window closes into dinner service.</p>
+    <ul class="facts"><li>Reported dedicated antipasti menu with dishes not on the regular a la carte menu. ATTRIBUTED TO EDITORIAL (austinites101.com), not to Juniper - the restaurant publishes only an A La Carte and a Beverage menu, neither of which contains an aperitivo section.</li><li>Reported reduced pricing on cocktails during Aperitivo Hour. ATTRIBUTED TO EDITORIAL, not confirmed on Juniper's beverage menu, which lists only full prices (cocktails $16-$26).</li><li>Reported reduced pricing on wine by the glass during Aperitivo Hour. ATTRIBUTED TO EDITORIAL, not confirmed first-party.</li></ul>
+    <p class="vnote"><strong>How this was checked:</strong> UPGRADED from 'likely'/tier S to 'verified'/tier A on 2026-08-15. juniperaustin.com was opened directly (home page, /visit, /menus, /menus/a-la-carte, /menus/beverage; copyright reads (c) 2026). The home page's Visit/Hours block states 'Hours Seven nights · 5 – 10 PM. Aperitivo Hour · Sunday – Thursday · 5 – 7 PM'. Both points the brief asked about are CONFIRMED: Sunday is genuinely included in the Aperitivo Hour run, and the window genuinely ends at 19:00, so it clears the 18:00 evening test. Friday and Saturday are genuinely excluded, so Sunday is the only qualifying day.
+
+RESOLVED from the previous record: the 'seven nights a week 5-10 PM' string is the restaurant's service and reservation window, confirmed separately on /visit ('Open 7 days a week 5 PM – 10 PM'), and is not the Aperitivo Hour. No conflict remains.
+
+NOTED, not a conflict: the dedicated /visit page lists ONLY the 5-10 PM service hours and does not mention Aperitivo Hour at all. That is an omission on a secondary page, not a contradiction of the home page, but it means the offer is stated in exactly one place on the site.
+
+STILL UNRESOLVED, and these are downgrades from the previous record: (1) THE DEAL ITSELF IS NOT DOCUMENTED FIRST-PARTY. Juniper publishes exactly two menus, /menus/a-la-carte and /menus/beverage. Neither contains an Aperitivo Hour section, any Aperitivo Hour pricing, or the word 'aperitivo' outside two cocktail ingredient names ('Select Aperitivo', 'Primo Aperitivo'). The beverage menu shows full price only. So the 'dedicated antipasti menu not on the regular menu' and the reduced cocktail/wine pricing rest solely on one tier-C blog post; the previous record's '$2 off' figure is not supported by anything I read and has been removed. What Juniper itself asserts is the existence of the window and nothing about what it costs. (2) WHERE it is served is not stated. hh_area has been changed from the previous record's 'bar_and_lounge' to 'full_dining_room' because nothing on the live site describes a bar or a lounge at all - the room is described as ceilings, open kitchen, glassed courtyard and a nine-seat Chef's Counter. 'full_dining_room' is still an assumption from the absence of a stated restriction. (3) Whether Aperitivo Hour is served at the Chef's Counter specifically is unknown. (4) The nine-seat figure is the Chef's Counter, which is a kitchen counter rather than a drinks bar; there is no separate bar seat count.
+
+TERRITORY NOTE carried forward: 2400 E Cesar Chavez sits on the East Cesar Chavez / east-austin boundary; neighborhood kept as 'east-austin' to match the existing record.</p>
+    <div class="links"><a href="https://juniperaustin.com/">juniperaustin.com (hours)</a><a href="https://juniperaustin.com/visit">juniperaustin.com/visit (general)</a><a href="https://juniperaustin.com/menus/beverage">juniperaustin.com/menus/beverage (menu)</a><a href="https://www.austinites101.com/blog/post/juniper-austin-new-aperitivo-hour-italian-happy-hour/">austinites101.com/blog/post/juniper-au… (menu)</a><span>checked 2026-08-15</span></div>
   </details>
 </article>
-<article class="card" data-days="fri" data-hood="downtown" data-late="0">
+<article class="card" id="nightcap" aria-labelledby="v-nightcap" data-days="fri"
+  data-hood="clarksville-west" data-late="0">
   <div class="chead">
     <div>
-      <div class="cname">The Driskill Bar</div>
-      <p class="meta">Downtown &middot; american, cocktails &middot; 604 Brazos St</p>
+      <h3 class="cname" id="v-nightcap">Nightcap<span class="badge conf">Confirmed</span></h3>
+      <p class="meta">Clarksville &amp; West Sixth &middot; cocktails, american &middot; 1401 West 6th Street</p>
     </div>
     <span class="price">$$$</span>
   </div>
   <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Fri</span><div class="bar" style="left:0.0%;width:37.5%"><span class="wlabel">4pm-7pm</span></div></div>
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Fri</span><div class="rail"><span class="bar" style="left:12.5%;width:25.0%"><span class="wlabel">5pm-7pm</span></span></div></div>
+    <p class="axisnote">Fri 5pm-7pm</p>
   </div>
-  <p class="summary">Beer, wine and cocktail specials 4-7pm Monday through Friday in the landmark 1886 hotel bar, with Friday the day that clears the weekend filter.</p>
-  <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Bar only</li><li>Conversational</li></ul>
-  <p class="solo">Solo at the bar <b>5/5</b> &mdash; A genuine hotel bar with cowhide barstools in a landmark downtown hotel, open from noon on Fridays — solo counter drinking is the default use of this room, not an exception. Exact seat count unverified.</p>
-  <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>The bar of the 1886 Driskill, and unambiguously a bar room rather than a restaurant with a bar attached — published descriptions inventory rustic leather couches, cowhide barstools, a cattle-branded custom carpet and a Texas Longhorn mounted on the wall. It is dim, heavily upholstered and leans hard into Texana rather than into anything design-forward or minimal. Southern Living has named it the best bar in Texas and USA Today put it among the ten best hotel bars in America. A room with actual barstools and a 4pm open is about as easy as it gets to walk into alone.</p>
-    <ul class="facts"><li>Happy hour beer specials; prices not recoverable</li><li>Happy hour wine specials; prices not recoverable</li><li>Happy hour cocktail specials; prices not recoverable</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> Tier S only — driskillhotel.com and the Hyatt dining page could not be opened directly (egress 403), so currency is unconfirmed. Call ahead. Extra caution warranted here: the search that surfaced the 4-7pm string was not domain-restricted and the result set included a happy-hour aggregator alongside the hotel's own pages, so the Monday-Friday 4-7pm claim is the least cleanly first-party of the four venues included in this file. Qualification rests entirely on Friday, so if the real window is Mon-Thu this venue drops out completely. Bar seat count unverified.</p>
-    <div class="links"><a href="https://driskillhotel.com/dining/the-driskill-bar/">Website</a><a href="https://driskillhotel.com/dining/the-driskill-bar/">hours</a><a href="https://driskillhotel.com/dining/the-driskill-bar/">hours</a><a href="https://driskillhotel.com/dining/the-driskill-bar/">scene</a>
-      <span>checked 2026-08-15</span></div>
-  </details>
-</article>
-<article class="card" data-days="sun" data-hood="east-austin" data-late="0">
-  <div class="chead">
-    <div>
-      <div class="cname">Kalimotxo</div>
-      <p class="meta">East Austin &middot; spanish, tapas, basque &middot; 1813 E. 6th Street</p>
-    </div>
-    <span class="price">$$$</span>
-  </div>
-  <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Sun</span><div class="bar" style="left:0.0%;width:75.0%"><span class="wlabel">4pm-10pm</span></div></div>
-  </div>
-  <p class="summary">Happy hour runs all day every Sunday at this Spanish cocktail-and-tapas room, with $10 cocktails, half-price wine bottles and reduced prices on select small plates.</p>
-  <ul class="facts"><li>12 bar seats</li><li>walk-ins fine</li><li>Smart casual</li><li>Whole room</li><li>Lively</li></ul>
-  <p class="solo">Solo at the bar <b>4/5</b> &mdash; Cocktail-bar-and-tapas format with a bar counter and shareable small plates makes solo bar-seat dining unremarkable. Sunday DJ programming pushes the room louder later in the evening, so an early-Sunday seat is the calmer solo option.</p>
-  <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>A street-level Spanish cocktail bar and tapas room built into the ground floor of the Arrive Hotel at E 6th and Chicon, so it reads as a hotel bar that opens onto the street rather than a lobby lounge. The format is drinks-led with small plates alongside, which makes perching at the bar with a few tapas a normal way to use the room rather than an off-menu request. On Sundays the venue runs its own 'Sunday Sessions' programming with live DJ sets from the afternoon onward, so the room shifts from a quiet early service into a music-driven evening as the all-day happy hour carries through.</p>
-    <ul class="facts"><li>Happy hour cocktail pricing ($10)</li><li>Half-off wine bottles</li><li>Specials on select small plates</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> Hours come from a search-index snippet of Kalimotxo's own happy hour page (the page's own title string, which names both the daily window and the all-day-Sunday offer). The page itself could not be opened — WebFetch is blocked environment-wide by the egress proxy — so the snippet is of unknown age and could not be confirmed as current. Call before going. Additional items that remain UNRESOLVED: (1) the Sunday 16:00-22:00 boundaries are the venue's stated Sunday service window taken from a snippet of kalimotxoatx.com/info, not a verbatim happy-hour time range, and a separate snippet of the Sunday Sessions page mentions DJ sets starting at 3pm, which conflicts with a 4pm open — the true Sunday start may be earlier than 16:00; (2) the happy hour page states no area restriction, so full-room scope is an assumption, not a confirmed fact — it may in practice be bar-only; (3) the $10 cocktail / half-off-bottle / small-plate discounts come from the same snippet and were not read on the page; (4) the bar seat count of 12 is an unverified placeholder, not sourced from anything — no source describes the counter, and dress code and noise level are likewise inferred from the venue's own self-description as a hotel-level Spanish cocktail bar with Sunday DJ sets, not observed or published. (5) Confirm Sunday Sessions is ordinary recurring programming and not a ticketed event before publishing.</p>
-    <div class="links"><a href="https://kalimotxoatx.com/">Website</a><a href="https://kalimotxoatx.com/happy-hour">hours</a><a href="https://kalimotxoatx.com/info">general</a><a href="https://kalimotxoatx.com/sunday-sessions">scene</a><a href="https://kalimotxoatx.com/">general</a>
-      <span>checked 2026-08-15</span></div>
-  </details>
-</article>
-<article class="card" data-days="fri" data-hood="clarksville-west" data-late="0">
-  <div class="chead">
-    <div>
-      <div class="cname">Nightcap</div>
-      <p class="meta">Clarksville &amp; West Sixth &middot; cocktails, american &middot; 1401 W 6th St</p>
-    </div>
-    <span class="price">$$$</span>
-  </div>
-  <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Fri</span><div class="bar" style="left:12.5%;width:25.0%"><span class="wlabel">5pm-7pm</span></div></div>
-  </div>
-  <p class="summary">Friday 5-7pm at a serious cocktail bar with a real kitchen - the only Friday-evening window on West Sixth that runs past six.</p>
+  <p class="summary">Friday 5-7pm at a ten-year-old cocktail bar with a real kitchen: $5 vodka martinis, $10 signature cocktails and mocktails, $7 house wine, and half the appetizer list cut to $10. The only Friday-evening happy hour on West Sixth that genuinely runs past six.</p>
+  
   <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Bar &amp; lounge</li><li>Lively</li></ul>
-  <p class="solo">Solo at the bar <b>4/5</b> &mdash; A cocktail bar first, so sitting at the bar alone is unremarkable. Seat count not established.</p>
+  <p class="solo">Solo at the bar <b>4/5</b> &mdash; The bar states outright that it is 'a great place to dine solo', and it is a cocktail bar first, so a stool alone at 5pm on a Friday is unremarkable. Seat count not established.</p>
   <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>A cocktail bar with a genuine chef-driven food menu rather than bar snacks, in Old West Austin. Closed Sunday and Monday, so Friday is the only weekend evening it offers. Detailed room notes were not obtainable in this research pass.</p>
-    <ul class="facts"><li>happy hour cocktail list</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> Second-hand: obtained by research agent A6 through a search restricted to nightcapaustin.com and relayed rather than read by the coordinator; the site could not be opened because this environment blocked all outbound HTTPS except GitHub. Friday is the only qualifying day - the bar is closed Sunday and Monday and no Saturday happy hour was found. Its Sunday 'Burgers and Burgundy' is a priced event, not a happy hour, and is deliberately not recorded here.</p>
-    <div class="links"><a href="https://www.nightcapaustin.com/">Website</a><a href="https://www.nightcapaustin.com/">hours</a><a href="https://www.nightcapaustin.com/menu/">hours</a><a href="https://www.nightcapaustin.com/location/nightcap/">hours</a><a href="https://6street.com/listing/nightcap/">scene</a>
-      <span>checked 2026-08-15</span></div>
+    <summary>Nightcap &mdash; the room, and how the hours were checked</summary>
+    <p>Ten years old and, in its own words, 'known as a late-night, date-night spot', with a 'cozy atmosphere' the bar calls 'welcoming, romantic and also a great place to dine solo'. It describes itself as hard to classify as bar or restaurant - 'a nightly dinner party at your friend's house' - and the food menu backs that up: a $98 wagyu and a $36 market fish sit alongside the cocktail list, so this is not a bar-snacks operation. Private and semi-private areas plus a large outdoor patio. Bar seat count is not published. Open Tue-Wed to 10pm and Thu-Sat to midnight; closed Sunday and Monday.</p>
+    <ul class="facts"><li>Valhalla vodka martinis, dirty or dry, served up ($5)</li><li>signature cocktails - Before The Pickle Gets Tickled, Whiskey Business, Squirt Alert, Rye You No Call - reduced from $14-16 ($10)</li><li>zero-proof mocktails, reduced from $15 ($10)</li><li>house bubbles, house white, house red by the glass ($30 bottle) ($7)</li><li>Miller Lite, Modelo Especial, reduced from $6 ($5)</li><li>cheese &amp; charcuterie cut from $28 to $18; crispy Brussels sprouts, the dip plate, arroz con pollo and crispy polenta each cut from $16-20 to $10 ($10)</li></ul>
+    <p class="vnote"><strong>How this was checked:</strong> Upgraded from 'likely'. The previous record was A6's relay through a domain-restricted search; two of Nightcap's own menu pages have now been opened and read. The food menu's happy hour tab is headed 'Tuesday – Friday 5:00 PM – 7:00 PM' and the drink menu's happy hour section is headed 'TUESDAY - FRIDAY 5:00PM - 7:00PM', so the Friday window genuinely runs to 19:00 and the '5-7 not 5-6' question the brief raised is settled. Friday remains the only qualifying day, and I checked the alternative rather than assuming it: the site's own hours are Tue-Wed 5pm-10pm, Thu-Sat 5pm-midnight, closed Sunday and Monday - so the bar IS open on Saturday, it simply has no Saturday happy hour on either menu. The old record's Sunday 'Burgers and Burgundy' footnote can be dropped; nothing on the current site mentions it, and the bar is closed Sundays. Discount detail is new and read off the live drink and food menus rather than carried over. The old 6street.com scene source was removed - that host is off the allowlist and returned nothing - and replaced with Nightcap's own /about page.</p>
+    <div class="links"><a href="https://www.nightcapaustin.com/">nightcapaustin.com (hours)</a><a href="https://nightcapaustin.com/food-menu">nightcapaustin.com/food-menu (hours)</a><a href="https://nightcapaustin.com/drink-menu">nightcapaustin.com/drink-menu (hours)</a><a href="https://nightcapaustin.com/about">nightcapaustin.com/about (scene)</a><span>checked 2026-08-15</span></div>
   </details>
-</article>
-<article class="card" data-days="sun" data-hood="downtown" data-late="0">
+</article></div></section><section class="group" id="call-ahead"><div class="ghead"><h2 class="gtitle">Call ahead first</h2><p class="gsub">These look right, but something could not be pinned down. Ring the bar before you make the trip.</p></div><p class="gempty" hidden>Nothing in this group matches those filters.</p><div class="cards">
+<article class="card" id="j-prime-steakhouse-austin" aria-labelledby="v-j-prime-steakhouse-austin" data-days="fri sat sun"
+  data-hood="downtown" data-late="0">
   <div class="chead">
     <div>
-      <div class="cname">Otopia Rooftop Lounge</div>
-      <p class="meta">Downtown &middot; american, barbecue, cocktails &middot; 1901 San Antonio St, 11th Floor</p>
+      <h3 class="cname" id="v-j-prime-steakhouse-austin">J-Prime Steakhouse Austin<span class="badge call">Call ahead</span></h3>
+      <p class="meta">Downtown &middot; steakhouse, american, south american &middot; 301 Brazos St, Suite 150</p>
+    </div>
+    <span class="price">$$$$</span>
+  </div>
+  <div class="axis">
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Fri</span><div class="rail"><span class="bar" style="left:6.25%;width:31.25%"><span class="wlabel">4:30pm-7pm</span></span></div></div><div class="track"><span class="daytag">Sat</span><div class="rail"><span class="bar" style="left:6.25%;width:31.25%"><span class="wlabel">4:30pm-7pm</span></span></div></div><div class="track"><span class="daytag">Sun</span><div class="rail"><span class="bar" style="left:6.25%;width:56.25%"><span class="wlabel">4:30pm-9pm</span></span></div></div>
+    <p class="axisnote">Fri 4:30pm-7pm; Sat 4:30pm-7pm; Sun 4:30pm-9pm</p>
+  </div>
+  <p class="summary">A bar-only Social Hour at a downtown steakhouse that runs to 7pm Friday and Saturday and all the way to close on Sunday - roughly $12 drinks and $15 plates.</p>
+  <div class="doubt"><p><strong>Call before you go.</strong> A first-party page was opened, but it does not settle the times above.</p><details><summary>What exactly is unresolved</summary><p>Two things are unresolved and neither of them changes whether the venue qualifies, only the precise numbers. First, the venue's own domain jprimesteakhouse.com is denied by this environment's egress gateway (403 to CONNECT, logged in the proxy's failure list), so the hours come from its OpenTable page instead - a first-party host, and the 'Social Hour (Bar Only)' block there is restaurant-supplied menu content, not listing metadata. That page would not render through curl and had to be read through WebFetch's markdown conversion; I did not see the raw HTML. Second, the start time is contested: the menu heading says 4:30pm, while a reviewer-derived FAQ blurb on the same page says '4-7 PM', and search snippets from Yelp and Tripadvisor also say 4-7. Friday and Saturday qualify under either reading (both end at 7pm) and Sunday qualifies under either (it runs to close, posted at 9pm). What to ring and ask: whether Social Hour starts at 4:00 or 4:30, and whether the Sunday 'til close' window really does run the full five hours. Note also a minor conflict on the Saturday closing time - the OpenTable hours block says 10pm, search snippets say 10:30pm.</p></details></div>
+  <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Bar only</li><li>Lively</li></ul>
+  <p class="solo">Solo at the bar <b>4/5</b> &mdash; A bar-only happy hour is by construction a solo-friendly one - the seat you need is the seat the deal is attached to. Rated 4 rather than 5 only because nothing first-party describes the bar itself.</p>
+  <details>
+    <summary>J-Prime Steakhouse Austin &mdash; the room, the deal and the sources</summary>
+    <p>The deal is fenced to the bar - the menu heading itself reads 'Social Hour (Bar Only)' - so this is a bar-seat proposition inside a full-dress downtown steakhouse rather than something you can take to a table. The restaurant positions itself as a traditional American steakhouse crossed with South American cooking, trading on wagyu and dry-aged cuts. Room specifics (bar length, seat count, noise) could not be established from any page reachable from this environment and are not asserted.</p>
+    <ul class="facts"><li>select drinks ($12)</li><li>discounted appetizers ($15)</li></ul>
+    
+    <div class="links"><a href="https://www.opentable.com/r/j-prime-steakhouse-austin-core-austin">opentable.com/r/j-prime-steakhouse… (hours)</a><span>checked 2026-08-15</span></div>
+  </details>
+</article>
+<article class="card" id="lenoir" aria-labelledby="v-lenoir" data-days="fri sat sun"
+  data-hood="south-congress" data-late="0">
+  <div class="chead">
+    <div>
+      <h3 class="cname" id="v-lenoir">Lenoir<span class="badge call">Call ahead</span></h3>
+      <p class="meta">South Congress &amp; Bouldin &middot; new american, goan, farm-to-table &middot; 1807 S 1st St</p>
     </div>
     <span class="price">$$$</span>
   </div>
   <div class="axis">
-    <div class="ticks"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
-    <div class="track"><span class="daytag">Sun</span><div class="bar" style="left:12.5%;width:62.5%"><span class="wlabel">5pm-10pm</span></div></div>
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Fri</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div><div class="track"><span class="daytag">Sat</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div><div class="track"><span class="daytag">Sun</span><div class="rail"><span class="bar" style="left:12.5%;width:18.75%"><span class="wlabel">5pm-6:30pm</span></span></div></div>
+    <p class="axisnote">Fri 5pm-6:30pm; Sat 5pm-6:30pm; Sun 5pm-6:30pm</p>
   </div>
-  <p class="summary">Smokin' Sunday runs 5-10pm on the Otis Hotel's eleventh-floor rooftop with burnt ends, pork sliders and spicy mezcal margaritas all at $12.</p>
-  <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Whole room</li><li>Lively</li></ul>
-  <p class="solo">Solo at the bar <b>3/5</b> &mdash; Rooftop pool lounges are lounge-seating venues more than counter venues, which makes solo dining less natural here than at a proper hotel bar. The bar itself should still be walk-up-able. Seat count and counter-dining were not confirmed.</p>
+  <p class="summary">Half-price bottles of wine under $80, drunk outside under the oaks in the wine garden, 5pm to 6:30pm every day except Monday - one of the very few South Austin happy hours whose weekend window is not over before 6pm.</p>
+  <div class="doubt"><p><strong>Call before you go.</strong> Nobody could open this venue's own page. The times above are the venue's own wording as a search index returned it.</p><details><summary>What exactly is unresolved</summary><p>The unresolved thing is the end time, and it decides everything. Four separate domain-restricted searches of lenoirrestaurant.com returned the same first-party string - 'Outdoor Happy Hour: Tues-Sun: 5-6:30pm' - which puts Friday, Saturday and Sunday 30 minutes past the 18:00 cutoff and is why this venue is here. One of those four renderings offered a variant, 'weekdays 4:30pm to 6:30pm', which also clears 18:00 and also includes Friday, so it does not change the outcome. Against that, atxfyi's Austin happy hour guide - which I opened directly and read in full - lists Lenoir as 'thur - sun 5:00pm to 6:00pm'. That reading ends at exactly 18:00 and FAILS the filter outright. A fourth source, a LocalSugar blog post, says Tue-Sat 5-7pm, which would pass. So: three of four readings qualify, the one that does not is a third-party listing aggregator, and per the methodology a tier B listing may corroborate hours but may never establish them. I could not settle it by opening the page, because lenoirrestaurant.com is not on the egress allowlist - curl returns 000, WebFetch returns EGRESS_BLOCKED, Wayback replay returns 403, the Instagram account (@lenoiratx) redirects to a login wall, and Resy serves only a JavaScript shell. That is the whole reason this is `likely` and not `verified`. Ring 512-215-9778 and ask what time the wine garden happy hour ends on a Friday; if the answer is 6pm rather than 6:30pm this venue does not belong in the guide at all. Second, smaller doubt: the deal itself is described first-party only as the timing, and the 'half off bottles of wine under $80 outside' detail comes from atxfyi rather than the restaurant, so treat the discount description as indicative. No discounted food menu could be confirmed.</p></details></div>
+  <ul class="facts"><li>walk-ins fine</li><li>Smart casual</li><li>Patio</li><li>Conversational</li></ul>
+  <p class="solo">Solo at the bar <b>3/5</b> &mdash; Middling, and honestly so. The wine garden is walk-in and unstuffy, which helps, but there is no bar counter to sit at during the happy hour - the window lives at outdoor tables, and a solo diner at a garden table for two in a date-night room is more conspicuous than a solo diner at a counter. Good if you want to read with a glass; not the room to go to for the counter-seat anonymity the anchor venue offers.</p>
   <details>
-    <summary>The room, and what isn't confirmed</summary>
-    <p>An eleventh-floor rooftop pool and lounge, described on its own page as the Campus District's only rooftop pool and lounge, with sunset views as the organizing draw. The Sunday window opens exactly at the venue's 5:00pm Sunday open and runs to 10:00pm against an 11:00pm close, so it covers essentially the whole Sunday service rather than a carved-out slice. A pool-deck room is louder and more open-air than a bar room and the seating is lounge-shaped rather than counter-shaped.</p>
-    <ul class="facts"><li>Burnt ends and pork sliders ($12)</li><li>Spicy mezcal margaritas ($12)</li></ul>
-    <p class="unres"><strong>Unresolved:</strong> Tier S only — otopiarooftop.com could not be opened directly (egress 403), so currency is unconfirmed. Call ahead. Judgment call flagged for the merge step: 'Smokin' Sunday' is a named Sunday day-part promotion rather than a window the venue labels 'happy hour', so if this guide is strict about the happy-hour label it may belong in rejected as not_a_real_hh. I included it because it is a genuine time-boxed discount on a weekend evening, which is what the filter actually tests for. The venue's actual 'Golden Hour' happy hour is Monday-Thursday and FAILS the weekend filter, and the Friday half-off frozen cocktails run noon-5pm and FAIL the evening filter — neither is recorded above. Note also the address is the UT campus district, not literally downtown; 'downtown' is the closest available neighborhood value. Bar seat count unverified.</p>
-    <div class="links"><a href="https://www.otopiarooftop.com/">Website</a><a href="https://www.otopiarooftop.com/events">hours</a><a href="https://www.otopiarooftop.com/">hours</a><a href="https://www.otopiarooftop.com/">scene</a>
-      <span>checked 2026-08-15</span></div>
+    <summary>Lenoir &mdash; the room, the deal and the sources</summary>
+    <p>Two rooms that behave completely differently. The dining room is a renovated old bungalow on South First - The Infatuation describes it as rustic and cosy enough that 'you'll feel like you can kick your shoes off', about forty seats of white-draped tables and low light, and it is a reservation room rather than a walk-in one. The happy hour is not in there: it is outside, in what the restaurant calls the wine garden, a large oak-shaded yard behind the bungalow strung with lights, with loose garden furniture rather than a counter. That is the whole character of this window - you are drinking a half-price bottle at a table under a tree, not perching at a bar. The Infatuation (tier C, November 2024) files the room under Bouldin and tags it for 'Drinking Great Wine', 'Sitting Outside' and 'Happy Hours', and rates it 8.5. The kitchen is Todd Duplechan and Jessica Maher's, Goan-influenced and aggressively spiced, offered a la carte or as a five-course chef's choice tasting menu.</p>
+    <ul class="facts"><li>half off bottles of wine priced under $80, served outside in the wine garden</li><li>small plates from the a la carte menu are available alongside the wine garden window; no separate discounted food menu could be confirmed first-party</li></ul>
+    
+    <div class="links"><a href="https://www.lenoirrestaurant.com/">lenoirrestaurant.com (hours)</a><a href="https://www.lenoirrestaurant.com/menu/">lenoirrestaurant.com/menu (hours)</a><a href="https://atxfyi.com/happy-hours">atxfyi.com/happy-hours (general)</a><a href="https://www.theinfatuation.com/austin/reviews/lenoir">theinfatuation.com/austin/reviews/lenoir (scene)</a><span>checked 2026-08-15</span></div>
   </details>
-</article></main>
+</article>
+<article class="card" id="jeffreys" aria-labelledby="v-jeffreys" data-days="sun"
+  data-hood="clarksville-west" data-late="0">
+  <div class="chead">
+    <div>
+      <h3 class="cname" id="v-jeffreys">Jeffrey's<span class="badge call">Call ahead</span></h3>
+      <p class="meta">Clarksville &amp; West Sixth &middot; steakhouse, american, fine dining &middot; 1204 W Lynn St</p>
+    </div>
+    <span class="price">$$$$</span>
+  </div>
+  <div class="axis">
+    <div class="ticks" aria-hidden="true"><span class="tick" style="left:0.0%">4pm</span><span class="tick" style="left:25.0%">6pm</span><span class="tick" style="left:50.0%">8pm</span><span class="tick" style="left:75.0%">10pm</span></div>
+    <div class="track"><span class="daytag">Sun</span><div class="rail"><span class="bar" style="left:6.25%;width:81.25%"><span class="wlabel">4:30pm-11pm</span></span></div></div>
+    <p class="axisnote">Sun 4:30pm-11pm</p>
+  </div>
+  <p class="summary">Sunday is the night: 50% off every bottle of wine in one of the largest cellars in Texas, running the whole service from 4:30pm to close. Monday's lounge equivalent is 25% off bar food and wines by the glass.</p>
+  <div class="doubt"><p><strong>Call before you go.</strong> Nobody could open this venue's own page. The times above are the venue's own wording as a search index returned it.</p><details><summary>What exactly is unresolved</summary><p>Three things are unresolved and none of them is the existence of the Sunday window. (1) TIER. jeffreysofaustin.com is not on this run's egress allowlist - the gateway answered 403 to CONNECT for both the apex and www, and WebFetch returned EGRESS_BLOCKED - so no page could be opened and the hours rest on a domain-restricted search of jeffreysofaustin.com, which is tier S and caps this entry at 'likely' by rule. Two separately-phrased restricted searches returned the same Sunday and Monday structure, and OpenTable independently lists 'Sunday Wine Night ... 50% off all bottles ... Sun - 4:30 PM - 11:00 PM', so the convergence is what carries this, not any single snippet. (2) END TIME. The venue's own text says only 'all night'; the 23:00 end is OpenTable's figure and matches the dining room's stated 11pm close, but the kitchen close and the wine-deal cutoff may differ - ask when you book. (3) A SEPARATE, UNCONFIRMED WINDOW. Aggregators (do512, totalhappyhour, a Yelp Q&amp;A) claim a 4:30-6:30pm bar happy hour running Tuesday to Saturday with half-price bar food and $2 off drinks, which would add qualifying Friday and Saturday windows. Not one first-party source mentions it, some of that copy looks years old, and it is deliberately NOT recorded in hh_schedule. If it is real, this venue is considerably better than this record says. Finally, note the deal's nature: it is a 50%-off-bottles night in the dining room, not a discounted bar menu, and it is Jeffrey's own copy that calls it happy hour.</p></details></div>
+  <ul class="facts"><li>walk-ins fine</li><li>Dressy</li><li>Whole room</li><li>Conversational</li></ul>
+  <p class="solo">Solo at the bar <b>3/5</b> &mdash; There is a real bar with its own menu and editorial specifically recommends sitting at it, which makes eating alone workable. But the qualifying Sunday deal is 50% off bottles, which is awkward value for one person, and the room is a special-occasion dining room rather than a counter.</p>
+  <details>
+    <summary>Jeffrey's &mdash; the room, the deal and the sources</summary>
+    <p>A 1975 Clarksville institution reworked by McGuire Moorman with designer Mark Ashby. The Infatuation describes a wood-panelled hallway opening onto an intimate dining room of long red leather booths, dark green walls and stacks of old books, and calls the room remarkably cozy; CultureMap's line is to 'opt for a seat in the sexy bar at Jeffrey's, where the service is as excellent as the dining room's', and notes you can usually grab a bar seat if you turn up early, which also unlocks the bar menu and its pan-seared steak. Time Out named it the most romantic restaurant in the country. This is a jacket-optional but genuinely dressed-up room; the Sunday wine night is a dining-room deal rather than a bar-stool one, so it reads as a long seated evening rather than a drop-in.</p>
+    <ul class="facts"><li>50% off all bottles of wine in the cellar (Sunday, all night)</li><li>25% off wines by the glass in the Lounge (Monday, all night)</li><li>25% off bar food in the Lounge (Monday, all night)</li></ul>
+    
+    <div class="links"><a href="https://jeffreysofaustin.com/">jeffreysofaustin.com (hours)</a><a href="https://www.opentable.com/r/jeffreys-restaurant-austin">opentable.com/r/jeffreys-restauran… (general)</a><a href="https://www.theinfatuation.com/austin/reviews/jeffreys">theinfatuation.com/austin/reviews/jeffr… (scene)</a><a href="https://austin.culturemap.com/08-12-13-jeffreys-josephine-house-best-new-restaurants-in-america-bon-appetit/">austin.culturemap.com/08-12-13-jeffreys-jo… (scene)</a><span>checked 2026-08-15</span></div>
+  </details>
+</article></div></section>
 <p class="empty" id="empty" hidden>Nothing matches those filters. Try clearing a night or an area.</p>
+</main>
 
 <footer>
   <h2>What got dropped, and why</h2>
-  <p>The filter removed <span class="count">115</span> venues. The most common
-  reason by far is a window that ends at exactly 6:00pm &mdash; the Austin house style,
-  and useless for a weekend evening. Eight are simply gone, including everything inside
-  the South Congress Hotel, which shut for a year of renovation.</p>
-  <ul class="dropped"><li><b>Aba</b> &mdash; ends too early</li><li><b>Arlo Grey (The LINE Austin)</b> &mdash; ends too early</li><li><b>Aviary Wine &amp; Kitchen</b> &mdash; ends too early</li><li><b>Clark's Oyster Bar</b> &mdash; ends too early</li><li><b>El Alma</b> &mdash; ends too early</li><li><b>Este</b> &mdash; ends too early</li><li><b>Hillside Farmacy</b> &mdash; ends too early</li><li><b>Josephine House</b> &mdash; ends too early</li><li><b>L'Oca d'Oro</b> &mdash; ends too early</li><li><b>Launderette</b> &mdash; ends too early</li><li><b>Lonesome Rose</b> &mdash; ends too early</li><li><b>Loro</b> &mdash; ends too early</li><li><b>Lucky Robot</b> &mdash; ends too early</li><li><b>Odd Duck</b> &mdash; ends too early</li><li><b>P6 Rooftop (The LINE Austin)</b> &mdash; ends too early</li><li><b>Perla's Seafood and Oyster Bar</b> &mdash; ends too early</li><li><b>Salty Sow</b> &mdash; ends too early</li><li><b>Suerte</b> &mdash; ends too early</li></ul>
+  <p>The filter removed <span class="count">117</span> venues, and a further
+  <span class="count">18</span> could not be checked at all. The most common
+  reason is a window that ends at or before 6pm &mdash; the Austin house style, and
+  useless for a weekend evening &mdash; at <span class="count">37</span> of
+  <span class="count">135</span>. <span class="count">12</span> are simply
+  gone, including everything inside the South Congress Hotel, which shut for a year of
+  renovation.</p>
+  <ul class="dropped"><li><b>Aba</b> &mdash; ends too early</li><li><b>Arlo Grey (The LINE Austin)</b> &mdash; ends too early</li><li><b>Arriba Abajo</b> &mdash; ends too early</li><li><b>Aviary Wine &amp; Kitchen</b> &mdash; ends too early</li><li><b>Bufalina</b> &mdash; ends too early</li><li><b>Cafe Josie</b> &mdash; closed</li><li><b>Cafe No Se</b> &mdash; closed</li><li><b>Carpenter Hotel</b> &mdash; ends too early</li><li><b>Clark's Oyster Bar</b> &mdash; ends too early</li><li><b>Corner (JW Marriott Austin)</b> &mdash; ends too early</li><li><b>El Alma</b> &mdash; ends too early</li><li><b>Maie Day</b> &mdash; closed</li><li><b>Otoko</b> &mdash; closed</li><li><b>South Congress Cafe</b> &mdash; closed</li><li><b>South Congress Hotel Lobby Bar</b> &mdash; closed</li><li><b>Trace (W Austin)</b> &mdash; closed</li><li><b>Vespaio / Enoteca Vespaio</b> &mdash; closed</li><li><b>Vixen's Wedding</b> &mdash; closed</li><li>&hellip;and 31 more in <code>data/rejected.json</code></li></ul>
   <p>Full reasoning for every inclusion and exclusion, with sources, is in the
   repository alongside the data this page is built from.</p>
 </footer>
@@ -411,7 +518,9 @@ footer p{margin:.5rem 0 0}
 <script>
 const state={days:new Set(),hoods:new Set(),late:false};
 const cards=[...document.querySelectorAll('.card')];
+const groups=[...document.querySelectorAll('.group')];
 const tally=document.getElementById('tally');
+const empty=document.getElementById('empty');
 
 function apply(){
   let shown=0;
@@ -424,10 +533,17 @@ function apply(){
     card.hidden=!show;
     if(show)shown++;
   }
-  document.getElementById('empty').hidden=shown>0;
-  tally.textContent=shown===cards.length
+  for(const group of groups){
+    const any=[...group.querySelectorAll('.card')].some(c=>!c.hidden);
+    group.hidden=!any&&shown===0;
+    const note=group.querySelector('.gempty');
+    if(note)note.hidden=any;
+  }
+  empty.hidden=shown>0;
+  const msg=shown===cards.length
     ?`Showing all ${cards.length} venues`
     :`Showing ${shown} of ${cards.length} venues`;
+  if(tally.textContent!==msg)tally.textContent=msg;
 }
 
 for(const chip of document.querySelectorAll('.chip')){
@@ -441,5 +557,9 @@ for(const chip of document.querySelectorAll('.chip')){
     apply();
   });
 }
+const bar=document.querySelector('.filters');
+if(bar){const setStick=()=>document.documentElement.style.setProperty(
+  '--stick',(bar.offsetHeight+16)+'px');setStick();
+  addEventListener('resize',setStick);}
 apply();
 </script>

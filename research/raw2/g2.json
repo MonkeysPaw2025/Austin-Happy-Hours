@@ -1,0 +1,240 @@
+{
+  "agent": "g2",
+  "scope": "South Congress / Bouldin / Travis Heights / South First and South Lamar / Zilker - closing out the sixteen candidates the previous run left unscreened under `unverifiable_source`. Kitsu Nori and Uchi were excluded by the brief as another agent's.",
+  "notes": "Sixteen assigned candidates, fifteen resolved and one left genuinely open. One venue qualifies: Lenoir. The re-run's network access changed the picture materially - two candidates (Soto, June's All Day) were killed outright by pages I opened myself and read in full, which is the tier A evidence the previous run could never obtain. Four turned out to be closed businesses, three of which the previous run had no way to detect.\n\nIMPORTANT - the egress allowlist is narrower than this district needs. Of my sixteen venues only two (sotosouthlamar.com, junesallday.com) are on `docs/network-allowlist.txt`. Every other venue domain - winebelly.com, austinwinebelly.com, elizabethstreetcafe.com, vespaioaustin.com, vespaioristorante.com, summerhouseonmusiclane.com, bunkhousehotels.com, equipmentroom.com, mattiesaustin.com, stillaustin.com, lenoirrestaurant.com, swayaustin.com, southcongresscafe.com, carpenterhotel.com, coltonhousehotel.com, thelorenhotels.com - returned 000 to curl and EGRESS_BLOCKED to WebFetch. Wayback is a dead end too: archive.org's availability API answers (200) and confirms snapshots exist, but web.archive.org itself returns 403 to every replay request. Instagram redirects to a login wall (429/401) and Yelp returns 403 behind a JS check, so the allowlisted first-party fallbacks do not actually work either. Everything below that is not Soto or June's therefore rests on domain-restricted search of the venue's own host - tier S - which is why the one qualifying venue is capped at `likely`.\n\nJudgment calls the coordinator should look at:\n(1) LENOIR is the only qualifier and it is a genuine conflict case, not a clean one. Four separate domain-restricted searches of lenoirrestaurant.com all return 'Outdoor Happy Hour: Tues-Sun: 5-6:30pm', which qualifies on Fri/Sat/Sun by half an hour. But atxfyi's Austin happy hour guide - which I opened directly and read - says 'lenoir ... hh hours: thur - sun 5:00pm to 6:00pm', which ends at exactly 18:00 and FAILS. A local blog gives a third reading, Tue-Sat 5-7pm, which would pass. Three of four readings pass; the one that fails is a listing aggregator, and per the methodology a tier B listing may corroborate but never establish hours. I have published it as `likely` with the whole conflict spelled out, because the entire question is a 30-minute end time I could not open a page to settle. If the coordinator wants to be maximally strict, this is the record to cut.\n(2) HOTEL MAGDALENA / EQUIPMENT ROOM is the one candidate I am leaving open rather than killing, and it is a real lead, not a shrug. Bunkhouse's own Hotel Magdalena happy hour page carries '$3 off all glasses of sake + wine from 5 - 7 PM at Equipment Room' - a window that clears 18:00 comfortably - but no rendering I could obtain names the days, and Equipment Room's own site does not surface the happy hour at all. Equipment Room is open Fri 5pm-2am and Sat 2pm-2am and closed Sundays, so a Fri/Sat 5-7pm window is entirely plausible and would qualify. It needs bunkhousehotels.com or equipmentroom.com added to the allowlist, or a phone call. Hotel Magdalena is NOT caught up in the South Congress Hotel closure - it is trading normally.\n(3) STILL AUSTIN I rejected on geography rather than hours. 440 E St Elmo Rd is zip 78745, south of Ben White/US-290 in the St. Elmo industrial district, roughly four miles south of Lady Bird Lake and well outside any of the six neighborhood slugs the schema allows. It is the same kind of call as excluding the Domain. Flagging it explicitly because it is a judgment call, not a fact.\n(4) SUMMER HOUSE ON MUSIC LANE fails under both available readings, which is worth noting because they disagree: its own site says Mon-Thu 3-6PM (fails on days AND on the 18:00 boundary) while Bunkhouse's page says 'daily happy hour 3 - 5 PM' (fails on time). Either way it is out, so the disagreement does not need resolving.\n(5) THE LOREN AT LADY BIRD I judged in scope - 1211 W Riverside is on the south bank of Lady Bird Lake, walking distance from downtown, adjacent to Bouldin - so I rejected it on the merits rather than on geography. Its own site publishes a full service schedule (breakfast/brunch/lunch/bar snacks/dinner) with no happy hour in it at all.\n(6) Four permanent closures found: Winebelly (Jan 2022), Vespaio Ristorante (Feb 2026) and Enoteca Vespaio (2022), and South Congress Cafe (2021). South Congress Cafe's domain now serves a Peoria, Illinois family-law site and an 'Account Suspended' page, which is about as clear as a signal gets. Elizabeth Street Cafe's domain has similarly been overrun by SEO blog spam ('Eliza Beth Street Cafe', posts about Deerfield Beach cakes and Las Vegas Italian restaurants), but the restaurant itself is trading - Yelp updated August 2026 - so that one is a domain problem, not a closure.",
+  "venues": [
+    {
+      "id": "lenoir",
+      "name": "Lenoir",
+      "neighborhood": "south-congress",
+      "category": "chef-driven",
+      "address": {
+        "street": "1807 S 1st St",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78704"
+      },
+      "cuisine": [
+        "new american",
+        "goan",
+        "farm-to-table"
+      ],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {
+          "day": "tue",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "Outdoor Happy Hour in the wine garden. Weekday - recorded for completeness, does not qualify."
+        },
+        {
+          "day": "wed",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "Outdoor Happy Hour in the wine garden. Weekday - does not qualify."
+        },
+        {
+          "day": "thu",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "Outdoor Happy Hour in the wine garden. Weekday - does not qualify."
+        },
+        {
+          "day": "fri",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "Qualifies - runs 30 minutes past 18:00. The end time is the disputed value; see verification_notes."
+        },
+        {
+          "day": "sat",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "Qualifies - runs 30 minutes past 18:00. The end time is the disputed value; see verification_notes."
+        },
+        {
+          "day": "sun",
+          "start": "17:00",
+          "end": "18:30",
+          "scope": "patio",
+          "notes": "Qualifies. Sunday dinner service ends earlier (9pm) than the rest of the week. Closed Mondays, so there is no Monday window."
+        }
+      ],
+      "hh_deal_summary": "Half-price bottles of wine under $80, drunk outside under the oaks in the wine garden, 5pm to 6:30pm every day except Monday - one of the very few South Austin happy hours whose weekend window is not over before 6pm.",
+      "discounts": [
+        {
+          "category": "wine",
+          "detail": "half off bottles of wine priced under $80, served outside in the wine garden",
+          "example_price": ""
+        },
+        {
+          "category": "food",
+          "detail": "small plates from the a la carte menu are available alongside the wine garden window; no separate discounted food menu could be confirmed first-party",
+          "example_price": ""
+        }
+      ],
+      "hh_area": "patio_only",
+      "bar_seating": {
+        "seats_estimate": null,
+        "walk_in_friendly": true,
+        "counter_dining": false
+      },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": [
+          "wine-garden",
+          "patio",
+          "chef-driven",
+          "date-night",
+          "outdoor"
+        ],
+        "crowd_profile": "Two rooms that behave completely differently. The dining room is a renovated old bungalow on South First - The Infatuation describes it as rustic and cosy enough that 'you'll feel like you can kick your shoes off', about forty seats of white-draped tables and low light, and it is a reservation room rather than a walk-in one. The happy hour is not in there: it is outside, in what the restaurant calls the wine garden, a large oak-shaded yard behind the bungalow strung with lights, with loose garden furniture rather than a counter. That is the whole character of this window - you are drinking a half-price bottle at a table under a tree, not perching at a bar. The Infatuation (tier C, November 2024) files the room under Bouldin and tags it for 'Drinking Great Wine', 'Sitting Outside' and 'Happy Hours', and rates it 8.5. The kitchen is Todd Duplechan and Jessica Maher's, Goan-influenced and aggressively spiced, offered a la carte or as a five-course chef's choice tasting menu.",
+        "noise_level": "conversational",
+        "peak_times": [
+          "fri 17:30-18:30",
+          "sat 17:30-18:30",
+          "sun 17:30-18:30"
+        ]
+      },
+      "solo_friendly": {
+        "rating": 3,
+        "notes": "Middling, and honestly so. The wine garden is walk-in and unstuffy, which helps, but there is no bar counter to sit at during the happy hour - the window lives at outdoor tables, and a solo diner at a garden table for two in a date-night room is more conspicuous than a solo diner at a counter. Good if you want to read with a glass; not the room to go to for the counter-seat anonymity the anchor venue offers."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "phone",
+        "url": "https://www.lenoirrestaurant.com/reservations"
+      },
+      "website": "https://www.lenoirrestaurant.com/",
+      "sources": [
+        {
+          "url": "https://www.lenoirrestaurant.com/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Outdoor Happy Hour: Tues-Sun: 5-6:30pm. Dinner Tuesday - Saturday 5 - 10:30pm, Sunday 5 - 9pm. Closed Mondays.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.lenoirrestaurant.com/menu/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "The restaurant is closed Mondays, open Tuesday-Saturday 5-10:30pm, Sunday 5-9pm, with outdoor happy hour Tuesday through Sunday from 5-6:30pm.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://atxfyi.com/happy-hours",
+          "tier": "B",
+          "type": "listing",
+          "claim": "general",
+          "quote": "lenoir | $$$ 1807 s 1st st, austin, tx 78704 ... hh hours: thur - sun 5:00pm to 6:00pm specials: half off bottles of wine under $80 outside",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.theinfatuation.com/austin/reviews/lenoir",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "Lenoir will make you want to linger. Maybe it's their rustic dining room in a cute, renovated old bungalow on South First Street. Or the large outdoor wine garden shaded by massive oak trees. Wherever you're seated, you'll feel like you can kick your shoes off and get cozy. Perfect for: Date Nights, Drinking Great Wine, Sitting Outside, Happy Hours. 1807 S 1st St, Austin, TX 78704. Bouldin, South Austin. Rated 8.5, Nicolai McCrary, November 26, 2024.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "The unresolved thing is the end time, and it decides everything. Four separate domain-restricted searches of lenoirrestaurant.com returned the same first-party string - 'Outdoor Happy Hour: Tues-Sun: 5-6:30pm' - which puts Friday, Saturday and Sunday 30 minutes past the 18:00 cutoff and is why this venue is here. One of those four renderings offered a variant, 'weekdays 4:30pm to 6:30pm', which also clears 18:00 and also includes Friday, so it does not change the outcome. Against that, atxfyi's Austin happy hour guide - which I opened directly and read in full - lists Lenoir as 'thur - sun 5:00pm to 6:00pm'. That reading ends at exactly 18:00 and FAILS the filter outright. A fourth source, a LocalSugar blog post, says Tue-Sat 5-7pm, which would pass. So: three of four readings qualify, the one that does not is a third-party listing aggregator, and per the methodology a tier B listing may corroborate hours but may never establish them. I could not settle it by opening the page, because lenoirrestaurant.com is not on the egress allowlist - curl returns 000, WebFetch returns EGRESS_BLOCKED, Wayback replay returns 403, the Instagram account (@lenoiratx) redirects to a login wall, and Resy serves only a JavaScript shell. That is the whole reason this is `likely` and not `verified`. Ring 512-215-9778 and ask what time the wine garden happy hour ends on a Friday; if the answer is 6pm rather than 6:30pm this venue does not belong in the guide at all. Second, smaller doubt: the deal itself is described first-party only as the timing, and the 'half off bottles of wine under $80 outside' detail comes from atxfyi rather than the restaurant, so treat the discount description as indicative. No discounted food menu could be confirmed.",
+      "anchor_similarity": 1
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Soto South Lamar",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "RESOLVED WITH TIER A - the page the last run could not reach is now open. Fetched https://sotosouthlamar.com/austin-soto-happy-hours-specials directly (HTTP 200, 869 chars) on 2026-08-15. It is a live rolling week-ahead specials calendar and it reads, verbatim: 'Friday August 14th / Happy Hour! Except Holiday / 04:00 PM - 06:00 PM // Saturday August 15th / Happy Hour! Except Holiday / 03:00 PM - 06:00 PM // Sunday August 16th / Happy Hour! Except Holiday / 03:00 PM - 06:00 PM // Monday August 17th / Happy Hour! All Day 10 Course Chef's Special Tasting Menu, Except Holiday / 04:00 PM - 06:00 PM // Tuesday August 18th / Happy Hour! Except Holiday / 04:00 PM - 06:00 PM // Thursday August 20th / Happy Hour! Except Holiday / 04:00 PM - 06:00 PM'. Every single window, weekend included, ends at exactly 18:00, which fails the evening test by the letter of the rule. The last run's two competing readings are both wrong: it is neither '5pm-6:30pm Tuesday-Sunday' nor a flat '4:00-6:00pm' - Friday starts at 4pm and Saturday and Sunday start at 3pm, and all three end at 6pm. Wednesday is absent from the calendar (closed). This is a clean, definitive kill on first-party evidence and it should not be revisited."
+    },
+    {
+      "name": "June's All Day",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "RESOLVED WITH TIER A. Fetched https://junesallday.com/ directly (HTTP 200, 2208 chars) on 2026-08-15; the happy hour block is on the home page and reads verbatim: 'Happy Hour / Mon-Fri, 3pm-5pm / 25% Off All Wine Bottles // Mondays, 5pm-Close / 50% Off Sparkling Wine'. Friday is included and Friday counts as a weekend day, but the window is 15:00-17:00 and is over a full hour before the 18:00 cutoff. The only window that runs into the evening is Mondays 5pm-close, which is not a weekend day. The third-party 'daily 4:00-6:00pm' claim the last run recorded is simply wrong on both the days and the times. Also confirmed first-party for context: Dinner 4-10pm daily, Bar 'Til Late Daily' - but a late bar is not a happy hour. Clean kill."
+    },
+    {
+      "name": "Winebelly",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "The last run's question - is the half-off-bottles thing on Sunday and Monday a real timed happy hour or an untimed bottle promotion - is moot, because the business does not exist. Winebelly, 519 W Oltorf St, closed permanently in January 2022 after opening in 2013; CultureMap and KVUE both reported it at the time, and Yelp carries the listing as 'WINEBELLY - CLOSED'. Foursquare lists it as 'Winebelly (Now Closed)'. Neither winebelly.com nor the site's real host austinwinebelly.com resolves through the egress proxy (000), and austin.culturemap.com is not on the allowlist either, so I could not open the closure article itself - but the closure is corroborated across four independent sources and I am confident in it. For the record, the pre-closure programme was Tue-Fri 4-6pm plus a half-price bottle night Sunday and Monday, so even had it survived the timed happy hour would have failed on the 18:00 boundary and the bottle night was indeed untimed."
+    },
+    {
+      "name": "Elizabeth Street Cafe",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "TESTED, not merely unreached. The restaurant is trading - Yelp's listing was updated August 2026 - but its own domain has been overrun by SEO blog spam ('Eliza Beth Street Cafe', posts about Deerfield Beach custom cakes and Las Vegas Italian restaurants), so elizabethstreetcafe.com is useless as a source and is blocked by the egress proxy in any case (000). Two independent routes give the same happy hour and they agree exactly: a domain-restricted search across the restaurant's first-party and booking presence returns 'happy hour every Monday-Friday from 3-5pm with $3 off specialty cocktails and half-priced appetizers', and atxfyi's happy hour guide - which I opened and read directly - lists 'elizabeth st cafe ... 1501 s. 1st st, austin, tx 78704 ... hh hours: mon - fri 3:00pm to 5:00pm / specials: $3 off specialty cocktails, 1/2 priced appetizers'. Friday counts as a weekend day but 15:00-17:00 ends two hours short of the cutoff, and there is no Saturday or Sunday window at all. Fails."
+    },
+    {
+      "name": "Vespaio / Enoteca Vespaio",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "Both halves of the 1610 S Congress operation are gone. Enoteca Vespaio (1610B), the daytime bistro that carried the 4-6pm half-off-antipasti-and-bottles happy hour, closed in 2022 and was replaced by Chapulin Cantina; Yelp carries it as 'ENOTECA VESPAIO - CLOSED'. Vespaio Ristorante itself closed for good on 28 February 2026 after a 28-year run, reported by CultureMap and AOL and reflected on Yelp as 'VESPAIO RISTORANTE - CLOSED'. Chapulin Cantina, the replacement, is also gone. I could not open vespaioaustin.com or vespaioristorante.com (both 000, neither is on the allowlist) or austin.culturemap.com, but the closure is consistent across every source that mentions it and the February 2026 date is recent enough to be reliable. Nothing to verify here."
+    },
+    {
+      "name": "Summer House on Music Lane",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "TESTED. Fails under both readings available, which is why the reason is `afternoon_only` rather than `no_weekend_hh` - the 18:00 boundary kills it either way. A domain-restricted search of summerhouseonmusiclane.com returns the restaurant's own line 'Happy Hour Monday - Thursday 3 - 6 PM' (no weekend day, and even the weekday window ends at exactly 18:00, which fails). Bunkhouse's Hotel Magdalena happy hour page gives a different figure - 'Enjoy Summer House on Music Lane's daily happy hour 3 - 5 PM featuring $10 spritzes, $6 local cans, and more' - which does include weekend days but ends at 17:00. There is no reading on which a Fri/Sat/Sun window survives past 18:00. Confirmed in territory and confirmed unaffected by the South Congress Hotel closure: it trades normally in the Music Lane / Hotel Magdalena complex. Neither summerhouseonmusiclane.com nor bunkhousehotels.com is on the egress allowlist (both 000), so this rests on tier S rather than a page I opened."
+    },
+    {
+      "name": "Mattie's at Green Pastures",
+      "neighborhood": "south-congress",
+      "rejection_reason": "no_weekend_hh",
+      "note": "TESTED - this was one of the 'never got to it' entries and it can now be closed out. Two domain-restricted searches of mattiesaustin.com surface the service schedule but no happy hour page and no happy hour times at all: 'Wednesday - Friday 5 - 10pm, Saturday 11am - 2pm and 6 - 10pm, Sunday 11am - 2pm, closed Monday and Tuesday'. A general search returns nothing better - OpenTable ticks a generic 'Happy Hour' amenity box for the listing and editorial mentions the string-lit lawn as a nice setting for one, but no source anywhere names a day or a time, which under the methodology means the hours do not exist. Note also that Saturday and Sunday are brunch-only until 6pm and Sunday has no dinner service at all, so there is no evening service on Sunday for a happy hour to attach to. The 1894 mansion and peacock lawn are genuinely upscale; the programme simply is not there."
+    },
+    {
+      "name": "Hotel Magdalena",
+      "neighborhood": "south-congress",
+      "rejection_reason": "unverifiable_source",
+      "note": "THE ONE I AM LEAVING OPEN, and it is a live lead rather than a shrug - please read this before the coordinator writes it off. First, the closure question is answered: Hotel Magdalena is NOT caught up in the Bunkhouse/South Congress Hotel restructuring. It is trading normally - Yelp updated July 2026, the Hyatt property page is live, and the hotel is still running events. Second, the F&B: the property has two outlets, Summer House on Music Lane (rejected separately, fails on time) and Equipment Room, a basement hi-fi listening bar under the hotel doing Japanese jazz-kissa by way of Texas, with sake, wine, cocktails and Asian small plates. Bunkhouse's own Hotel Magdalena happy hour page carries the line 'Enjoy $3 off all glasses of sake + wine from 5 - 7 PM at Equipment Room' - a 17:00-19:00 window that clears the 18:00 cutoff by an hour. What I could not obtain, across four differently-phrased domain-restricted searches of bunkhousehotels.com and equipmentroom.com, is WHICH DAYS. Times with no days is exactly as unusable as days with no times. Supporting context that makes it worth chasing: Equipment Room's trading hours are Mon-Thu 5pm-12am, Fri 5pm-2am, Sat 2pm-2am, closed Sunday - so a 5-7pm happy hour on Friday and Saturday is entirely plausible and would qualify the venue. WHAT I TRIED: curl and WebFetch on bunkhousehotels.com and equipmentroom.com (both 000 / EGRESS_BLOCKED - neither is on the allowlist); hyatt.com's Magdalena dining page, which IS allowlisted but returns 403 to curl and 429 to WebFetch; archive.org's availability API confirmed a 2026-01-19 snapshot of the Bunkhouse happy hour page exists, but web.archive.org returns 403 to every replay attempt; do512's Equipment Room venue page opened fine but carries no happy hour block. NEXT STEP: add bunkhousehotels.com and equipmentroom.com to the allowlist, or call 512-520-5890 and ask which days the sake-and-wine happy hour runs."
+    },
+    {
+      "name": "Still Austin Whiskey Co.",
+      "neighborhood": "south-congress",
+      "rejection_reason": "out_of_scope_area",
+      "note": "TESTED, and rejected on geography - flagging this as a judgment call rather than a fact. 440 E St Elmo Rd is zip 78745, in the St. Elmo warehouse district south of Ben White Boulevard (US-290), roughly four miles south of Lady Bird Lake and about two miles south of where South Congress stops being South Congress. It is not in any of the six neighborhood slugs the schema allows, and admitting it would mean admitting a whole southern industrial-district scene that the guide's 'central Austin only' scope is written to exclude - the same call that keeps out the Domain and Westlake. Secondary finding, in case the coordinator disagrees on scope: no happy hour could be attributed to a first-party page anyway. A domain-restricted search of stillaustin.com returns the tasting room's trading hours - 'Tuesday-Friday 12:00pm - 10:00pm, Saturday 12:00pm - 10:00pm, Sunday 12:00pm - 08:00pm' - and pages for the distillery and the Still Austin Quarter music venue, but no happy hour page and no discounted window with days and times. stillaustin.com is not on the allowlist (000), so that finding is tier S."
+    },
+    {
+      "name": "Sway (South First)",
+      "neighborhood": "south-congress",
+      "rejection_reason": "afternoon_only",
+      "note": "TESTED. A domain-restricted search of swayaustin.com returns the restaurant's own wording: 'Happy hour at Sway is available on weekdays from 4 - 6p. During happy hour, an exclusive snack selection pairs nicely with 1/2 off all signature cocktails, wine, sake + beer.' Friday is inside 'weekdays' and therefore counts as a weekend day under this guide's rule, but 16:00-18:00 ends at exactly 18:00 and fails the evening test by the letter - and there is no Saturday or Sunday window at all, so it fails twice over. The previous run's third-party characterisation was right. Note for the coordinator: do not confuse this with Sway Thai at 3437 Bee Cave Rd in West Lake Hills, which is a different location, is out of scope geographically, and runs a daily 4-6pm window that also fails. swayaustin.com is not on the egress allowlist (000), so this is tier S rather than a page I opened."
+    },
+    {
+      "name": "South Congress Cafe",
+      "neighborhood": "south-congress",
+      "rejection_reason": "permanently_closed",
+      "note": "The upscale-status question the last run flagged is moot - the business closed in 2021 after an 18-year run and was converted into Trudy's Del Mar, which itself lasted about a year and is also gone. The domain is the clearest evidence I found anywhere in this batch: southcongresscafe.com now serves a family-law practice in Peoria, Illinois, its /info.php path returns 'Account Suspended', and the only surviving restaurant pages are orphaned 2018-2019 image and wine-list URLs. Uber Eats and OpenTable still carry stale listings for 1600 S Congress Ave, which is the usual aggregator lag and should not be mistaken for the business trading. Nothing to verify."
+    },
+    {
+      "name": "Carpenter Hotel",
+      "neighborhood": "south-lamar",
+      "rejection_reason": "afternoon_only",
+      "note": "TESTED. A domain-restricted search of carpenterhotel.com returns the hotel's own line for Carpenter Hall: 'happy hour with food and drink specials every day from 2 to 5 PM', with Carpenter Hall open seven days a week for lunch and dinner. 'Every day' clears the weekend test comfortably - Friday, Saturday and Sunday all included - but 14:00-17:00 ends a full hour before the cutoff, so it fails on the evening test. This is an unusually early happy hour even by Austin standards and there is no second, later window on any first-party page I could surface (I checked the Carpenter Bar menu page and the eat-drink section). carpenterhotel.com is not on the egress allowlist (000), so tier S. Clean kill on time."
+    },
+    {
+      "name": "Colton House Hotel",
+      "neighborhood": "south-congress",
+      "rejection_reason": "no_weekend_hh",
+      "note": "TESTED. The property's F&B is Simona's, a lobby coffee-and-cocktail bar - a domain-restricted search of coltonhousehotel.com describes it as serving 'gourmet coffee, expertly crafted cocktails and gourmet grab-and-go snacks' and points visitors to a dining page for current hours, but returns no happy hour page, no discounted window, and no days or times anywhere across the site (I also checked the amenities, FAQ and hotel-happenings pages via the same route). No general search turns up a happy hour either. Two reasons this is a comfortable rejection rather than a maybe: there is no evidence of a happy hour programme existing at all, and even if one did, a lobby bar whose food offer is grab-and-go snacks does not meet the 'serious cocktail or wine bar with real food' bar this guide sets - `not_upscale` would be an equally defensible reason. coltonhousehotel.com is not on the allowlist (000), so tier S."
+    },
+    {
+      "name": "The Loren at Lady Bird",
+      "neighborhood": "south-congress",
+      "rejection_reason": "no_weekend_hh",
+      "note": "TESTED, and rejected on the merits rather than on geography - I judged 1211 W Riverside Dr to be IN scope, since it sits on the south bank of Lady Bird Lake within walking distance of the central business district and immediately adjacent to Bouldin, which makes it no further out than several venues already in the guide. The F&B is Nido, a rooftop restaurant and cocktail lounge with terrace lake views. A domain-restricted search of thelorenhotels.com returns Nido's complete published service schedule - 'Breakfast Mon-Sun 7:00am-11:00am, Brunch Sat-Sun 11:00am-2:30pm, Lunch Mon-Fri 11:00am-2:30pm, Bar Snacks Mon-Sun 2:30pm-5:00pm, Dinner Sun-Thurs 5:00pm-10:00pm, Fri-Sat 5:00pm-11:00pm' - and there is no happy hour in it. The closest thing is the Bar Snacks service, which is a menu period rather than a discount and ends at 17:00 regardless. One conflicting fragment exists: an OpenTable-derived rendering mentions '4-6PM with 25% off pastas and 50% off house made spritzes', but it names no days, is not corroborated by the hotel's own schedule, and would end at exactly 18:00 and fail anyway. Editorial notes the terrace gets busy 'at happy hour and sunset', which is a description of a time of day, not of a programme. thelorenhotels.com is not on the allowlist (000), so tier S."
+    }
+  ]
+}
