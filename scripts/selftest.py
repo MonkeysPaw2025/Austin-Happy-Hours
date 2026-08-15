@@ -330,6 +330,22 @@ def main():
     expect("within one generation, publishing still beats 'could not reach it'",
            len(venues) == 1 and not rejected)
 
+    # Retraction is for rows that were never findings -- the first run filed a
+    # coordination placeholder as an out_of_scope_area rejection.
+    venues, rejected = run_merge({
+        "raw": {"a1.json": {"rejected": [drop("Placeholder Row", "out_of_scope_area",
+                                              "Assigned to another agent.")]}},
+        "raw2": {"c0.json": {"retracted": ["Placeholder Row"]}},
+    })
+    expect("a newer generation can retract a row entirely", not rejected and not venues)
+
+    venues, rejected = run_merge({
+        "raw2": {"c0.json": {"retracted": ["Example Bar"],
+                             "venues": [copy.deepcopy(VALID_VENUE)]}},
+    })
+    expect("retraction never publishes, and loses to a venue in its own generation",
+           len(venues) == 1 and not rejected)
+
     print("\n-- duplicate detection --")
     CHECKS_BEFORE = CHECKS
     errors = run_validator([copy.deepcopy(VALID_VENUE), copy.deepcopy(VALID_VENUE)])

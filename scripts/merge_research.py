@@ -24,6 +24,14 @@ Merge precedence, when two agents disagree about the same venue:
     knowledge and "we could not reach it" is the absence of knowledge.
   - otherwise first writer wins, and the loser's note is appended.
 
+A generation may also list `"retracted": ["<venue name>", ...]`. Those names are
+dropped from the published output entirely rather than re-rejected, and older
+generations may not reintroduce them. That exists for rows which were never
+findings in the first place -- the first run recorded a coordination placeholder
+("assigned to another agent") as an out_of_scope_area rejection, which would
+otherwise render in the guide as a real venue dropped for a real reason.
+Retraction is deliberately narrow: it removes a row, and it cannot publish one.
+
     python3 scripts/merge_research.py
 """
 
@@ -245,6 +253,9 @@ def main():
 
         venues, venue_order = merge_venues(raw_files, warnings)
         rejections, rejection_order = merge_rejected(raw_files)
+        retracted = {rules.slugify(name)
+                     for _, payload in raw_files
+                     for name in payload.get("retracted", [])}
 
         for key in venue_order:
             if key not in decided:
@@ -258,7 +269,12 @@ def main():
                 rejected_map[key] = rejections[key]
                 rejected_order.append(key)
 
-        decided |= set(venue_order) | set(rejection_order)
+        # A retraction removes a row; it never adds one. Marking it decided is
+        # what stops an older generation from putting it back.
+        for key in retracted - set(venue_order):
+            warnings.append("retracted %r (%s)" % (key, generation))
+
+        decided |= set(venue_order) | set(rejection_order) | retracted
 
     venues = [published[key] for key in published_order]
     rejected = [rejected_map[key] for key in rejected_order]

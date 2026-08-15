@@ -40,24 +40,40 @@ Two sections exist to make the rest trustworthy:
   guide is a filter rather than a listicle, and so nobody re-researches the same dead
   happy hour next year.
 
-## Status of this run: nothing is confirmed yet
+## Status: 8 of 11 venues confirmed against a page we opened
 
-**Every one of the 10 venues currently in the guide is marked `likely`, not `verified`.**
+The first run of this research had no outbound network access except GitHub, so no
+restaurant website could be opened directly and **all 10 of its venues shipped
+unconfirmed**. A second run, with an egress allowlist in place, opened the pages. That
+changed the guide substantially rather than merely stamping it:
 
-The research environment for this run had no outbound network access except GitHub, so
-no restaurant website could be opened directly. Hours were instead recovered as each
-venue's own published wording via a search index — genuinely first-party text, but of
-unknown age and never confirmed live. That is what the `S` source tier means, and it is
-capped at `likely` by design: a venue cannot be marked `verified` without a page we
-opened ourselves.
+| | First run | Re-run |
+| --- | --- | --- |
+| Venues published | 10 | 11 |
+| **Confirmed by a directly-opened page** | **0** | **8** |
+| Venues screened | 125 | 146 |
+| Rejected with a substantive reason | 69 | 117 |
+| Rejected as unreachable or untested | 46 | 18 |
 
-The research also stopped early. The session's web search budget ran out with roughly a
-dozen candidates still unscreened; they are listed in `data/rejected.json` under
-`unverifiable_source` with notes saying they were never actually tested rather than
-tested and rejected. A re-run with network access would confirm or drop the current ten
-and close out those gaps.
+**Half of the original ten did not survive.** Uchi's own page now reads `happy hour /
+every day / 4pm - 6pm`, which ends exactly on the cutoff; Arriba Abajo's is Sunday to
+Thursday 3–6pm, and the "daily patio" window its entry rested on does not exist; The
+Driskill Bar no longer advertises a happy hour at all and now opens at 4:30pm, which a
+4–7pm window cannot fit inside; Otopia's Sunday offer has vanished from the one page
+that listed it; and Kalimotxo could not be raised above a page-title fragment in two
+attempts. Six venues were added, four of them confirmed.
 
-So: treat this as a strong shortlist to phone, not a finished reference.
+Three entries remain `likely` and sit in their own "call ahead" section: J-Prime,
+Lenoir and Jeffrey's, each because the venue's own domain could not be opened and the
+evidence is a search-index snippet or a booking-platform page.
+
+The re-run's own limit is now the allowlist rather than the network. It was built from
+the first run's candidate set, so a venue that run never named is unreachable by
+construction — which is exactly what happened to eleven new candidates found this time,
+including the best of them. Those hosts are recorded in `docs/network-allowlist.txt`
+for a third run.
+
+**Happy hour times change without notice. Call before you make the trip.**
 
 ## How the hours were established
 

@@ -1,0 +1,314 @@
+{
+  "agent": "g4",
+  "scope": "Rainey / East Cesar Chavez and Clarksville / West Sixth - closing out the seven candidates the previous run left unscreened under unverifiable_source (Emmer & Rye, Amaya, Brass Poppy, Jeffrey's, J Carver's, Olive & June, Wink), plus a short sweep of Rainey Street and West Sixth for upscale rooms the last run missed entirely. Aris, Nightcap and Geraldine's were explicitly excluded as other agents' territory.",
+  "notes": "NETWORK REALITY, please read before interpreting the tiers below. The 2026-08-15 allowlist (docs/network-allowlist.txt) is enforced exactly as written, and four of my seven assigned domains are NOT on it: jeffreysofaustin.com, jcarveratx.com, oliveandjune-austin.com and winkrestaurant.com all returned 'gateway answered 403 to CONNECT' (confirmed in the proxy's own failure log), and WebFetch returned EGRESS_BLOCKED for them too. For those four the best available evidence is a domain-restricted search (tier S) plus allowlisted booking platforms, not a directly-opened page. A fifth, emmerandrye.com, IS allowlisted and CONNECT succeeds, but it cannot be opened: its TLS chain roots at 'ISRG Root YR', a 2026 Let's Encrypt root that is absent from every trust store in this container (/root/.ccr/ca-bundle.crt, /etc/ssl/certs and certifi all lack it), and WebFetch gets a hard 503 from the origin. I did not disable verification. hotelvanzandt.com and amayaatx.com opened cleanly and are the only tier A work here.\n\nRECOMMENDED ALLOWLIST ADDITIONS for a further run: jeffreysofaustin.com, jcarveratx.com, oliveandjune-austin.com, winkrestaurant.com, barfinoatx.com, revengebar.com. Bar Fino in particular is a live, unresolved Rainey lead that only a first-party page can settle.\n\nGERALDINE'S, passed along rather than recorded (another agent owns it): the Hotel Van Zandt event calendar, opened directly at https://www.hotelvanzandt.com/event-calendar/, carries 'Dinner Before Dark Happy Hour - Join us for happy hour at Geraldine's every day from 5:00p to 6:30p featuring a rotating 3-course pre-fixe menu and $6 martini flights.' That is a tier A, seven-day, 17:00-18:30 window, which clears the evening cutoff by thirty minutes on Fri/Sat/Sun. Whoever holds Geraldine's should use that URL.\n\nSTALE ROW IN rejected.json: 'Hotel Van Zandt restaurants (Geraldine's and in-house bars)' is filed under rainey as out_of_scope_area, which contradicts Geraldine's being published as a rainey venue and is now contradicted twice over by Brass Poppy. Worth cleaning up at merge time.\n\nJUDGMENT CALLS I want visible: (1) Jeffrey's is published at 'likely' on tier S plus tier B corroboration, and the deal is a Sunday 50%-off-wine-bottles night rather than a bar happy hour - I think it is a genuine, day-and-time-bounded window that the restaurant's own copy calls happy hour, but a coordinator who reads 'not_a_real_hh' more tightly could reasonably drop it. (2) Bar Peached on West 6th time-qualifies (daily 17:00-18:30) and I rejected it on caliber alone; that is the one rejection here I would most expect to be overturned. (3) Olive & June is rejected on its window (Tue-Fri 17:00-18:00 ends exactly at the cutoff) rather than on scope or closure, because that kill holds regardless of how the other two questions resolve.",
+  "venues": [
+    {
+      "id": "brass-poppy",
+      "name": "Brass Poppy",
+      "neighborhood": "rainey",
+      "category": "cocktail-lounge",
+      "address": {
+        "street": "605 Davis Street (Hotel Van Zandt lobby)",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78701"
+      },
+      "cuisine": [
+        "cocktails",
+        "small plates",
+        "global bar bites"
+      ],
+      "price_tier": "$$$",
+      "hh_schedule": [
+        {
+          "day": "fri",
+          "start": "21:00",
+          "end": "23:00",
+          "scope": "bar_and_lounge",
+          "notes": "Bloom + Beats late-night happy hour - qualifies, and is late-night under the 21:00 rule"
+        },
+        {
+          "day": "sat",
+          "start": "21:00",
+          "end": "23:00",
+          "scope": "bar_and_lounge",
+          "notes": "Bloom + Beats late-night happy hour - qualifies, and is late-night under the 21:00 rule"
+        }
+      ],
+      "hh_deal_summary": "Bloom + Beats: a Friday and Saturday 9-11pm late-night happy hour with $8 signature cocktails, $10 glasses of Moet & Chandon and half off the entire food menu, with a resident DJ. No cover and no reservation needed.",
+      "discounts": [
+        {
+          "category": "cocktails",
+          "detail": "signature cocktails",
+          "example_price": "$8"
+        },
+        {
+          "category": "wine",
+          "detail": "glasses of Moet & Chandon champagne",
+          "example_price": "$10"
+        },
+        {
+          "category": "food",
+          "detail": "50% off the entire food menu",
+          "example_price": ""
+        }
+      ],
+      "hh_area": "bar_and_lounge",
+      "bar_seating": {
+        "seats_estimate": null,
+        "walk_in_friendly": true,
+        "counter_dining": true
+      },
+      "dress_code": "smart_casual",
+      "scene": {
+        "vibe_tags": [
+          "late-night",
+          "design-forward",
+          "hotel-bar",
+          "dj",
+          "cocktail-program"
+        ],
+        "crowd_profile": "A lobby-level lounge inside Hotel Van Zandt rather than a separate restaurant: metalwork bar with stools plus cozy lounge seating, soft amber light and a playlist that runs the room. Community Impact and CultureMap describe it as part of a MARKZEFF lobby renovation built around brass detail and poppy motifs, with 70s, 80s and 90s inspired drinks overseen by lead bartender Curtis Janto, formerly of the Roosevelt Room and Equipment Room, and global bites from executive chef Sergio Ledesma. The bar's own copy says 'whether you're in denim or dressed to the nines, you'll feel entirely at ease'. On Friday and Saturday the 9pm window runs with a resident DJ, so expect it to be louder and busier than the same room at 6pm; it sits between the hotel's lobby traffic and the Rainey Street bar crawl, and the copy explicitly pitches it as either a pre-Rainey stop or a place to extend the evening.",
+        "noise_level": "lively",
+        "peak_times": [
+          "fri 21:00-23:00",
+          "sat 21:00-23:00"
+        ]
+      },
+      "solo_friendly": {
+        "rating": 4,
+        "notes": "Bar seating at a lobby lounge with no cover and no reservation required, which makes walking in alone unremarkable. The DJ nights are the trade-off: the room is at its liveliest exactly during the qualifying window, so it is easy to be alone but harder to have a quiet conversation."
+      },
+      "reservations": {
+        "needed": "not_needed",
+        "hh_bar_walkin_ok": true,
+        "platform": "exploretock",
+        "url": "https://www.exploretock.com/brass-poppy-austin"
+      },
+      "website": "https://www.hotelvanzandt.com/dine/brass-poppy/",
+      "sources": [
+        {
+          "url": "https://www.hotelvanzandt.com/events/bloom-beats/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Experience Bloom + Beats , Brass Poppy’s late-night happy hour, every Friday and Saturday from 9:00–11:00 p.m. Enjoy live music from resident DJ Ben Green alongside handcrafted cocktails, premium champagne, and chef-driven bites in a sophisticated lounge setting. Late-night happy hour offerings include: $8 Signature Cocktails $10 Glasses of Moët & Chandon 50% Off the Entire Food Menu ... No cover charge or reservations required.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/event-calendar/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Happy Hour, Music Bloom + Beats Slide into late-night happy hour at Brass Poppy, where $8 signature cocktails, $10 glasses of Moët & Chandon, and live sets from resident DJ Ben Green set the tone for the evening. Date : August 15, 2026 9:00pm - 9:00pm Location : Brass Poppy, Hotel Van Zandt",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.hotelvanzandt.com/dine/brass-poppy/",
+          "tier": "A",
+          "type": "official_site",
+          "claim": "general",
+          "quote": "Hours Dinner Monday - Thursday 12PM - 12AM Friday 12PM - 1AM Saturday 3PM - 1AM Sunday 3PM - 11PM",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://communityimpact.com/austin/south-central-austin/dining/2024/09/13/brass-poppy-cocktail-lounge-opens-at-hotel-van-zandt-in-downtown-austin/",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "The lounge serves '70s-, '80s- and '90s-inspired drinks overseen by Lead Bartender Curtis Janto - formerly of Roosevelt Room and Equipment Room - as well as global bites from Executive Chef Sergio Ledesma.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://austin.culturemap.com/news/restaurants-bars/hotel-van-zandt-brass-poppy/",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "Stunning metal work will adorn the bar, complementing the cozy lounge seating and inviting guests to enjoy a sophisticated reprieve from the Rainey Street hustle.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "verified",
+      "verification_notes": "Opened directly. https://www.hotelvanzandt.com/events/bloom-beats/ states the window in one unambiguous sentence - 'every Friday and Saturday from 9:00-11:00 p.m.' - and the hotel's own event calendar carries the same event under a 'Happy Hour' category tag, so two first-party pages on the venue's own host agree. The bar's operating hours (Fri to 1AM, Sat 3PM-1AM) accommodate a 9-11pm window with no conflict. Two caveats worth stating rather than hiding: the calendar listing renders the time as '9:00pm - 9:00pm', which is a CMS artefact of a same-field start/end, and the narrative page is the authority for the 11pm end; and Bloom + Beats is presented as a recurring named event with a resident DJ, so if the DJ residency ends the happy hour may end with it - but there is no cover, no ticket and no reservation, which is what separates it from the ticketed Chef & Friends dinners on the same calendar and makes it a real happy hour rather than an event. Bar seat count could not be established from any source and is left null.",
+      "anchor_similarity": 4,
+      "found_by": "g4"
+    },
+    {
+      "id": "jeffreys",
+      "name": "Jeffrey's",
+      "neighborhood": "clarksville-west",
+      "category": "steakhouse",
+      "address": {
+        "street": "1204 W Lynn St",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78703"
+      },
+      "cuisine": [
+        "steakhouse",
+        "american",
+        "fine dining"
+      ],
+      "price_tier": "$$$$",
+      "hh_schedule": [
+        {
+          "day": "sun",
+          "start": "16:30",
+          "end": "23:00",
+          "scope": "full_room",
+          "notes": "The Sunday Tradition - 50% off every bottle in the cellar, all night. Qualifies. End time taken from the dining room's 11pm close."
+        },
+        {
+          "day": "mon",
+          "start": "16:30",
+          "end": "23:00",
+          "scope": "bar_and_lounge",
+          "notes": "Lounge only - 25% off bar food and wines by the glass, all night. Recorded for completeness; a Monday window does not qualify."
+        }
+      ],
+      "hh_deal_summary": "Sunday is the night: 50% off every bottle of wine in one of the largest cellars in Texas, running the whole service from 4:30pm to close. Monday's lounge equivalent is 25% off bar food and wines by the glass.",
+      "discounts": [
+        {
+          "category": "wine",
+          "detail": "50% off all bottles of wine in the cellar (Sunday, all night)",
+          "example_price": ""
+        },
+        {
+          "category": "wine",
+          "detail": "25% off wines by the glass in the Lounge (Monday, all night)",
+          "example_price": ""
+        },
+        {
+          "category": "food",
+          "detail": "25% off bar food in the Lounge (Monday, all night)",
+          "example_price": ""
+        }
+      ],
+      "hh_area": "full_dining_room",
+      "bar_seating": {
+        "seats_estimate": null,
+        "walk_in_friendly": true,
+        "counter_dining": true
+      },
+      "dress_code": "dressy",
+      "scene": {
+        "vibe_tags": [
+          "fine-dining",
+          "wine-list",
+          "clarksville",
+          "institution",
+          "date-night"
+        ],
+        "crowd_profile": "A 1975 Clarksville institution reworked by McGuire Moorman with designer Mark Ashby. The Infatuation describes a wood-panelled hallway opening onto an intimate dining room of long red leather booths, dark green walls and stacks of old books, and calls the room remarkably cozy; CultureMap's line is to 'opt for a seat in the sexy bar at Jeffrey's, where the service is as excellent as the dining room's', and notes you can usually grab a bar seat if you turn up early, which also unlocks the bar menu and its pan-seared steak. Time Out named it the most romantic restaurant in the country. This is a jacket-optional but genuinely dressed-up room; the Sunday wine night is a dining-room deal rather than a bar-stool one, so it reads as a long seated evening rather than a drop-in.",
+        "noise_level": "conversational",
+        "peak_times": [
+          "fri 19:00-21:00",
+          "sat 19:00-21:00",
+          "sun 18:00-20:00"
+        ]
+      },
+      "solo_friendly": {
+        "rating": 3,
+        "notes": "There is a real bar with its own menu and editorial specifically recommends sitting at it, which makes eating alone workable. But the qualifying Sunday deal is 50% off bottles, which is awkward value for one person, and the room is a special-occasion dining room rather than a counter."
+      },
+      "reservations": {
+        "needed": "recommended",
+        "hh_bar_walkin_ok": true,
+        "platform": "exploretock",
+        "url": "https://www.exploretock.com/jeffreysofaustin"
+      },
+      "website": "https://jeffreysofaustin.com/",
+      "sources": [
+        {
+          "url": "https://jeffreysofaustin.com/",
+          "tier": "S",
+          "type": "official_site",
+          "claim": "hours",
+          "quote": "Jeffrey's offers happy hour all night on Mondays in the Lounge with 25% off bar food & wines by the glass, and all night on Sundays with 50% off bottles of wine. The dining room is open daily from 4:30 to 11 p.m.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.opentable.com/r/jeffreys-restaurant-austin",
+          "tier": "B",
+          "type": "listing",
+          "claim": "general",
+          "quote": "Sunday Wine Night - 50% off all bottles of wine in our award winning cellar - Sun - 4:30 PM - 11:00 PM. Dinner Daily 4:30 pm-10:00 pm. Happy Hour listed among amenities.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://www.theinfatuation.com/austin/reviews/jeffreys",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "A wood-panelled hallway leads to an open but intimate dining room filled with long rows of red leather booths, decorated with dark green walls and stacks of old books.",
+          "accessed": "2026-08-15"
+        },
+        {
+          "url": "https://austin.culturemap.com/08-12-13-jeffreys-josephine-house-best-new-restaurants-in-america-bon-appetit/",
+          "tier": "C",
+          "type": "editorial",
+          "claim": "scene",
+          "quote": "Opt for a seat in the sexy bar at Jeffrey's, where the service is as excellent as the dining room's.",
+          "accessed": "2026-08-15"
+        }
+      ],
+      "last_verified": "2026-08-15",
+      "confidence": "likely",
+      "verification_notes": "Three things are unresolved and none of them is the existence of the Sunday window. (1) TIER. jeffreysofaustin.com is not on this run's egress allowlist - the gateway answered 403 to CONNECT for both the apex and www, and WebFetch returned EGRESS_BLOCKED - so no page could be opened and the hours rest on a domain-restricted search of jeffreysofaustin.com, which is tier S and caps this entry at 'likely' by rule. Two separately-phrased restricted searches returned the same Sunday and Monday structure, and OpenTable independently lists 'Sunday Wine Night ... 50% off all bottles ... Sun - 4:30 PM - 11:00 PM', so the convergence is what carries this, not any single snippet. (2) END TIME. The venue's own text says only 'all night'; the 23:00 end is OpenTable's figure and matches the dining room's stated 11pm close, but the kitchen close and the wine-deal cutoff may differ - ask when you book. (3) A SEPARATE, UNCONFIRMED WINDOW. Aggregators (do512, totalhappyhour, a Yelp Q&A) claim a 4:30-6:30pm bar happy hour running Tuesday to Saturday with half-price bar food and $2 off drinks, which would add qualifying Friday and Saturday windows. Not one first-party source mentions it, some of that copy looks years old, and it is deliberately NOT recorded in hh_schedule. If it is real, this venue is considerably better than this record says. Finally, note the deal's nature: it is a 50%-off-bottles night in the dining room, not a discounted bar menu, and it is Jeffrey's own copy that calls it happy hour.",
+      "anchor_similarity": 2,
+      "found_by": "g4"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Emmer & Rye",
+      "neighborhood": "rainey",
+      "rejection_reason": "no_weekend_hh",
+      "note": "There is no happy hour. The previous run could not tell whether one existed; it does not. Two domain-restricted searches of emmerandrye.com returned the site's full page inventory - home, our-story, reservations, food-menus, events, events/breaking-bread, events/private-events, our-family, press, press-awards - and there is no happy hour, bar, lounge or specials page anywhere in it. The restaurant is dinner-only and does not open until 5:30pm (Tue-Thu and Sun 5:30-10:00pm, Fri-Sat 5:30-11:00pm), which leaves no room for a conventional pre-dinner window, and nothing first-party describes a late one. The 5-7pm figure the last run traced to a secondary Facebook reference is not corroborated by anything on the venue's own site. Caveat on tier, stated honestly: emmerandrye.com IS allowlisted and the proxy permits CONNECT, but the page still could not be opened - its TLS chain roots at 'ISRG Root YR', a 2026 Let's Encrypt root missing from every trust store in this container (ca-bundle.crt, /etc/ssl/certs, certifi), and WebFetch returns a hard 503 from the origin. I did not disable certificate verification to get around it. So this is a tier S kill, not tier A - but it is a kill on the site's entire page inventory, twice, not on a failure to look."
+    },
+    {
+      "name": "Amaya",
+      "neighborhood": "rainey",
+      "rejection_reason": "no_weekend_hh",
+      "note": "Opened directly and thoroughly - amayaatx.com home, /menu, /contact and /host-an-event all returned real text (tier A), and /happy-hour, /menus and /reservations are hard 404s. The site publishes its hours in the footer of every page ('WEDNESDAY-SATURDAY 5-10PM SUNDAY 2PM-8PM') and lists exactly four menus under /menu - Food, Cocktails, Wine List, More Wine & Beer. The string 'happy' does not appear in the raw HTML of the home or menu page, there are no menu PDFs, and the Wix sitemap shows no additional pages. So: no happy hour is published first-party, in any form, on a site that is otherwise diligent about publishing its hours. The only contrary signal is an untimed 'Happy Hour' amenity checkbox on the OpenTable listing (tier B, no days, no times, confirmed via the listing itself) and one aggregated editorial sentence asserting happy hour service with no schedule. That is not enough to place a window, and under this guide's rules it could never be. Judgment: if an unpublished happy hour exists here it is most likely early in the Wed-Sat 5-10pm service, which would have to run past 6pm to qualify - unknowable without a phone call to 737.600.2074. Recording as tested-and-fails rather than unverifiable, because the next run should not spend budget re-opening these same pages; it should ring them."
+    },
+    {
+      "name": "J Carver's",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "no_weekend_hh",
+      "note": "No published happy hour. A domain-restricted search of jcarveratx.com returned what is evidently the whole site - home, menu, about, faq, private-dining, press, giftcards - with no happy hour or specials page, which independently reproduces the previous run's result. Its OpenTable listing, read directly, gives 'Bar Daily 5:00 pm-10:00 pm Dinner Daily 5:00 pm-10:00 pm' and carries no happy hour section or amenity at all, unlike Jeffrey's and Amaya where the amenity flag at least appears. A 5pm-open chophouse with no HH page and no HH flag on its own booking listing is a clean no. Caveat: jcarveratx.com is not on the egress allowlist - the gateway answered 403 to CONNECT for both apex and www, and WebFetch returned EGRESS_BLOCKED - so this is tier S plus tier B rather than a directly-opened page. Both allowlisted booking platforms were tried; Tock has no J Carver's page and OpenTable is the one that exists."
+    },
+    {
+      "name": "Olive & June",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "afternoon_only",
+      "note": "Killed on the window, which is the one finding that survives every other uncertainty about this venue. A domain-restricted search of oliveandjune-austin.com (note the hyphen - the previous run's 'oliveandjuneaustin.com' is the wrong domain, which is likely why it surfaced nothing) returns the venue's own happy hour as Tuesdays through Fridays, 5-6 PM, half off beer, select wine and cocktails, with the room open 5pm-9pm Tue-Sat. The only weekend day in that range is Friday, and a 17:00-18:00 window ends exactly at the 18:00 cutoff, which rules.is_evening() rejects by design. There is no Saturday or Sunday window at all. Two secondary points the coordinator should know but which are not the basis of this rejection: (a) Yelp has carried the listing as 'OLIVE & JUNE - CLOSED' since at least April 2026, so the venue may not be operating - I could not confirm a closure from any first-party or editorial source, so I did not use permanently_closed; (b) 3411 Glenview Ave is Bryker Woods, roughly 2.5 miles north-west of downtown between Rosedale and Tarrytown, which is inside agent A6's stated territory but at the outer edge of the guide's 'central Austin only' scope - a defensible out_of_scope_area call if the coordinator wants one. The window failure stands regardless of both. oliveandjune-austin.com is not on the allowlist (403 to CONNECT), so this is tier S."
+    },
+    {
+      "name": "Wink",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "no_weekend_hh",
+      "note": "Not closed - the previous run's suspicion is wrong, and that is worth recording on its own. Wink Restaurant & Wine Bar at 1014 N Lamar is operating: its OpenTable page, read directly, is live and taking bookings ('Booked 7 times today', 'Dinner Tue-Sat 5:00 pm-10:00 pm'), Yelp updated the listing in July 2026 with working hours, and the Wayback availability API confirms a 200 capture of winkrestaurant.com in January 2026. An Apple Maps entry marking it closed is an outlier. On the actual question: no weekend evening happy hour is published. A domain-restricted search of winkrestaurant.com returned the site's page inventory - home, restaurant, bar, bar-menu, reservations, menu-parent, wine-list-1, 5-course-tasting, about/our-philosophy, opentable - and there is no happy hour page among them, including on the two bar pages where one would live. OpenTable flags 'Happy Hour' as an untimed amenity and gives no days or times. Note also that the venue is closed Sunday and Monday, so any window would have to fall on Friday or Saturday within a 5-10pm service. winkrestaurant.com is not on the allowlist (403 to CONNECT, WebFetch EGRESS_BLOCKED), so this is tier S plus tier B, not a directly-opened page."
+    },
+    {
+      "name": "Bar Fino",
+      "neighborhood": "rainey",
+      "rejection_reason": "unverifiable_source",
+      "note": "GENUINELY UNRESOLVED - this is the one entry here I am using unverifiable_source for in its strict sense, and it is a new lead the previous run never had. Bar Fino, 88 1/2 Rainey St, is an aperitivo-forward cocktail bar with a rotating chef pop-up series and, per The Infatuation, 'some of the best food in the neighborhood' - correct caliber, correct district, and it is open late (Wed-Thu 5pm-12am, Fri 5pm-1am, Sat 1pm-1am, Sun 1pm-11pm), which is exactly the profile that survives this filter. Multiple aggregators state a happy hour of Monday-Friday 3:30-6:30pm with Saturday 5-7pm, which if true qualifies twice over: Friday 15:30-18:30 clears the cutoff by thirty minutes and Saturday 17:00-19:00 clears it by an hour. I could not confirm any of it first-party. barfinoatx.com is NOT on the egress allowlist (403 to CONNECT), and three separately-phrased domain-restricted searches of barfinoatx.com returned only home, menu, contact and rotating-chef-series, with the bar's operating hours but no happy hour text of any kind. There is no Resy, Tock, OpenTable or Toast page for it. What I tried: direct fetch of apex and www; domain-restricted search three ways including a query seeded with the aggregators' own wording; booking-platform search across all four allowlisted platforms; Instagram profile fetch, which returns only a follower count. ACTION FOR THE NEXT RUN: add barfinoatx.com to the allowlist and open /menu. If those times hold, this belongs in the guide."
+    },
+    {
+      "name": "Revenge Bar",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "afternoon_only",
+      "note": "New find from the West Sixth sweep, not on any previous list. A cocktail bar at 508 West Ave, open Tue-Wed 4pm-midnight and Thu-Sun 4pm-2am with DJ sets on Friday and Saturday nights, which makes the late hours right. But the happy hour is every day from 4-6 pm - half off wine bottles and $2 off wells, Tito's, Rosaluna and Lalo - and a 16:00-18:00 window ends exactly at the 18:00 cutoff, so it fails on all three weekend days by the narrowest possible margin. Source is CultureMap's opening piece (tier C, used here only to reject, never to establish a published window); revengebar.com is not on the allowlist and returned 403 to CONNECT, so no first-party page was reachable. If a coordinator wants to spend budget confirming one borderline case, this is the cheapest: a single first-party page could turn 4-6 into 4-7 or add a late window, and the 2am close on Thu-Sun means a late-night window would be plausible."
+    },
+    {
+      "name": "Bar Peached",
+      "neighborhood": "clarksville-west",
+      "rejection_reason": "not_upscale",
+      "note": "Rejected on caliber, not on the window, and I want that flagged because the window passes cleanly. Bar Peached at 1315 W 6th St - the bar-focused sister to The Peached Tortilla - runs a 'Social Hour' Mon-Sun 5:00-6:30pm with $7 cocktails, wine, beer and margaritas plus $8 appetizers. Seven days at 17:00-18:30 means Friday, Saturday and Sunday all clear the 18:00 cutoff by thirty minutes, so on time alone it would qualify. It fails the other filter: this is a casual neighbourhood bar-restaurant of small plates, comfort-food shareables and large-format tacos with an Asian twist, in the $$ band, and the guide's bar is chef-driven, steakhouse, fine dining, upscale hotel F&B or a serious cocktail or wine bar with real food. $4.50 tacos and $5 beers are the kind of drink specials the brief says are out however good the deal. Reasonable people could differ - Eric Silverstein's original Peached Tortilla has genuine chef-driven credentials and this is his room - so if the coordinator wants one caliber call in this batch reconsidered, make it this one. Note the existing rejected.json row 'The Peached Tortilla (Burnet Rd) - out_of_scope_area' is a different address and a different concept from this one. Times are from aggregated listings and OpenTable; peachedsocialhouse.com is not on the allowlist and no first-party page was reachable, which is a second reason not to publish it."
+    }
+  ]
+}
